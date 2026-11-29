@@ -61,6 +61,21 @@
     nachzieh: { name: 'Nachziehbein an der Wand', art: 'cali', geraet: 'Wand', stufe: 1, einheit: 'reps', bw: true, s: 3, von: 8, bis: 12, seite: true, yt: 'hurdle trail leg drill wall', tipp: 'Hände an der Wand, schräg lehnen. Nachziehbein seitlich hochklappen, Knie hoch, Fuß angezogen, und vorn durchziehen. Der Rumpf bleibt ruhig.' },
 
     freierHs: { name: 'Freier Handstand üben', art: 'cali', geraet: 'Boden', stufe: 3, einheit: 'sec', bw: true, s: 5, von: 5, bis: 20, yt: 'freestanding handstand balance tutorial', tipp: 'Gegen die Wand hochschwingen, eine Ferse nach der anderen lösen. Über die Finger balancieren.' },
+
+    /* Bonus-Einheiten: Muskel + Gegenspieler */
+    khFly: { name: 'Kurzhantel-Flys', art: 'gym', geraet: 'Kurzhantel', einheit: 'reps', s: 3, von: 10, bis: 15, plus: 2, yt: 'dumbbell chest fly form', tipp: 'Ellbogen leicht gebeugt und fest, weit nach außen absenken, bis die Brust gedehnt ist. Dann in einem großen Bogen zusammenführen.' },
+    kabelFly: { name: 'Kabel-Flys', art: 'gym', geraet: 'Kabelzug', einheit: 'reps', s: 3, von: 12, bis: 15, plus: 2.5, yt: 'cable chest fly form', tipp: 'Kabel auf Schulterhöhe, kleiner Schritt nach vorn. Arme im Bogen vor der Brust zusammenführen und kurz anspannen.' },
+    ringTri: { name: 'Ring-Trizepsstrecken', art: 'cali', geraet: 'Ringe', stufe: 2, einheit: 'reps', bw: true, s: 3, von: 8, bis: 12, yt: 'ring tricep extension', tipp: 'Schräg in den Ringen, Körper gerade. Nur die Ellbogen beugen, bis die Hände neben der Stirn sind. Je flacher, desto schwerer.' },
+    stirn: { name: 'SZ-Stirndrücken', art: 'gym', geraet: 'SZ-Stange', einheit: 'reps', s: 3, von: 8, bis: 12, plus: 2.5, yt: 'ez bar skull crusher form', tipp: 'Ellbogen zeigen zur Decke und bleiben ruhig, Stange langsam hinter die Stirn absenken. Lieber leichter, die Ellbogen danken es.' },
+    szCurls: { name: 'SZ-Curls', art: 'gym', geraet: 'SZ-Stange', einheit: 'reps', s: 3, von: 6, bis: 10, plus: 2.5, yt: 'ez bar curl form', tipp: 'Aufrecht stehen, kein Schwung aus dem Rücken. Oben kurz halten, langsam ablassen.' },
+    chinUp: { name: 'Klimmzüge Untergriff', art: 'cali', geraet: 'Stange', stufe: 2, einheit: 'reps', bw: true, s: 3, von: 5, bis: 10, yt: 'chin up form', tipp: 'Handflächen zeigen zu dir, schulterbreit greifen. Kinn über die Stange, unten ganz strecken. Trifft den Bizeps stärker als normale Klimmzüge.' },
+    schraegCurls: { name: 'Schrägbank-Curls', art: 'gym', geraet: 'Kurzhantel', einheit: 'reps', s: 3, von: 8, bis: 12, plus: 2, yt: 'incline dumbbell curl form', tipp: 'Bank auf etwa 60°, die Arme hängen hinter dem Körper. Dehnt den Bizeps stark, deshalb leichter als normale Curls.' },
+    aussenrot: { name: 'Außenrotation mit Band', art: 'cali', geraet: 'Band', stufe: 1, einheit: 'reps', bw: true, s: 2, von: 12, bis: 20, seite: true, yt: 'band external rotation shoulder', tipp: 'Ellbogen am Körper, 90° gebeugt, Unterarm langsam nach außen drehen. Schützt die Rotatorenmanschette bei Planche und Handstand.' },
+    superman: { name: 'Superman halten', art: 'cali', geraet: 'Boden', stufe: 1, einheit: 'sec', bw: true, s: 3, von: 20, bis: 40, yt: 'superman hold exercise', tipp: 'Bauchlage, Arme und Beine gestreckt leicht anheben, Blick zum Boden. Das Gegenstück zum Hollow Body.' },
+    beinstrecker: { name: 'Beinstrecker', art: 'gym', geraet: 'Maschine', einheit: 'reps', s: 3, von: 10, bis: 15, plus: 5, yt: 'leg extension machine form', tipp: 'Oben eine Sekunde halten, langsam ablassen. Stärkt die Sehne unter der Kniescheibe, gut gegen Springerknie.' },
+    sissy: { name: 'Sissy Squat', art: 'cali', geraet: 'Boden / Halt', stufe: 2, einheit: 'reps', bw: true, s: 3, von: 6, bis: 12, yt: 'sissy squat progression', tipp: 'An etwas festhalten, auf die Zehen, Knie nach vorn schieben und den Körper als gerade Linie nach hinten lehnen. Langsam, Knie gut aufwärmen.' },
+    bandGehen: { name: 'Seitliches Gehen mit Band', art: 'cali', geraet: 'Miniband', stufe: 1, einheit: 'reps', bw: true, s: 2, von: 10, bis: 15, seite: true, yt: 'lateral band walk form', tipp: 'Band über den Knien oder Knöcheln, leicht in die Hocke, kleine Schritte zur Seite. Stabilisiert Knie und Hüfte beim Laufen.' },
+    abduktor: { name: 'Abduktoren-Maschine', art: 'gym', geraet: 'Maschine', einheit: 'reps', s: 3, von: 12, bis: 15, plus: 5, yt: 'hip abduction machine form', tipp: 'Aufrecht sitzen, Knie kontrolliert nach außen drücken, langsam zurück. Gegenspieler der Adduktoren.' },
   };
 
   window.EXTRAS = [
@@ -181,6 +196,122 @@
         { id: 'H4c', titel: 'Nach vorn & einbeinig', gruppe: 'beine', pause: '2 min', std: neu.bounds.name, auf: { 'Standweitsprung': neu.bounds.name }, optionen: [u('Standweitsprung'), neu.bounds, neu.skater, u('Einbeinige Sprünge auf die Box')] },
         { id: 'H4d', titel: 'Hüfte schnell', gruppe: 'beine', pause: '2 min', std: neu.swing.name, optionen: [neu.swing, u('Kurzhantel-Sprungkniebeuge'), u('Schlittenschieben')] },
         { id: 'H4e', titel: 'Würfe', gruppe: 'beine', pause: '90 s', std: 'Medizinball-Wurf über Kopf', optional: true, optionen: [u('Medizinball-Wurf über Kopf'), neu.mbStoss, u('Medizinball-Slams')] },
+      ],
+    },
+
+    /* ---------- Bonus: je ein Muskel mit seinem Gegenspieler ----------
+       Am besten im Wechsel (Supersatz): Satz Übung 1, kurze Pause, Satz Übung 2. Der eine Muskel erholt sich, während der andere arbeitet. */
+    {
+      id: 'L7', modus: 'low', name: 'Bonus Brust & Rücken', kurz: 'Brust/Rücken', dauer: '~25 min',
+      hinweis: 'Drücken und Ziehen im Wechsel: ein Satz Brust, ein Satz Rücken, dann Pause. 2–3 Wiederholungen vor dem Versagen aufhören. Hält die Schultern im Gleichgewicht.',
+      aufwaermen: '2 × 15 Band Pull-Aparts, 10 lockere Liegestütze.',
+      slots: [
+        { id: 'L7a', titel: 'Brust drücken', gruppe: 'push', pause: '60 s', std: 'Kurzhantel-Bankdrücken', optionen: [u('Ring-Liegestütze'), u('Kurzhantel-Bankdrücken'), u('Brustpresse-Maschine')] },
+        { id: 'L7b', titel: 'Rücken rudern', gruppe: 'pull', pause: '60 s', std: 'Kabelrudern', optionen: [u('Australische Klimmzüge'), u('Ring-Rudern'), u('Kabelrudern'), u('Brustgestütztes Rudern')] },
+        { id: 'L7c', titel: 'Brust weit', gruppe: 'push', pause: '45 s', std: neu.kabelFly.name, optional: true, optionen: [neu.khFly, neu.kabelFly] },
+        { id: 'L7d', titel: 'Rücken breit', gruppe: 'pull', pause: '45 s', std: 'Straight-Arm-Latzug', optional: true, optionen: [u('Klimmzüge mit Band'), u('Latzug'), u('Straight-Arm-Latzug')] },
+      ],
+    },
+    {
+      id: 'L8', modus: 'low', name: 'Bonus Bizeps & Trizeps', kurz: 'Bi/Tri', dauer: '~20 min',
+      hinweis: 'Ein Satz Bizeps, ein Satz Trizeps, dann Pause. Leichter Pump, kein Muskelversagen. Starke Arme schützen die Ellbogen bei Planche und Front Lever.',
+      aufwaermen: '1 leichter Satz Curls und Trizepsdrücken mit halbem Gewicht.',
+      slots: [
+        { id: 'L8a', titel: 'Bizeps', gruppe: 'pull', pause: '45 s', std: neu.khCurls.name, optionen: [neu.ringCurls, neu.khCurls, neu.kabelCurls] },
+        { id: 'L8b', titel: 'Trizeps', gruppe: 'push', pause: '45 s', std: 'Trizepsdrücken am Kabel', auf: { [neu.diamant.name]: 'Bank-Dips' }, optionen: [neu.diamant, u('Bank-Dips'), u('Trizepsdrücken am Kabel')] },
+        { id: 'L8c', titel: 'Bizeps & Unterarm', gruppe: 'pull', pause: '45 s', std: neu.hammer.name, optional: true, optionen: [neu.hammer, neu.schraegCurls] },
+        { id: 'L8d', titel: 'Trizeps lang', gruppe: 'push', pause: '45 s', std: neu.ueberkopf.name, optional: true, optionen: [neu.ringTri, neu.ueberkopf] },
+      ],
+    },
+    {
+      id: 'L9', modus: 'low', name: 'Bonus Schultern vorn & hinten', kurz: 'Schultern', dauer: '~25 min',
+      hinweis: 'Vordere und seitliche Schulter im Wechsel mit der hinteren Schulter. Viel Drücken (Planche, Dips) macht die Schultern vorn rund, die hintere Seite hält dagegen.',
+      aufwaermen: 'Arme kreisen, 2 × 10 Schulter-Dislocates mit Band.',
+      slots: [
+        { id: 'L9a', titel: 'Schulter drücken', gruppe: 'push', pause: '60 s', std: 'Kurzhantel-Schulterdrücken', optionen: [u('Pike-Liegestütze'), u('Kurzhantel-Schulterdrücken'), u('Landmine-Press')] },
+        { id: 'L9b', titel: 'Hintere Schulter', gruppe: 'pull', pause: '45 s', std: neu.facePull.name, optionen: [neu.pullApart, neu.facePull, neu.reverseFly] },
+        { id: 'L9c', titel: 'Seitliche Schulter', gruppe: 'push', pause: '45 s', std: neu.seitheben.name, optionen: [neu.yRaise, neu.seitheben, neu.kabelSeit] },
+        { id: 'L9d', titel: 'Rotatoren', gruppe: 'pull', pause: '30 s', std: neu.aussenrot.name, optional: true, optionen: [neu.aussenrot] },
+      ],
+    },
+    {
+      id: 'L10', modus: 'low', name: 'Bonus Bauch & Rücken', kurz: 'Bauch/Rücken', dauer: '~20 min',
+      hinweis: 'Bauch und Rückenstrecker im Wechsel, dazu die Seite. Langsam und sauber, passt auch nach Tennis oder Leichtathletik.',
+      aufwaermen: 'Nicht nötig, wenn du vom Training kommst. Sonst 1 min Unterarmstütz und 10 Katze-Kuh.',
+      slots: [
+        { id: 'L10a', titel: 'Bauch', gruppe: 'core', pause: '45 s', std: 'Kabel-Crunch', optionen: [u('Hollow Body Rocks'), u('Kabel-Crunch'), u('Crunch-Maschine')] },
+        { id: 'L10b', titel: 'Rücken', gruppe: 'core', pause: '45 s', std: neu.superman.name, auf: { [neu.superman.name]: 'Rückenstrecker' }, optionen: [neu.superman, u('Rückenstrecker')] },
+        { id: 'L10c', titel: 'Seite', gruppe: 'core', pause: '45 s', std: 'Seitstütz mit Hüftheben', optionen: [u('Seitstütz mit Hüftheben'), u('Kabel-Holzhacker')] },
+      ],
+    },
+    {
+      id: 'L11', modus: 'low', name: 'Bonus Beine innen & außen', kurz: 'Beine 2', dauer: '~25 min',
+      hinweis: 'Zwei Gegenspieler-Paare: Oberschenkel vorn und hinten, Adduktoren und Abduktoren. Leicht halten, das Paar beugt Zerrungen beim Sprint und Hürdenlauf vor.',
+      aufwaermen: '3 min Seilspringen, Beinpendel vor-zurück und seitlich.',
+      slots: [
+        { id: 'L11a', titel: 'Oberschenkel vorn', gruppe: 'beine', pause: '60 s', std: neu.beinstrecker.name, optionen: [u('Goblet-Kniebeuge'), neu.beinstrecker] },
+        { id: 'L11b', titel: 'Oberschenkel hinten', gruppe: 'beine', pause: '60 s', std: 'Beinbeuger liegend', optionen: [u('Gleit-Beinbeuger'), u('Beinbeuger liegend'), u('Beinbeuger sitzend')] },
+        { id: 'L11c', titel: 'Adduktoren', gruppe: 'beine', pause: '45 s', std: 'Adduktoren-Maschine', optionen: [u('Copenhagen Plank'), u('Adduktoren-Maschine')] },
+        { id: 'L11d', titel: 'Abduktoren', gruppe: 'beine', pause: '45 s', std: neu.abduktor.name, optionen: [neu.bandGehen, neu.abduktor] },
+      ],
+    },
+    {
+      id: 'H5', modus: 'high', name: 'Bonus Brust & Rücken schwer', kurz: 'Brust/Rücken+', dauer: '~60 min',
+      hinweis: 'Schwer, aber sauber. Die ersten beiden Übungen als Paar mit voller Pause, danach im Wechsel. Nicht am Tag vor Tag A oder B.',
+      aufwaermen: '5 min locker, je 2 Aufwärmsätze beim Bankdrücken und Rudern (leer, dann halbes Gewicht).',
+      slots: [
+        { id: 'H5a', titel: 'Brust schwer', gruppe: 'push', pause: '2 min', std: 'Kurzhantel-Bankdrücken', optionen: [u('Ring-Dips'), u('Kurzhantel-Bankdrücken'), u('Brustpresse-Maschine')] },
+        { id: 'H5b', titel: 'Rücken schwer', gruppe: 'pull', pause: '2 min', std: 'Langhantelrudern', optionen: [u('Tuck-Front-Lever-Rudern'), u('Langhantelrudern'), u('T-Bar-Rudern')] },
+        { id: 'H5c', titel: 'Obere Brust', gruppe: 'push', pause: '90 s', std: 'Kurzhantel-Schrägbankdrücken', optionen: [u('Ring-Liegestütze'), u('Kurzhantel-Schrägbankdrücken'), u('Kabel-Brustpresse vorgelehnt')] },
+        { id: 'H5d', titel: 'Rücken vertikal', gruppe: 'pull', pause: '90 s', std: 'Latzug', optionen: [u('Klimmzüge'), u('Latzug'), u('Einarmiger Latzug')] },
+        { id: 'H5e', titel: 'Brust weit', gruppe: 'push', pause: '60 s', std: neu.kabelFly.name, optional: true, optionen: [neu.khFly, neu.kabelFly] },
+        { id: 'H5f', titel: 'Lat gestreckt', gruppe: 'pull', pause: '60 s', std: 'Straight-Arm-Latzug', optional: true, optionen: [u('Straight-Arm-Latzug'), u('Kurzhantel-Pullover')] },
+      ],
+    },
+    {
+      id: 'H6', modus: 'high', name: 'Bonus Bizeps & Trizeps schwer', kurz: 'Arme+', dauer: '~50 min',
+      hinweis: 'Erst die schweren Grundübungen, dann gedehnte Varianten im Wechsel. Letzter Satz darf bis kurz vors Versagen gehen. Danach einen Tag Pause für die Ellbogen.',
+      aufwaermen: '5 min locker, 1 leichter Satz Curls und Trizepsdrücken, Handgelenke kreisen.',
+      slots: [
+        { id: 'H6a', titel: 'Trizeps schwer', gruppe: 'push', pause: '2 min', std: 'Enges Bankdrücken', optionen: [u('Dips'), u('Enges Bankdrücken'), u('Dip-Maschine')] },
+        { id: 'H6b', titel: 'Bizeps schwer', gruppe: 'pull', pause: '2 min', std: neu.szCurls.name, optionen: [neu.chinUp, neu.szCurls, u('Latzug Untergriff')] },
+        { id: 'H6c', titel: 'Trizeps lang', gruppe: 'push', pause: '90 s', std: neu.ueberkopf.name, optionen: [neu.ringTri, neu.stirn, neu.ueberkopf] },
+        { id: 'H6d', titel: 'Bizeps gedehnt', gruppe: 'pull', pause: '90 s', std: neu.schraegCurls.name, optionen: [neu.ringCurls, neu.schraegCurls, neu.kabelCurls] },
+        { id: 'H6e', titel: 'Unterarme', gruppe: 'pull', pause: '60 s', std: neu.hammer.name, optional: true, optionen: [neu.farmer, neu.hammer, neu.hgCurls] },
+      ],
+    },
+    {
+      id: 'H7', modus: 'high', name: 'Bonus Schultern komplett', kurz: 'Schultern+', dauer: '~55 min',
+      hinweis: 'Schweres Drücken über Kopf, dann alle drei Schulterköpfe und die Rotatoren. Vordere und hintere Seite im Wechsel. Nicht am Tag vor Tag A (Planche).',
+      aufwaermen: 'Arme kreisen, 2 × 10 Dislocates mit Band, 2 × 15 Außenrotation mit Band.',
+      slots: [
+        { id: 'H7a', titel: 'Über Kopf drücken', gruppe: 'push', pause: '2 min', std: 'Langhantel-Überkopfdrücken', optionen: [u('Handstand-Liegestütze an der Wand'), u('Langhantel-Überkopfdrücken'), u('Kurzhantel-Schulterdrücken')] },
+        { id: 'H7b', titel: 'Hintere Schulter', gruppe: 'pull', pause: '90 s', std: neu.reverseFly.name, optionen: [neu.pullApart, neu.facePull, neu.reverseFly] },
+        { id: 'H7c', titel: 'Seitliche Schulter', gruppe: 'push', pause: '60 s', std: neu.kabelSeit.name, optionen: [neu.yRaise, neu.seitheben, neu.kabelSeit] },
+        { id: 'H7d', titel: 'Rotatoren & Schulterblatt', gruppe: 'pull', pause: '60 s', std: neu.aussenrot.name, optionen: [neu.aussenrot, u('Scap-Pull-ups')] },
+        { id: 'H7e', titel: 'Vordere Schulter', gruppe: 'push', pause: '60 s', std: 'Kabel-Frontheben', optional: true, optionen: [u('Kurzhantel-Frontheben'), u('Kabel-Frontheben')] },
+      ],
+    },
+    {
+      id: 'H8', modus: 'high', name: 'Bonus Bauch & Rücken hart', kurz: 'Core+', dauer: '~45 min',
+      hinweis: 'Harte Bauchübungen im Wechsel mit dem unteren Rücken, dazu Anti-Streckung und Rotation. Ein starker Rumpf hilft bei Front Lever, Sprint und Hürden.',
+      aufwaermen: '2 min Unterarmstütz, 10 Bird Dogs, 10 Dead Bugs.',
+      slots: [
+        { id: 'H8a', titel: 'Bauch hängend', gruppe: 'core', pause: '90 s', std: 'Hängendes Beinheben', optionen: [u('Hängendes Knieheben'), u('Hängendes Beinheben'), u('Toes to Bar')] },
+        { id: 'H8b', titel: 'Unterer Rücken', gruppe: 'core', pause: '90 s', std: 'Rückenstrecker', optionen: [neu.superman, u('Rückenstrecker'), neu.jefferson] },
+        { id: 'H8c', titel: 'Anti-Streckung', gruppe: 'core', pause: '90 s', std: 'Ab Wheel', optionen: [u('Ab Wheel'), u('Body Saw'), u('Unterarmstütz')] },
+        { id: 'H8d', titel: 'Seite & Rotation', gruppe: 'core', pause: '60 s', std: 'Kabel-Holzhacker', optionen: [u('Copenhagen Plank'), u('Kabel-Holzhacker'), u('Landmine-Rotation')] },
+      ],
+    },
+    {
+      id: 'H9', modus: 'high', name: 'Bonus Oberschenkel vorn & hinten', kurz: 'Oberschenkel+', dauer: '~60 min',
+      hinweis: 'Quadrizeps und Beinbeuger schwer, dann isoliert im Wechsel. Nicht am Tag vor dem Sprinttraining oder einem Wettkampf und nicht direkt nach Tag C.',
+      aufwaermen: '5 min Rad oder Seilspringen, Beinpendel, 2 Aufwärmsätze bei der Kniebeuge.',
+      slots: [
+        { id: 'H9a', titel: 'Oberschenkel vorn schwer', gruppe: 'beine', pause: '3 min', std: 'Front-Kniebeuge', optionen: [u('Pistol Squat'), u('Front-Kniebeuge'), u('Hackenschmidt-Kniebeuge')] },
+        { id: 'H9b', titel: 'Oberschenkel hinten schwer', gruppe: 'beine', pause: '2 min', std: 'Rumänisches Kreuzheben', optionen: [u('Nordic Curls'), u('Rumänisches Kreuzheben'), u('Glute-Ham Raise')] },
+        { id: 'H9c', titel: 'Vorn isoliert', gruppe: 'beine', pause: '90 s', std: neu.beinstrecker.name, optionen: [neu.sissy, neu.beinstrecker] },
+        { id: 'H9d', titel: 'Hinten isoliert', gruppe: 'beine', pause: '90 s', std: 'Beinbeuger sitzend', optionen: [u('Gleit-Beinbeuger'), u('Beinbeuger sitzend'), u('Beinbeuger liegend')] },
       ],
     },
   ];

@@ -969,6 +969,34 @@
       { t: 2.1, L: { l: [175, 262], ls: 0 } } ] }; })();
 
   /* Bewegungen mit Ortswechsel (fade): Endhaltung bis kurz vor Schluss halten, damit der Sprung zurück zum Start im Ausblenden passiert */
+  /* ---------- Varianten (varianten.js) ---------- */
+  B['Langhantel-Bankdrücken'] = druecken({ az: .16, props: [{ typ: 'lh', an: 'haende' }], txt0: 'Schulterblätter zusammen, Füße fest am Boden' });
+  B['Beinstrecker'] = { dauer: 3, fokus: ['beine'], props: [...SITZ, { typ: 'block', an: 'fuesse', c: [.02, .07], g: [.08, .08, .4] }], keys: [
+    { t: 0, p: [0, .5], r: -6, k: 0, l: [90, 178], a: [170, 120], txt: 'Knie an der Drehachse, Polster vorn am Schienbein' },
+    { t: .2, txt: 'Beine nach vorn strecken' },
+    { t: 1, l: [90, 96], txt: 'oben 1 s halten' },
+    { t: 1.5, txt: 'langsam ablassen' },
+    { t: 2.6, l: [90, 178] } ] };
+  B['Explosive Klimmzüge'] = { dauer: 3, fokus: ['ruecken', 'bizeps'], props: STG, keys: [
+    { t: 0, ...hang(), l: [175, 185], txt: 'aus dem ganzen Hang' },
+    { t: .25, txt: 'so schnell wie möglich hoch' },
+    { t: .75, ...hang({ hoch: .66, x: -.12, r: -12 }), l: [168, 192], txt: 'Brust berührt die Stange' },
+    { t: 1.05, txt: 'kontrolliert ablassen, kurz durchatmen' },
+    { t: 2.4, ...hang(), l: [175, 185] } ] };
+  B['Ausfallschritt-Sprünge'] = (() => {
+    const P = [-.2, .52], arme = { a: [170, 110] };
+    const unten = (S, A) => ({ p: P, r: 6, ...arme, [S]: { f: [0, .08], lh: [1, 0] }, [A]: { f: [-.52, .08], fa: 150, lh: [.4, -1] } });
+    const luft = (S, A) => ({ p: [P[0], 1.08], r: 2, a: [60, 40], [S]: { f: [.02, .3], lh: [1, 0] }, [A]: { f: [-.46, .34], fa: 150, lh: [.4, -1] } });
+    return { dauer: 2.6, fokus: ['beine', 'gesaess'], keys: [
+      { t: 0, ...unten('L', 'R'), txt: 'tiefer Ausfallschritt' },
+      { t: .3, p: [P[0], .48], txt: 'explosiv hochspringen …' },
+      { t: .6, ...luft('R', 'L'), txt: '… Beine in der Luft wechseln' },
+      { t: .9, ...unten('R', 'L'), txt: 'weich landen' },
+      { t: 1.3, ...unten('R', 'L'), p: [P[0], .48] },
+      { t: 1.6, ...luft('L', 'R'), txt: 'und zurück' },
+      { t: 1.9, ...unten('L', 'R') } ] };
+  })();
+
   for(const bw of Object.values(B)) if(bw.fade){ const l = bw.keys[bw.keys.length - 1]; if((l.t || 0) < bw.dauer - .05) bw.keys.push({ t: bw.dauer - .02 }); }
 
   window.BEWEGUNGEN = B;

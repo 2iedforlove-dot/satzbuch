@@ -78,6 +78,13 @@ h1{font:700 34px/1.05 var(--display);letter-spacing:-.02em}
 .wk-body{display:none;padding:0 10px 10px}
 .wk.open .wk-body{display:block}
 .wk-note{font-size:13px;color:var(--muted);padding:0 6px 10px;line-height:1.45}
+.vwahl{margin:0 0 6px}
+.vwahl-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:650;padding:0 6px 8px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 10px}
+.vchips .chip{padding:7px 12px;font-size:13px;background:var(--surface2)}
+.vchips .chip.on{background:var(--accent);color:var(--accent-ink)}
+.wk-tag{position:relative}
+.vdot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--sand)}
 .wk-note b{color:var(--text);font-weight:650}
 .slot{display:grid;grid-template-columns:1fr auto;background:var(--surface2);border-radius:14px;margin-top:6px;overflow:hidden}
 .slot-main{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px 6px 12px 12px;min-width:0;transition:background .15s}
@@ -460,6 +467,7 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 220px)}
 
 <script src="plan.js"></script>
 <script src="extras.js"></script>
+<script src="varianten.js"></script>
 <script src="videos.js"></script>
 <script src="bewegungen.js"></script>
 <script>
@@ -491,8 +499,11 @@ const TAGE_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freita
 const STUFE = ['', 'Einstieg', 'Mittel', 'Fortgeschritten'];
 const GRUPPEN = { push:'Push', pull:'Pull', beine:'Beine', core:'Core', sonst:'Sonstiges' };
 function planCfg(){ if(!db.plan) db.plan = { wahl:{}, cTag: GYM_TAGE.C }; return db.plan; }
-function gymDay(id){ return id === 'C' ? planCfg().cTag : GYM_TAGE[id]; }
-function workoutOn(dow){ return WORKOUTS.find(w => gymDay(w.id) === dow); }
+/* Varianten (varianten.js) ersetzen an ihrem Tag die Einheit A, B oder C, wenn sie gewählt sind */
+const basisOf = id => (window.VARIANTEN || []).find(v => v.id === id)?.basis || id;
+function aktiv(w){ const v = planCfg().variante?.[w.id]; return (window.VARIANTEN || []).find(x => x.id === v && x.basis === w.id) || w; }
+function gymDay(id){ const b = basisOf(id); return b === 'C' ? planCfg().cTag : GYM_TAGE[b]; }
+function workoutOn(dow){ const w = WORKOUTS.find(w => gymDay(w.id) === dow); return w && aktiv(w); }
 /* Zusatz-Einheit, die heute dazugenommen wurde */
 function extraHeute(){ const x = planCfg().extra; return x && x.tag === today() ? (window.EXTRAS || []).find(w => w.id === x.id) || null : null; }
 /* Wahl wird als Übungsname gespeichert; fehlt sie, gilt die Vorauswahl des Slots */
@@ -507,7 +518,7 @@ function chosen(slot){
   const w = planCfg().wahl[slot.id];
   return slot.optionen.find(o => o.name === w) || slot.optionen.find(o => o.name === slot.std) || slot.optionen[0];
 }
-const ALLE_WK = () => [...WORKOUTS, ...(window.EXTRAS || [])];
+const ALLE_WK = () => [...WORKOUTS, ...(window.VARIANTEN || []), ...(window.EXTRAS || [])];
 /* Gespiegelte Plätze (wie: 'A1') zählen nicht extra, sie folgen dem Platz im Wochenplan */
 const allSlots = () => ALLE_WK().flatMap(w => w.slots).filter(s => !s.wie);
 const slotById = id => ALLE_WK().flatMap(w => w.slots).find(s => s.id === id);
@@ -820,7 +831,7 @@ function renderPlan(){
     <h2 class="section"><span>Trainings</span><span>3 × pro Woche</span></h2>
     <div class="seg stil">${[['mix','Gemischt'],['cali','Calisthenics'],['gym','Gym']].map(([k,l]) => `<button data-stil="${k}" class="${currentStil() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${{ mix:'Skills mit Körpergewicht, Kraft mit Geräten.', cali:'Alles mit Körpergewicht, in Stufen.', gym:'Alles an Geräten, trainiert dieselben Muskeln.' }[currentStil()] || 'Eigene Auswahl. Tipp auf ⇄ neben einer Übung zum Wechseln.'}</p>
-    ${WORKOUTS.map(workoutHtml).join('')}
+    ${WORKOUTS.map(w => workoutHtml(aktiv(w))).join('')}
     <h2 class="section"><span>Extra-Einheiten</span><span>wenn du Zeit hast</span></h2>
     <div class="seg xseg">${[['low','Low-Key · locker'],['high','High-Key · hart']].map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${xModus === 'low' ? 'Kurz und leicht. Passt auch an Tagen mit Tennis oder Leichtathletik und stört die Erholung nicht.' : 'Lange, harte Einheiten. Nur mit einem leichten Tag danach. Gespiegelte Plätze folgen deiner Stufe aus dem Wochenplan.'}</p>
@@ -859,27 +870,47 @@ function renderPlan(){
     renderPlan();
   });
   app.querySelectorAll('[data-ctag]').forEach(b => b.onclick = () => { planCfg().cTag = +b.dataset.ctag; save(); renderPlan(); });
+  app.querySelectorAll('[data-var]').forEach(b => b.onclick = () => {
+    const [basis, id] = b.dataset.var.split(':'), p = planCfg();
+    p.variante ||= {};
+    if(id === basis) delete p.variante[basis]; else p.variante[basis] = id;
+    offen = id; save(); renderPlan(); navigator.vibrate?.(8);
+  });
   const mb = document.getElementById('menuBtn'); if(mb) mb.onclick = openMenu;
 }
 
+/* Umschalter zwischen Standard-Plan und Varianten desselben Tages */
+const STD_WOZU = {
+  A: 'Dein Hauptplan: Planche-Stufen und Drücken, gemischt aus Körpergewicht und Geräten.',
+  B: 'Dein Hauptplan: Front-Lever-Stufen, Klimmzüge und Rudern.',
+  C: 'Dein Hauptplan: Explosivkraft, schwere Kniebeuge, einbeinig, Beinbeuger und drei Bauch-Plätze.',
+};
+function variantenHtml(w){
+  const b = basisOf(w.id), vs = [WORKOUTS.find(x => x.id === b), ...(window.VARIANTEN || []).filter(v => v.basis === b)];
+  if(vs.length < 2) return '';
+  return `<div class="vwahl"><p class="vwahl-t">Plan für ${TAGE_LANG[gymDay(b)]} · ${vs.length} zur Wahl</p>
+    <div class="vchips">${vs.map(v => `<button class="chip ${v === w ? 'on' : ''}" data-var="${b}:${v.id}">${v.vname || 'Standard'}</button>`).join('')}</div>
+    <p class="wk-note">${w.wozu || STD_WOZU[b] || ''}</p></div>`;
+}
 function workoutHtml(w){
-  const d = gymDay(w.id), isOpen = offen === w.id;
+  const d = gymDay(w.id), isOpen = offen === w.id, basis = basisOf(w.id);
   const pflicht = w.slots.filter(s => !s.optional);
   const done = pflicht.filter(s => setsToday(chosen(s).name).length).length;
   const xOn = w.modus && extraHeute() === w;
   const when = w.modus ? (w.modus === 'high' ? 'High-Key' : 'Low-Key') + (xOn ? ' · <span class="up">heute dabei</span>' : '') : TAGE_LANG[d] + ((WOCHE[d] || []).length ? ' nachmittags' : '');
-  const cChoice = w.id === 'C' ? `
+  const cChoice = basis === 'C' ? `
     <div class="seg"><button data-ctag="6" class="${d === 6 ? 'on' : ''}">Sa nachmittags</button><button data-ctag="0" class="${d === 0 ? 'on' : ''}">Sonntag</button></div>
     <p class="wk-note">${d === 6 ? 'Harte Tage bündeln: Leichtathletik und Beine am selben Tag, dann ist <b>Sonntag ganz frei</b>.' : 'Dann bleibt Samstagnachmittag frei, aber es gibt <b>keinen ganzen Ruhetag</b>. Montag ist Tennis.'}</p>` : '';
   return `<section class="card wk ${isOpen ? 'open' : ''}" id="wk-${w.id}">
     <button class="wk-head" data-toggle="${w.id}">
-      <span class="wk-tag ${w.modus || ''}">${w.id}</span>
+      <span class="wk-tag ${w.modus || ''}">${basis}${w.basis ? '<i class="vdot"></i>' : ''}</span>
       <div><h3>${w.name}</h3><p class="meta">${when} · ${w.dauer}${done ? ` · <span class="up">${done}/${pflicht.length} heute</span>` : ''}</p></div>
       <span class="chev">${I.chev}</span>
     </button>
     <div class="wk-body">
+      ${w.modus ? '' : variantenHtml(w)}
       ${cChoice}
-      <p class="wk-note">${w.id !== 'C' || d === 6 ? w.hinweis + '<br>' : ''}<b>Aufwärmen:</b> ${w.aufwaermen}</p>
+      <p class="wk-note">${basis !== 'C' || w.basis || d === 6 ? w.hinweis + '<br>' : ''}<b>Aufwärmen:</b> ${w.aufwaermen}</p>
       ${db.training?.wk === w.id ? `<button class="xbtn voll" data-wopen>${PLAY} Training läuft · öffnen</button>`
         : db.training ? `<button class="xbtn" data-wplus="${w.id}">${I.plus} Zum laufenden Training hinzufügen</button>`
         : `<button class="xbtn voll" data-wstart="${w.id}">${PLAY} Training starten</button>`}

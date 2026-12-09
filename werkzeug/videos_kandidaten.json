@@ -5894,5 +5894,133 @@
    "kanal": "IronmasterPro",
    "dauer": 22
   }
+ ],
+ "Beinstrecker": [
+  {
+   "id": "qYxo9ZFvHQE",
+   "titel": "Leg Extension and Leg Curl - Machine Demo",
+   "kanal": "Yaralla Fitness Centre - Clinton",
+   "dauer": 33
+  },
+  {
+   "id": "8Jqof7z3QYM",
+   "titel": "Planet Fitness - How To Use Leg Extension Machine",
+   "kanal": "Planet Fitness Beginner",
+   "dauer": 78
+  },
+  {
+   "id": "swZQC689o9U",
+   "titel": "How to Use Leg Extension Machine for Best Results",
+   "kanal": "David Duncan",
+   "dauer": 155
+  },
+  {
+   "id": "uNYE8_9m1Wo",
+   "titel": "You’re Doing Leg Extensions Wrong – Dorian Yates & Andrew Huberman",
+   "kanal": "Bodybuildergreats",
+   "dauer": 76
+  },
+  {
+   "id": "KO0-I-JAi8Q",
+   "titel": "Jay Cutler's Training Tips: Leg Extension Targeting Upper Quads",
+   "kanal": "Muscle & Strength",
+   "dauer": 144
+  }
+ ],
+ "Ausfallschritt-Sprünge": [
+  {
+   "id": "AmgM_PjBq0I",
+   "titel": "Split Squat Jumps For Unilateral Power",
+   "kanal": "overtimeathletes",
+   "dauer": 91
+  },
+  {
+   "id": "o422UGQXVgs",
+   "titel": "Bulgarian Split Squat Jumps",
+   "kanal": "The Active Life",
+   "dauer": 18
+  },
+  {
+   "id": "DgZO1z2lh6M",
+   "titel": "Split Squat and Lunge Jumps",
+   "kanal": "Functional Fitness VA",
+   "dauer": 132
+  },
+  {
+   "id": "z_0Uf9HPvtk",
+   "titel": "Bulgarian Split Squat Jumps | RFESS Jump Training",
+   "kanal": "Simple Speed Coach",
+   "dauer": 206
+  },
+  {
+   "id": "W2yWyT6AEWk",
+   "titel": "How to do Bulgarian split squat high knee jumps Endgame Training Exercise Library",
+   "kanal": "Endgame Coaching",
+   "dauer": 11
+  }
+ ],
+ "Langhantel-Bankdrücken": [
+  {
+   "id": "lWFknlOTbyM",
+   "titel": "How to do the BARBELL BENCH PRESS! | 2 Minute Tutorial",
+   "kanal": "Max Euceda",
+   "dauer": 120
+  },
+  {
+   "id": "9_JPTA3ie7k",
+   "titel": "Barbell Bench Press - Chest Exercise",
+   "kanal": "MyTraining App",
+   "dauer": 66
+  },
+  {
+   "id": "EUjh50tLlBo",
+   "titel": "How to Do a Barbell Bench Press",
+   "kanal": "LIVESTRONG",
+   "dauer": 85
+  },
+  {
+   "id": "TT0ZIuESaL0",
+   "titel": "How to PROPERLY Incline Barbell Bench Press (FIX THIS!)",
+   "kanal": "Colossus Fitness",
+   "dauer": 162
+  },
+  {
+   "id": "SCVCLChPQFY",
+   "titel": "The Bench Press",
+   "kanal": "CrossFit",
+   "dauer": 55
+  }
+ ],
+ "Explosive Klimmzüge": [
+  {
+   "id": "Mk47nndUMHw",
+   "titel": "Chest-to-Bar Pull-Ups: Common Faults",
+   "kanal": "CrossFit",
+   "dauer": 153
+  },
+  {
+   "id": "tITm7RLfQUY",
+   "titel": "Chest to Bar Pull Up Progression (5 Step)",
+   "kanal": "TrainFTW",
+   "dauer": 64
+  },
+  {
+   "id": "GTShn8AOpYk",
+   "titel": "Explosive HIGH pull-ups VS. Normal pull-ups, what's the difference?",
+   "kanal": "Muscle-up Coaching",
+   "dauer": 131
+  },
+  {
+   "id": "xf69XHAs5w8",
+   "titel": "The Strict Chest-to-Bar Pull-Up",
+   "kanal": "CrossFit",
+   "dauer": 48
+  },
+  {
+   "id": "t6--LYioxoY",
+   "titel": "How to Do a Chest to Bar Pull Up Even With an Overhand Grip",
+   "kanal": "The Red Delta Project",
+   "dauer": 106
+  }
  ]
 }

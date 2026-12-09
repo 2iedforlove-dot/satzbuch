@@ -1109,5 +1109,29 @@ window.VIDEOS = {
   "titel": "How to do a Russian Kettlebell Swing by Wodstar",
   "kanal": "Wodstar",
   "dauer": 32
+ },
+ "Beinstrecker": {
+  "id": "qYxo9ZFvHQE",
+  "titel": "Leg Extension and Leg Curl - Machine Demo",
+  "kanal": "Yaralla Fitness Centre - Clinton",
+  "dauer": 33
+ },
+ "Ausfallschritt-Sprünge": {
+  "id": "AmgM_PjBq0I",
+  "titel": "Split Squat Jumps For Unilateral Power",
+  "kanal": "overtimeathletes",
+  "dauer": 91
+ },
+ "Langhantel-Bankdrücken": {
+  "id": "lWFknlOTbyM",
+  "titel": "How to do the BARBELL BENCH PRESS! | 2 Minute Tutorial",
+  "kanal": "Max Euceda",
+  "dauer": 120
+ },
+ "Explosive Klimmzüge": {
+  "id": "Mk47nndUMHw",
+  "titel": "Chest-to-Bar Pull-Ups: Common Faults",
+  "kanal": "CrossFit",
+  "dauer": 153
  }
 };

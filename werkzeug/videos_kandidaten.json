@@ -6151,7 +6151,38 @@
    "dauer": 32
   }
  ],
- "Außenrotation mit Band": [],
+ "Außenrotation mit Band": [
+  {
+   "id": "4fM554Org3o",
+   "titel": "Shoulder External Rotation with Resistance Band",
+   "kanal": "Onyx Physical Therapy and Wellness",
+   "dauer": 19
+  },
+  {
+   "id": "ybNV36DoRfY",
+   "titel": "Banded Shoulder External Rotation | Band | Strength and Conditioning Exercises",
+   "kanal": "Rehab My Patient",
+   "dauer": 40
+  },
+  {
+   "id": "lw5jkvrLwVw",
+   "titel": "Strengthen Your Rotator Cuff: Shoulder External Rotation with Mini Band",
+   "kanal": "Muscle & Motion",
+   "dauer": 147
+  },
+  {
+   "id": "_UvmPNGtlPM",
+   "titel": "Shoulder External Rotation with Resistive Band - Ask Doctor Jo",
+   "kanal": "AskDoctorJo",
+   "dauer": 38
+  },
+  {
+   "id": "sL7fvQ2DuGE",
+   "titel": "Shoulder Theraband External and Internal Rotation",
+   "kanal": "stoneclinicPT",
+   "dauer": 186
+  }
+ ],
  "Superman halten": [
   {
    "id": "g0Kr9Wd3CeQ",
@@ -6312,7 +6343,38 @@
    "dauer": 224
   }
  ],
- "SZ-Stirndrücken": [],
+ "SZ-Stirndrücken": [
+  {
+   "id": "GaK2da6B2zM",
+   "titel": "EZ Bar Skull Crushers: How To",
+   "kanal": "Hammer Fitness",
+   "dauer": 64
+  },
+  {
+   "id": "jR7Y5YcugYc",
+   "titel": "EZ BAR SKULL CRUSHER",
+   "kanal": "James Harrison",
+   "dauer": 62
+  },
+  {
+   "id": "eluOhtYkm-0",
+   "titel": "EZ Bar Skull Crusher - OPEX Exercise Library",
+   "kanal": "OPEX Fitness",
+   "dauer": 12
+  },
+  {
+   "id": "l3rHYPtMUo8",
+   "titel": "Barbell Skullcrusher",
+   "kanal": "Renaissance Periodization",
+   "dauer": 14
+  },
+  {
+   "id": "S0fmDR60X-o",
+   "titel": "How to do the SKULLCRUSHER! | 2 Minute Tutorial",
+   "kanal": "Max Euceda",
+   "dauer": 120
+  }
+ ],
  "Sissy Squat": [
   {
    "id": "alkK4JSsFWs",
@@ -6343,6 +6405,38 @@
    "titel": "Sissy Squat progressions #sissysquat #sissysquatprogressions #howtosissysquat",
    "kanal": "Flow Motion Fitness ",
    "dauer": 159
+  }
+ ],
+ "Liegestütze": [
+  {
+   "id": "IODxDxX7oi4",
+   "titel": "The Perfect Push Up | Do it right!",
+   "kanal": "Calisthenicmovement",
+   "dauer": 218
+  },
+  {
+   "id": "ck1X4o0B5nM",
+   "titel": "The Perfect Push-Up: A Step-By-Step Guide",
+   "kanal": "SaturnoMovement",
+   "dauer": 237
+  },
+  {
+   "id": "bBqwcKmxnnI",
+   "titel": "Perfect Pushup V2 Review",
+   "kanal": "BishopThinksFitness | Bishop’s Bootcamp™",
+   "dauer": 151
+  },
+  {
+   "id": "mECzqUIDWfU",
+   "titel": "How to do a proper push-up",
+   "kanal": "Yellow Dude",
+   "dauer": 75
+  },
+  {
+   "id": "zfA8sF2_QM8",
+   "titel": "How to Do Push Ups (STOP These 5 Mistakes!)",
+   "kanal": "Captain Workout",
+   "dauer": 106
   }
  ]
 }

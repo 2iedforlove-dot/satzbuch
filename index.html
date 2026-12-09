@@ -340,6 +340,7 @@ h1 i{color:var(--accent);font-style:normal}
 .wd .t.done{background:linear-gradient(180deg,#ff8650,#ff5a1f);color:var(--accent-ink);border-color:transparent}
 .wk-tag{border-radius:50%;font:400 25px/1 var(--serif);color:var(--accent);background:radial-gradient(circle at 30% 25%,rgba(255,106,43,.25),rgba(255,106,43,.04));box-shadow:inset 0 0 0 1px rgba(255,106,43,.35)}
 .wk-tag.low{font-size:17px;color:var(--sand);background:radial-gradient(circle at 30% 25%,rgba(228,201,166,.18),rgba(228,201,166,.03));box-shadow:inset 0 0 0 1px rgba(228,201,166,.3)}
+.wk-tag.kurz{font-size:17px;color:#ffb38f;background:radial-gradient(circle at 30% 25%,rgba(255,90,31,.22),rgba(255,90,31,.05));box-shadow:inset 0 0 0 1px rgba(255,120,60,.45)}
 .wk-tag.high{font-size:17px;color:var(--accent-ink);background:linear-gradient(180deg,#ff8650,#ff5a1f);box-shadow:0 4px 16px rgba(255,90,31,.3)}
 .wk-head h3{font:400 25px/1.05 var(--serif);letter-spacing:-.005em}
 .slot{background:rgba(255,240,225,.035);border:1px solid rgba(255,240,225,.04)}
@@ -761,6 +762,7 @@ function belebeDetail3d(){
 /* ---------- Navigation ---------- */
 let view = { name:'plan' };
 let metric = null, offen = null, xModus = 'low';
+const MODUS_NAME = { low: 'Low-Key', kurz: 'Kurz & hart', high: 'High-Key' };
 let sheetOpen = false;
 history.replaceState({ view }, '');
 function go(v, replace){
@@ -833,8 +835,8 @@ function renderPlan(){
     <p class="info" style="margin:0 2px 12px">${{ mix:'Skills mit Körpergewicht, Kraft mit Geräten.', cali:'Alles mit Körpergewicht, in Stufen.', gym:'Alles an Geräten, trainiert dieselben Muskeln.' }[currentStil()] || 'Eigene Auswahl. Tipp auf ⇄ neben einer Übung zum Wechseln.'}</p>
     ${WORKOUTS.map(w => workoutHtml(aktiv(w))).join('')}
     <h2 class="section"><span>Extra-Einheiten</span><span>wenn du Zeit hast</span></h2>
-    <div class="seg xseg">${[['low','Low-Key · locker'],['high','High-Key · hart']].map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <p class="info" style="margin:0 2px 12px">${xModus === 'low' ? 'Kurz und leicht. Passt auch an Tagen mit Tennis oder Leichtathletik und stört die Erholung nicht.' : 'Lange, harte Einheiten. Nur mit einem leichten Tag danach. Gespiegelte Plätze folgen deiner Stufe aus dem Wochenplan.'}</p>
+    <div class="seg xseg">${[['low','Low-Key'],['kurz','Kurz & hart'],['high','High-Key']].map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <p class="info" style="margin:0 2px 12px">${{ low: 'Kurz und leicht. Passt auch an Tagen mit Tennis oder Leichtathletik und stört die Erholung nicht.', kurz: 'Eine Muskelgruppe in 15–20 Minuten: wenige Übungen, kurze Pausen, der letzte Satz geht bis zum Versagen.', high: 'Lange, harte Einheiten. Nur mit einem leichten Tag danach. Gespiegelte Plätze folgen deiner Stufe aus dem Wochenplan.' }[xModus]}</p>
     ${(window.EXTRAS || []).filter(w => w.modus === xModus).map(workoutHtml).join('')}
     <h2 class="section"><span>So steigerst du dich</span></h2>
     <section class="card rules">
@@ -897,7 +899,7 @@ function workoutHtml(w){
   const pflicht = w.slots.filter(s => !s.optional);
   const done = pflicht.filter(s => setsToday(chosen(s).name).length).length;
   const xOn = w.modus && extraHeute() === w;
-  const when = w.modus ? (w.modus === 'high' ? 'High-Key' : 'Low-Key') + (xOn ? ' · <span class="up">heute dabei</span>' : '') : TAGE_LANG[d] + ((WOCHE[d] || []).length ? ' nachmittags' : '');
+  const when = w.modus ? MODUS_NAME[w.modus] + (xOn ? ' · <span class="up">heute dabei</span>' : '') : TAGE_LANG[d] + ((WOCHE[d] || []).length ? ' nachmittags' : '');
   const cChoice = basis === 'C' ? `
     <div class="seg"><button data-ctag="6" class="${d === 6 ? 'on' : ''}">Sa nachmittags</button><button data-ctag="0" class="${d === 0 ? 'on' : ''}">Sonntag</button></div>
     <p class="wk-note">${d === 6 ? 'Harte Tage bündeln: Leichtathletik und Beine am selben Tag, dann ist <b>Sonntag ganz frei</b>.' : 'Dann bleibt Samstagnachmittag frei, aber es gibt <b>keinen ganzen Ruhetag</b>. Montag ist Tennis.'}</p>` : '';
@@ -1535,7 +1537,7 @@ function openHinzu(q = ''){
   if(hinzuOffen === null) hinzuOffen = tr.wk || heutigeEinheit()?.id || '';
   const plan = ALLE_WK().map(w => {
     const namen = planNamen(w), neu = namen.filter(n => !imTraining(n)).length, auf = hinzuOffen === w.id;
-    const wann = w.modus ? (w.modus === 'high' ? 'High-Key' : 'Low-Key') : TAGE_LANG[gymDay(w.id)];
+    const wann = w.modus ? MODUS_NAME[w.modus] : TAGE_LANG[gymDay(w.id)];
     return `<section class="card apick ${auf ? 'open' : ''}">
       <button class="apick-h" data-aopen="${w.id}"><span class="wk-tag ${w.modus || ''}">${w.id}</span>
         <span style="min-width:0"><b>${esc(w.name)}</b><small>${wann} · ${namen.length} Übungen${neu < namen.length ? ` · ${namen.length - neu} schon drin` : ''}</small></span><span class="chev">${I.chev}</span></button>

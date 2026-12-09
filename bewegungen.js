@@ -997,6 +997,28 @@
       { t: 1.9, ...unten('L', 'R') } ] };
   })();
 
+  /* ---------- Kurz & hart (extras.js, K1–K6) ---------- */
+  B['Liegestütze'] = liegestuetz({ txt0: 'Hände knapp schulterbreit, Körper ein Brett' });
+  B['Klimmzüge Untergriff'] = { ...klimmzug({ az: .05, txt0: 'Untergriff, Hände schulterbreit' }), fokus: ['bizeps', 'ruecken'] };
+  B['SZ-Curls'] = curl({ props: [{ typ: 'lh', an: 'haende' }], txt1: 'Stange zur Brust, Ellbogen bleiben stehen' });
+  B['Kurzhantel-Flys'] = (() => { const sx = .12 - .46, top = .54 + .6;
+    return { dauer: 3.2, fokus: ['brust', 'schultern'], cam: 30, props: [BANK, { typ: 'kh', quer: true }], keys: [
+      { t: 0, ...LIEGEN, h: [sx, top], az: .1, ah: [0, -1], ahz: .7, txt: 'Hanteln über der Brust, Ellbogen leicht gebeugt' },
+      { t: .3, txt: 'in einem weiten Bogen öffnen' },
+      { t: 1.6, h: [sx + .02, .7], az: .62, txt: 'unten Dehnung in der Brust' },
+      { t: 1.9, txt: 'im Bogen zusammenführen' },
+      { t: 2.9, h: [sx, top], az: .1 } ] }; })();
+  B['Kabel-Flys'] = heben({ cam: 70, r: 14, dauer: 3.2, fokus: ['brust', 'schultern'],
+    start: { a: [118, 118], as: 74, as2: 74 }, oben: { a: [112, 112], as: 6, as2: 6 },
+    props: [{ typ: 'kabel', von: [0, 1.9, .95], an: 'L' }, { typ: 'kabel', von: [0, 1.9, -.95], an: 'R' }],
+    txt0: 'Kabel von oben, leicht vorgelehnt', txt1: 'Hände vor dem Bauch zusammen' });
+  B['Sissy Squat'] = { dauer: 3.4, fokus: ['beine'], cam: 15, props: [{ typ: 'block', c: [.5, .55], g: [.05, 1.1, .05] }], keys: [
+    { t: 0, ...STEH, r: 0, h: [.46, 1.0], az: .18, ah: [1, 0], txt: 'Hand am Halt, auf die Zehen' },
+    { t: .3, txt: 'Knie nach vorn schieben, Körper bleibt eine Linie' },
+    { t: 1.7, p: [.04, .62], r: -42, f: [0, .1], fa: 140, lh: [1, .3], h: [.46, .82], txt: 'tief, Oberkörper lehnt nach hinten' },
+    { t: 2.0, txt: 'mit den Oberschenkeln hochdrücken' },
+    { t: 3.1, ...STEH, r: 0, h: [.46, 1.0] } ] };
+
   for(const bw of Object.values(B)) if(bw.fade){ const l = bw.keys[bw.keys.length - 1]; if((l.t || 0) < bw.dauer - .05) bw.keys.push({ t: bw.dauer - .02 }); }
 
   window.BEWEGUNGEN = B;

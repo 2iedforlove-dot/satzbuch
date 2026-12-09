@@ -1134,6 +1134,12 @@ window.VIDEOS = {
   "kanal": "Kace Hollingsworth",
   "dauer": 47
  },
+ "Außenrotation mit Band": {
+  "id": "4fM554Org3o",
+  "titel": "Shoulder External Rotation with Resistance Band",
+  "kanal": "Onyx Physical Therapy and Wellness",
+  "dauer": 19
+ },
  "Superman halten": {
   "id": "g0Kr9Wd3CeQ",
   "titel": "Superman Hold Exercise | Form, Tips & Common Mistakes",
@@ -1170,11 +1176,23 @@ window.VIDEOS = {
   "kanal": "ScottHermanFitness",
   "dauer": 75
  },
+ "SZ-Stirndrücken": {
+  "id": "GaK2da6B2zM",
+  "titel": "EZ Bar Skull Crushers: How To",
+  "kanal": "Hammer Fitness",
+  "dauer": 64
+ },
  "Sissy Squat": {
   "id": "alkK4JSsFWs",
   "titel": "Can you do a Sissy? Try these progressions to the learn the Sissy Squat.",
   "kanal": "Swift Movement Academy",
   "dauer": 80
+ },
+ "Liegestütze": {
+  "id": "IODxDxX7oi4",
+  "titel": "The Perfect Push Up | Do it right!",
+  "kanal": "Calisthenicmovement",
+  "dauer": 218
  },
  "Ausfallschritt-Sprünge": {
   "id": "AmgM_PjBq0I",

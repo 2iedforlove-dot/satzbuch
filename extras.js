@@ -73,6 +73,7 @@
     aussenrot: { name: 'Außenrotation mit Band', art: 'cali', geraet: 'Band', stufe: 1, einheit: 'reps', bw: true, s: 2, von: 12, bis: 20, seite: true, yt: 'band external rotation shoulder', tipp: 'Ellbogen am Körper, 90° gebeugt, Unterarm langsam nach außen drehen. Schützt die Rotatorenmanschette bei Planche und Handstand.' },
     superman: { name: 'Superman halten', art: 'cali', geraet: 'Boden', stufe: 1, einheit: 'sec', bw: true, s: 3, von: 20, bis: 40, yt: 'superman hold exercise', tipp: 'Bauchlage, Arme und Beine gestreckt leicht anheben, Blick zum Boden. Das Gegenstück zum Hollow Body.' },
     beinstrecker: { name: 'Beinstrecker', art: 'gym', geraet: 'Maschine', einheit: 'reps', s: 3, von: 10, bis: 15, plus: 5, yt: 'leg extension machine form', tipp: 'Oben eine Sekunde halten, langsam ablassen. Stärkt die Sehne unter der Kniescheibe, gut gegen Springerknie.' },
+    liegestuetz: { name: 'Liegestütze', art: 'cali', geraet: 'Boden', stufe: 1, einheit: 'reps', bw: true, s: 3, von: 15, bis: 30, yt: 'perfect push up form', tipp: 'Hände knapp schulterbreit, Körper ein Brett, Brust bis knapp über den Boden. Als Finisher: so viele saubere wie möglich.' },
     sissy: { name: 'Sissy Squat', art: 'cali', geraet: 'Boden / Halt', stufe: 2, einheit: 'reps', bw: true, s: 3, von: 6, bis: 12, yt: 'sissy squat progression', tipp: 'An etwas festhalten, auf die Zehen, Knie nach vorn schieben und den Körper als gerade Linie nach hinten lehnen. Langsam, Knie gut aufwärmen.' },
     bandGehen: { name: 'Seitliches Gehen mit Band', art: 'cali', geraet: 'Miniband', stufe: 1, einheit: 'reps', bw: true, s: 2, von: 10, bis: 15, seite: true, yt: 'lateral band walk form', tipp: 'Band über den Knien oder Knöcheln, leicht in die Hocke, kleine Schritte zur Seite. Stabilisiert Knie und Hüfte beim Laufen.' },
     abduktor: { name: 'Abduktoren-Maschine', art: 'gym', geraet: 'Maschine', einheit: 'reps', s: 3, von: 12, bis: 15, plus: 5, yt: 'hip abduction machine form', tipp: 'Aufrecht sitzen, Knie kontrolliert nach außen drücken, langsam zurück. Gegenspieler der Adduktoren.' },
@@ -312,6 +313,71 @@
         { id: 'H9b', titel: 'Oberschenkel hinten schwer', gruppe: 'beine', pause: '2 min', std: 'Rumänisches Kreuzheben', optionen: [u('Nordic Curls'), u('Rumänisches Kreuzheben'), u('Glute-Ham Raise')] },
         { id: 'H9c', titel: 'Vorn isoliert', gruppe: 'beine', pause: '90 s', std: neu.beinstrecker.name, optionen: [neu.sissy, neu.beinstrecker] },
         { id: 'H9d', titel: 'Hinten isoliert', gruppe: 'beine', pause: '90 s', std: 'Beinbeuger sitzend', optionen: [u('Gleit-Beinbeuger'), u('Beinbeuger sitzend'), u('Beinbeuger liegend')] },
+      ],
+    },
+
+    /* ---------- Kurz & hart: eine Muskelgruppe, 15–20 min ----------
+       Wenige Übungen, kurze Pausen, der letzte Satz jeder Übung geht bis zum Versagen.
+       Passt an einen freien Tag oder nach dem Laufen, ersetzt aber keinen Wochenplan-Tag. */
+    {
+      id: 'K1', modus: 'kurz', name: 'Brust kurz & hart', kurz: 'Brust', dauer: '~15 min',
+      hinweis: 'Erst schwer drücken, dann gedehnt, zum Schluss Liegestütze bis nichts mehr geht. Pausen kurz halten. Letzter Satz Bankdrücken als Drop-Satz: Gewicht um ein Viertel runter und sofort weiter bis zum Versagen. Nicht am Tag vor Tag A.',
+      aufwaermen: '10 lockere Liegestütze, 2 Aufwärmsätze bei der ersten Übung (leicht, dann halbes Gewicht).',
+      slots: [
+        { id: 'K1a', titel: 'Schwer drücken', gruppe: 'push', pause: '90 s', std: 'Kurzhantel-Bankdrücken', optionen: [u('Ring-Dips'), u('Kurzhantel-Bankdrücken'), u('Brustpresse-Maschine')] },
+        { id: 'K1b', titel: 'Gedehnt', gruppe: 'push', pause: '60 s', std: neu.kabelFly.name, optionen: [neu.khFly, neu.kabelFly, u('Ring-Liegestütze')] },
+        { id: 'K1c', titel: 'Finisher bis zum Versagen', gruppe: 'push', pause: '60 s', std: neu.liegestuetz.name, optionen: [neu.liegestuetz, neu.diamant, u('Dips')] },
+      ],
+    },
+    {
+      id: 'K2', modus: 'kurz', name: 'Rücken kurz & hart', kurz: 'Rücken', dauer: '~15 min',
+      hinweis: 'Ein schwerer Zug von oben, ein Rudern, zum Schluss der Lat gestreckt. Bei Klimmzügen im letzten Satz bis zum Versagen, danach noch 3 langsame Negative (oben anfangen, 4 s runter). Nicht am Tag vor Tag B.',
+      aufwaermen: '2 × 15 Band Pull-Aparts, 30 s Hängen, 5 Scap-Pull-ups.',
+      slots: [
+        { id: 'K2a', titel: 'Von oben ziehen', gruppe: 'pull', pause: '90 s', std: 'Klimmzüge', auf: { 'Klimmzüge mit Band': 'Klimmzüge' }, optionen: [u('Klimmzüge mit Band'), u('Klimmzüge'), u('Latzug'), u('Archer-Klimmzüge')] },
+        { id: 'K2b', titel: 'Rudern', gruppe: 'pull', pause: '60 s', std: 'Brustgestütztes Rudern', optionen: [u('Ring-Rudern'), u('Brustgestütztes Rudern'), u('Kurzhantelrudern')] },
+        { id: 'K2c', titel: 'Lat-Finisher', gruppe: 'pull', pause: '60 s', std: 'Straight-Arm-Latzug', optionen: [u('Straight-Arm-Latzug'), u('Kurzhantel-Pullover')] },
+      ],
+    },
+    {
+      id: 'K3', modus: 'kurz', name: 'Schultern kurz & hart', kurz: 'Schultern', dauer: '~15 min',
+      hinweis: 'Drücken, dann Seitheben und hintere Schulter im Wechsel ohne Pause dazwischen. Beim letzten Satz Seitheben: wenn nichts mehr geht, noch 10 Teilwiederholungen unten. Nicht am Tag vor Tag A.',
+      aufwaermen: 'Arme kreisen, 2 × 10 Dislocates mit Band, 1 leichter Satz Drücken.',
+      slots: [
+        { id: 'K3a', titel: 'Über Kopf drücken', gruppe: 'push', pause: '90 s', std: 'Kurzhantel-Schulterdrücken', auf: { 'Pike-Liegestütze': 'Erhöhte Pike-Liegestütze' }, optionen: [u('Pike-Liegestütze'), u('Erhöhte Pike-Liegestütze'), u('Kurzhantel-Schulterdrücken'), u('Arnold-Press')] },
+        { id: 'K3b', titel: 'Seitliche Schulter', gruppe: 'push', pause: '30 s', std: neu.seitheben.name, optionen: [neu.yRaise, neu.seitheben, neu.kabelSeit] },
+        { id: 'K3c', titel: 'Hintere Schulter', gruppe: 'pull', pause: '60 s', std: neu.facePull.name, optionen: [neu.pullApart, neu.facePull, neu.reverseFly] },
+      ],
+    },
+    {
+      id: 'K4', modus: 'kurz', name: 'Arme kurz & hart', kurz: 'Arme', dauer: '~20 min',
+      hinweis: 'Bizeps und Trizeps im Wechsel: Satz Bizeps, Satz Trizeps, 60 s Pause. Die letzten beiden Übungen bis zum Pump, im letzten Satz bis zum Versagen. Danach einen Tag Pause für die Ellbogen.',
+      aufwaermen: '1 leichter Satz Curls und Trizepsdrücken, Handgelenke kreisen.',
+      slots: [
+        { id: 'K4a', titel: 'Bizeps schwer', gruppe: 'pull', pause: '30 s', std: neu.szCurls.name, optionen: [neu.chinUp, neu.szCurls, neu.khCurls] },
+        { id: 'K4b', titel: 'Trizeps schwer', gruppe: 'push', pause: '60 s', std: 'Dips', optionen: [u('Dips'), u('Enges Bankdrücken'), neu.diamant] },
+        { id: 'K4c', titel: 'Bizeps Finisher', gruppe: 'pull', pause: '30 s', std: neu.hammer.name, optionen: [neu.hammer, neu.kabelCurls, neu.ringCurls] },
+        { id: 'K4d', titel: 'Trizeps Finisher', gruppe: 'push', pause: '60 s', std: 'Trizepsdrücken am Kabel', optionen: [u('Trizepsdrücken am Kabel'), neu.ueberkopf, u('Bank-Dips')] },
+      ],
+    },
+    {
+      id: 'K5', modus: 'kurz', name: 'Bauch kurz & hart', kurz: 'Bauch', dauer: '~12 min',
+      hinweis: 'Drei Übungen als Runde, zwischen den Übungen kaum Pause, nach der Runde 90 s. Jede Wiederholung langsam und kontrolliert, Rücken bleibt rund statt ins Hohlkreuz zu fallen.',
+      aufwaermen: '1 min Unterarmstütz, 10 Dead Bugs.',
+      slots: [
+        { id: 'K5a', titel: 'Hängend', gruppe: 'core', pause: '15 s', std: 'Hängendes Beinheben', auf: { 'Hängendes Knieheben': 'Hängendes Beinheben', 'Hängendes Beinheben': 'Toes to Bar' }, optionen: [u('Hängendes Knieheben'), u('Hängendes Beinheben'), u('Toes to Bar')] },
+        { id: 'K5b', titel: 'Anti-Streckung', gruppe: 'core', pause: '15 s', std: 'Ab Wheel', auf: { 'Body Saw': 'Ab Wheel', 'Ab Wheel': 'Dragon Flag Negativ' }, optionen: [u('Body Saw'), u('Ab Wheel'), u('Dragon Flag Negativ')] },
+        { id: 'K5c', titel: 'Finisher', gruppe: 'core', pause: '90 s', std: 'Hollow Body Hold', optionen: [u('Hollow Body Hold'), u('V-Ups'), u('Kabel-Crunch')] },
+      ],
+    },
+    {
+      id: 'K6', modus: 'kurz', name: 'Oberschenkel kurz & hart', kurz: 'Beine', dauer: '~20 min',
+      hinweis: 'Einbeinig schwer, dann Beinbeuger, zum Schluss vorn bis es brennt. Letzter Satz Beinstrecker als Drop-Satz. Nicht am Tag vor dem Sprinttraining, einem Wettkampf oder Tag C.',
+      aufwaermen: '3 min Seilspringen, Beinpendel, 1 leichter Satz der ersten Übung pro Seite.',
+      slots: [
+        { id: 'K6a', titel: 'Einbeinig schwer', gruppe: 'beine', pause: '90 s', std: 'Bulgarische Split-Kniebeuge', auf: { 'Skater Squat': 'Pistol Squat' }, optionen: [u('Skater Squat'), u('Pistol Squat'), u('Bulgarische Split-Kniebeuge'), u('Hackenschmidt-Kniebeuge')] },
+        { id: 'K6b', titel: 'Beinbeuger', gruppe: 'beine', pause: '90 s', std: 'Nordic Curls', auf: { 'Gleit-Beinbeuger': 'Nordic Curls' }, optionen: [u('Gleit-Beinbeuger'), u('Nordic Curls'), u('Beinbeuger liegend')] },
+        { id: 'K6c', titel: 'Vorn bis es brennt', gruppe: 'beine', pause: '60 s', std: neu.beinstrecker.name, optionen: [neu.sissy, neu.beinstrecker, u('Goblet-Kniebeuge')] },
       ],
     },
   ];

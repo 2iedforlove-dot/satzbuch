@@ -6,11 +6,11 @@
 (() => {
   const alle = {};
   for (const w of [...window.WORKOUTS, ...(window.EXTRAS || [])]) for (const s of w.slots) for (const o of s.optionen || []) alle[o.name] ||= o;
-  const u = name => { if (!alle[name]) throw new Error('Übung fehlt im Plan: ' + name); return alle[name]; };
+  /* Fehlt eine Übung (z. B. weil das Handy noch eine alte extras.js im Speicher hat), wird sie übersprungen statt alles abzubrechen */
+  const u = name => { if (!alle[name]) console.warn('Übung fehlt im Plan: ' + name); return alle[name] || null; };
 
   /* Neue Übungen, die nur in den Varianten vorkommen */
   const neu = {
-    beinstrecker: { name: 'Beinstrecker', art: 'gym', geraet: 'Maschine', einheit: 'reps', s: 3, von: 10, bis: 15, plus: 2.5, yt: 'leg extension machine form', tipp: 'Rücken am Polster, Knie auf Höhe der Drehachse. Oben 1 s halten, langsam ablassen. Stärkt die Sehne unter der Kniescheibe.' },
     splitSpr: { name: 'Ausfallschritt-Sprünge', art: 'cali', geraet: 'Boden', stufe: 2, einheit: 'reps', bw: true, s: 3, von: 4, bis: 6, seite: true, yt: 'split squat jumps form', tipp: 'Aus dem tiefen Ausfallschritt hochspringen, in der Luft die Beine wechseln, weich landen. Wenige, dafür explosive Wiederholungen.' },
     lhBank: { name: 'Langhantel-Bankdrücken', art: 'gym', geraet: 'Langhantel + Bank', einheit: 'reps', s: 4, von: 4, bis: 6, plus: 2.5, yt: 'barbell bench press form', tipp: 'Schulterblätter zusammen und nach unten, Füße fest am Boden. Stange kontrolliert zur unteren Brust, nie ohne Sicherung schwer.' },
     explKlimm: { name: 'Explosive Klimmzüge', art: 'cali', geraet: 'Stange', stufe: 3, einheit: 'reps', bw: true, s: 4, von: 3, bis: 5, yt: 'explosive pull ups chest to bar', tipp: 'Aus dem toten Hang so schnell wie möglich hochziehen, bis die Brust die Stange berührt. Vorstufe für den Muscle-up.' },
@@ -25,7 +25,7 @@
       aufwaermen: '5 min Rad, Beinpendel, dann 2 leichte Sätze an der Beinpresse.',
       slots: [
         { id: 'CM1', titel: 'Drücken', gruppe: 'beine', pause: '2–3 min', std: 'Beinpresse', optionen: [u('Beinpresse'), u('Hackenschmidt-Kniebeuge'), u('Goblet-Kniebeuge'), u('Ausfallschritte an der Multipresse')] },
-        { id: 'CM2', titel: 'Vorderer Oberschenkel', gruppe: 'beine', pause: '90 s', std: neu.beinstrecker.name, optionen: [neu.beinstrecker, u('Step-ups'), u('Skater Squat')] },
+        { id: 'CM2', titel: 'Vorderer Oberschenkel', gruppe: 'beine', pause: '90 s', std: 'Beinstrecker', optionen: [u('Beinstrecker'), u('Sissy Squat'), u('Step-ups'), u('Skater Squat')] },
         { id: 'CM3', titel: 'Beinbeuger', gruppe: 'beine', pause: '90 s', std: 'Beinbeuger liegend', auf: { 'Gleit-Beinbeuger': 'Nordic Curls' }, optionen: [u('Beinbeuger liegend'), u('Beinbeuger sitzend'), u('Gleit-Beinbeuger'), u('Nordic Curls'), u('Glute-Ham Raise')] },
         { id: 'CM4', titel: 'Gesäß', gruppe: 'beine', pause: '2 min', std: 'Hip Thrust', auf: { 'Hüftbrücke': 'Einbeinige Hüftbrücke' }, optionen: [u('Hip Thrust'), u('Rückenstrecker'), u('Hüftbrücke'), u('Einbeinige Hüftbrücke')] },
         { id: 'CM5', titel: 'Innenseite', gruppe: 'beine', pause: '60 s', std: 'Adduktoren-Maschine', optionen: [u('Adduktoren-Maschine'), u('Copenhagen Plank'), u('Cossack Squat')] },
@@ -139,9 +139,17 @@
   /* Gespiegelte Plätze übernehmen Übungen und Leiter aus dem Wochenplan */
   const slots = {};
   for (const w of window.WORKOUTS) for (const s of w.slots) slots[s.id] = s;
-  for (const w of window.VARIANTEN) for (const s of w.slots) if (s.wie) {
-    const m = slots[s.wie];
-    if (!m) throw new Error('Platz fehlt: ' + s.wie);
-    Object.assign(s, { gruppe: m.gruppe, pause: m.pause, std: m.std, optionen: m.optionen, auf: m.auf });
+  for (const w of window.VARIANTEN) for (const s of w.slots) {
+    if (s.wie) {
+      const m = slots[s.wie];
+      if (!m) throw new Error('Platz fehlt: ' + s.wie);
+      Object.assign(s, { gruppe: m.gruppe, pause: m.pause, std: m.std, optionen: m.optionen, auf: m.auf });
+      continue;
+    }
+    s.optionen = s.optionen.filter(Boolean);
+    if (!s.optionen.length) continue;
+    if (!s.optionen.some(o => o.name === s.std)) s.std = s.optionen[0].name;
+    for (const [a, b] of Object.entries(s.auf || {})) if (!s.optionen.some(o => o.name === a) || !s.optionen.some(o => o.name === b)) delete s.auf[a];
   }
+  for (const w of window.VARIANTEN) w.slots = w.slots.filter(s => s.optionen.length);
 })();

@@ -1110,11 +1110,71 @@ window.VIDEOS = {
   "kanal": "Wodstar",
   "dauer": 32
  },
+ "Kurzhantel-Flys": {
+  "id": "Nhvz9EzdJ4U",
+  "titel": "How To Do A Dumbbell Chest Fly",
+  "kanal": "PureGym",
+  "dauer": 16
+ },
+ "Kabel-Flys": {
+  "id": "Iwe6AmxVf7o",
+  "titel": "How To: High Cable Chest Fly",
+  "kanal": "ScottHermanFitness",
+  "dauer": 132
+ },
+ "Schrägbank-Curls": {
+  "id": "e3zNNfjJszA",
+  "titel": "Incline Dumbbell Curl Form (How-To in 90 Seconds)",
+  "kanal": "Mike | J2FIT Strength & Conditioning",
+  "dauer": 92
+ },
+ "Ring-Trizepsstrecken": {
+  "id": "1BriNYJU0nE",
+  "titel": "How To Perform Tricep Extensions With Gymnastic Rings Workout",
+  "kanal": "Kace Hollingsworth",
+  "dauer": 47
+ },
+ "Superman halten": {
+  "id": "g0Kr9Wd3CeQ",
+  "titel": "Superman Hold Exercise | Form, Tips & Common Mistakes",
+  "kanal": "FIT.nl",
+  "dauer": 16
+ },
  "Beinstrecker": {
   "id": "qYxo9ZFvHQE",
   "titel": "Leg Extension and Leg Curl - Machine Demo",
   "kanal": "Yaralla Fitness Centre - Clinton",
   "dauer": 33
+ },
+ "Seitliches Gehen mit Band": {
+  "id": "6eoK_yxY8Ak",
+  "titel": "Lateral band walks | Ohio State Sports Medicine",
+  "kanal": "Ohio State Wexner Medical Center",
+  "dauer": 42
+ },
+ "Abduktoren-Maschine": {
+  "id": "w3wq6lWAY2U",
+  "titel": "How to Use the Life Fitness Hip Abduction Machine (Correct Form & Setup)",
+  "kanal": "Fitness 19",
+  "dauer": 102
+ },
+ "Klimmzüge Untergriff": {
+  "id": "mRy9m2Q9_1I",
+  "titel": "Proper Chin-Up Form",
+  "kanal": "KILO Strength Society Education",
+  "dauer": 60
+ },
+ "SZ-Curls": {
+  "id": "aEscWJ3dS3w",
+  "titel": "How To: Outside-Grip EZ-Bar Curl",
+  "kanal": "ScottHermanFitness",
+  "dauer": 75
+ },
+ "Sissy Squat": {
+  "id": "alkK4JSsFWs",
+  "titel": "Can you do a Sissy? Try these progressions to the learn the Sissy Squat.",
+  "kanal": "Swift Movement Academy",
+  "dauer": 80
  },
  "Ausfallschritt-Sprünge": {
   "id": "AmgM_PjBq0I",

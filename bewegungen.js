@@ -1019,6 +1019,69 @@
     { t: 2.0, txt: 'mit den Oberschenkeln hochdrücken' },
     { t: 3.1, ...STEH, r: 0, h: [.46, 1.0] } ] };
 
+  /* ---------- Katalog (katalog.js) ---------- */
+  gleich('Hip Thrust', 'Hip Thrust an der Maschine', 'Hip Thrust an der Multipresse', 'B-Stance Hip Thrust');
+  gleich('Hüftbrücke', 'Hüftbrücke mit Band', 'Frog Pumps');
+  gleich('Kniebeuge', 'Kniebeuge an der Multipresse');
+  gleich('Goblet-Kniebeuge', 'Goblet-Kniebeuge mit erhöhten Fersen');
+  gleich('Klimmzüge', 'Klimmzüge mit Zusatzgewicht', 'Negative Klimmzüge');
+  gleich('Latzug', 'Latzug mit engem Griff');
+  gleich('Langhantelrudern', 'Pendlay-Rudern');
+  gleich('Langhantel-Bankdrücken', 'Bankdrücken an der Multipresse');
+  gleich('SZ-Curls', 'Langhantel-Curls');
+  gleich('Liegestütze', 'Klatsch-Liegestütze');
+  gleich('Langhantel-Überkopfdrücken', 'Push Press');
+  gleich('Rückenstrecker', 'Hyperextension mit Po-Fokus');
+  gleich('Kabel-Flys', 'Kabel-Flys von oben');
+  {
+    const HT = B['Hip Thrust'], HB = B['Hüftbrücke'];
+    B['Kurzhantel-Hip-Thrust'] = { ...HT, props: [HT.props[0], { typ: 'kh', an: 'mitte', quer: true }] };
+    B['Einbeiniger Hip Thrust'] = { ...HT, props: [HT.props[0]], keys: HT.keys.map((k, i) => i === 0 ? { ...k, R: { l: [60, 60] }, txt: 'Schultern an der Bank, ein Bein in der Luft' } : k) };
+    B['Glute Bridge mit Langhantel'] = { ...HB, fokus: ['gesaess'], props: [{ typ: 'lh', an: 'huefte' }],
+      keys: HB.keys.map((k, i) => { if(i) return k; const k0 = { ...k, hb: [-.22, .16], az: .2, ah: [0, 1], txt: 'Rücken am Boden, Stange auf der Hüfte' }; delete k0.a; return k0; }) };
+    B['Hüftbrücke halten'] = { dauer: 5, fokus: ['gesaess', 'beinbeuger'], keys: [
+      { ...HB.keys[0], t: 0 },
+      { t: 1, p: [-.02, .42], r: -124, txt: 'hoch und halten, Po fest anspannen' },
+      { t: 3.6, txt: 'halten …' },
+      { t: 4.6, p: [0, .13], r: -94 } ] };
+  }
+  B['Donkey Kicks'] = { dauer: 2.8, fokus: ['gesaess'], keys: [
+    { t: 0, ...VIER, txt: 'Vierfüßlerstand, Knie bleibt gebeugt' },
+    { t: 1, R: { l: [265, 355] }, txt: 'Fußsohle zur Decke drücken' },
+    { t: 1.4, txt: 'langsam zurück, Rücken bleibt flach' },
+    { t: 2.5, R: { l: [180, 270] } } ] };
+  B['Fire Hydrants'] = { dauer: 2.8, fokus: ['gesaess'], cam: 55, keys: [
+    { t: 0, ...VIER, txt: 'Vierfüßlerstand' },
+    { t: 1, R: { ls: 62 }, txt: 'Knie gebeugt seitlich anheben' },
+    { t: 1.4, txt: 'Hüfte bleibt gerade, langsam zurück' },
+    { t: 2.5, R: { ls: 0 } } ] };
+  const PFOSTEN = { typ: 'block', c: [.5, .55], g: [.05, 1.1, .05] };
+  B['Kabel-Kickbacks'] = { dauer: 2.8, fokus: ['gesaess'], cam: 20, props: [PFOSTEN, { typ: 'kabel', von: [.62, .1, -.1], an: 'fussR' }], keys: [
+    { t: 0, ...STEH, r: 14, h: [.46, 1.05], az: .18, ah: [1, 0], R: { l: [176, 180] }, txt: 'leicht vorgebeugt, Kabel am Fuß' },
+    { t: 1, R: { l: [228, 234] }, txt: 'Bein nach hinten-oben, Po anspannen' },
+    { t: 1.4, txt: 'langsam zurück, kein Hohlkreuz' },
+    { t: 2.5, R: { l: [176, 180] } } ] };
+  B['Kabel-Abduktion stehend'] = { dauer: 2.8, fokus: ['gesaess'], cam: 75, props: [{ typ: 'kabel', von: [.05, .1, .7], an: 'fussR' }], keys: [
+    { t: 0, ...STEH, a: [180, 180], as: 10, R: { l: [180, 180], ls: -4 }, txt: 'Kabel am äußeren Fuß' },
+    { t: 1, R: { ls: 38 }, txt: 'Bein gestreckt zur Seite führen' },
+    { t: 1.4, txt: 'langsam zurück, Oberkörper ruhig' },
+    { t: 2.5, R: { ls: -4 } } ] };
+  B['Kabel-Adduktion'] = { dauer: 2.8, fokus: ['oberschenkel'], cam: 75, props: [{ typ: 'kabel', von: [.05, .1, -.9], an: 'fussR' }], keys: [
+    { t: 0, ...STEH, a: [180, 180], as: 10, R: { l: [180, 180], ls: 28 }, txt: 'Kabel am inneren Fuß, Bein außen' },
+    { t: 1, R: { ls: -10 }, txt: 'vor dem Standbein vorbeiziehen' },
+    { t: 1.4, txt: 'langsam zurück' },
+    { t: 2.5, R: { ls: 28 } } ] };
+  B['Sumo-Kniebeuge'] = kniebeuge({ breit: .2, r1: 20, rueck: -.15, tief: .5, arme: { a: [180, 180], az: -.1 }, props: [{ typ: 'kh', an: 'mitte', quer: true }], fokus: ['gesaess', 'beine', 'oberschenkel'], txt0: 'breiter Stand, Hantel hängt zwischen den Beinen', txt2: 'Knie nach außen, Oberkörper aufrecht' });
+  B['Sumo-Kreuzheben'] = (() => { const s = hinge({ p: [-.15, .6], r: 40, az: .05, props: [{ typ: 'lh', an: 'haende' }], fokus: ['gesaess', 'beine', 'beinbeuger'], txt0: 'sehr breiter Stand, Griff innen', txt2: 'Knie nach außen, Brust hoch' });
+    s.keys[0] = { ...s.keys[0], fz: .22 }; return s; })();
+  B['Good Mornings'] = (() => { const s = hinge({ p: [-.24, .9], r: 78, props: [{ typ: 'lh', an: 'nacken' }], txt0: 'Stange auf dem oberen Rücken, Knie leicht gebeugt', txt2: 'Oberkörper fast waagrecht, Rücken gerade' });
+    const k0 = { ...s.keys[0], hb: [.3, -.11], az: .32, ah: [-.3, -1], ahz: .4 }; delete k0.a; s.keys[0] = k0; return s; })();
+  B['Rumänisches Kreuzheben mit Kurzhanteln'] = hinge({ p: [-.26, .88], r: 76, props: [{ typ: 'kh' }], txt0: 'Hanteln vor den Beinen, Knie leicht gebeugt', txt2: 'Hanteln an den Beinen entlang, Dehnung hinten' });
+  B['Kreuzheben mit gestreckten Beinen'] = hinge({ p: [-.2, .93], r: 84, props: [{ typ: 'lh', an: 'haende' }], txt0: 'Knie fast gestreckt', txt2: 'nur so tief, wie der Rücken gerade bleibt' });
+  B['Kniebeuge ohne Gewicht'] = kniebeuge({ r1: 32, arme: { a: [92, 92], az: .06 }, props: [], txt0: 'hüftbreit, Arme nach vorn' });
+  B['Box-Kniebeuge'] = { ...B['Kniebeuge'], props: [...B['Kniebeuge'].props, { typ: 'block', c: [-.3, .2], g: [.4, .4, .45], holz: true }],
+    keys: B['Kniebeuge'].keys.map((k, i) => i === 2 ? { ...k, txt: 'kurz auf der Box absitzen, Spannung halten' } : k) };
+
   for(const bw of Object.values(B)) if(bw.fade){ const l = bw.keys[bw.keys.length - 1]; if((l.t || 0) < bw.dauer - .05) bw.keys.push({ t: bw.dauer - .02 }); }
 
   window.BEWEGUNGEN = B;

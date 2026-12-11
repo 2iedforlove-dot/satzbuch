@@ -1,4 +1,4 @@
-"""Sucht zu jeder Übung aus plan.js kurze YouTube-Videos (unter 4 Minuten) und schreibt videos.js.
+"""Sucht zu jeder Übung aus plan.js, extras.js, varianten.js und katalog.js kurze YouTube-Videos (unter 4 Minuten) und schreibt videos.js.
 
 Es wird nichts heruntergeladen: die App bettet die Videos über youtube-nocookie.com ein.
 Aufruf:  python werkzeug/videos_suchen.py            (nur fehlende Übungen)
@@ -17,10 +17,10 @@ PRUEF = ROOT / 'werkzeug' / 'videos_einbettbar.json'
 
 def uebungen():
     """Name und Suchbegriff aller Übungen aus plan.js (per Node ausgewertet)."""
-    js = ("global.window={};require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);const m={};"
-          "for(const w of [...window.WORKOUTS,...window.EXTRAS,...window.VARIANTEN])for(const s of w.slots)for(const o of s.optionen)m[o.name]=o.yt;"
+    js = ("global.window=global;require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);require(process.argv[4]);const m={};"
+          "for(const w of [...window.WORKOUTS,...window.EXTRAS,...window.VARIANTEN])for(const s of w.slots)for(const o of s.optionen)m[o.name]=o.yt;for(const x of window.KATALOG_NEU)m[x.n]=x.yt;"
           "console.log(JSON.stringify(m))")
-    return json.loads(subprocess.check_output(['node', '-e', js, str(PLAN), str(ROOT / 'extras.js'), str(ROOT / 'varianten.js')], text=True, encoding='utf-8'))
+    return json.loads(subprocess.check_output(['node', '-e', js, str(PLAN), str(ROOT / 'extras.js'), str(ROOT / 'varianten.js'), str(ROOT / 'katalog.js')], text=True, encoding='utf-8'))
 
 def sekunden(text):
     teile = [int(x) for x in text.split(':')]

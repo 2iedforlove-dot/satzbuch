@@ -1211,5 +1211,869 @@ window.VIDEOS = {
   "titel": "Chest-to-Bar Pull-Ups: Common Faults",
   "kanal": "CrossFit",
   "dauer": 153
+ },
+ "Hip Thrust an der Maschine": {
+  "id": "dkf8iq4sh8k",
+  "titel": "How to PROPERLY Machine Hip Thrust With Perfect Form",
+  "kanal": "Colossus Fitness",
+  "dauer": 145
+ },
+ "Hip Thrust an der Multipresse": {
+  "id": "s6u3ESE4kMg",
+  "titel": "Smith Machine Hip Thrusts",
+  "kanal": "Avid Fitness",
+  "dauer": 57
+ },
+ "Kurzhantel-Hip-Thrust": {
+  "id": "29OfN4ztW_g",
+  "titel": "Dumbbell Hip Thrust (FULL TUTORIAL) - Glute Exercises for Beginners",
+  "kanal": "Mike | J2FIT Strength & Conditioning",
+  "dauer": 81
+ },
+ "Einbeiniger Hip Thrust": {
+  "id": "L4nTaesNm0E",
+  "titel": "Single Leg Dumbbell Hip Thrust (Full Tutorial) - Glute Exercises for Beginners",
+  "kanal": "Mike | J2FIT Strength & Conditioning",
+  "dauer": 60
+ },
+ "B-Stance Hip Thrust": {
+  "id": "Ot8l427nWIY",
+  "titel": "B Stance Hip Thrusts",
+  "kanal": "Die Tryin Company",
+  "dauer": 47
+ },
+ "Glute Bridge mit Langhantel": {
+  "id": "cirBJ4FrxXQ",
+  "titel": "Barbell Glute Bridge",
+  "kanal": "The Active Life",
+  "dauer": 21
+ },
+ "Hüftbrücke mit Band": {
+  "id": "GjLPEfu5PN0",
+  "titel": "Basic Banded Glute Bridge",
+  "kanal": "Testosterone Nation",
+  "dauer": 105
+ },
+ "Hüftbrücke halten": {
+  "id": "cmkMMjo0fRo",
+  "titel": "Isometric Glute Bridge Hold: How to",
+  "kanal": "Mobility Doc",
+  "dauer": 126
+ },
+ "Frog Pumps": {
+  "id": "rgljhH1X4vc",
+  "titel": "How to Do Frog Pumps for Bigger Glutes (Glute Activation & Form Tips)",
+  "kanal": "Colossus Fitness",
+  "dauer": 92
+ },
+ "Kabel-Kickbacks": {
+  "id": "l4zReIOfPCQ",
+  "titel": "How To Cable Kickback (Glute Kickback Form Tutorial)",
+  "kanal": "Coach Jazz",
+  "dauer": 93
+ },
+ "Glute-Kickback-Maschine": {
+  "id": "owbd2TcRcLs",
+  "titel": "Glute Builder by Precor Kickback Machine Tutorial",
+  "kanal": "Anytime Fitness Chilliwack",
+  "dauer": 47
+ },
+ "Donkey Kicks": {
+  "id": "KgghFOMKnkE",
+  "titel": "How to PROPERLY Perform Donkey Kicks For Glute Gains (TRY THIS!)",
+  "kanal": "Colossus Fitness",
+  "dauer": 105
+ },
+ "Fire Hydrants": {
+  "id": "IRkRgk2Gc1E",
+  "titel": "How to Do a Fire Hydrant Exercise: A Guide from Physical Therapists",
+  "kanal": "Hinge Health",
+  "dauer": 43
+ },
+ "Clamshells mit Band": {
+  "id": "MYosRQfFs6A",
+  "titel": "Banded Clamshell | Band | Strength and Conditioning Exercises",
+  "kanal": "Rehab My Patient",
+  "dauer": 40
+ },
+ "Seitliches Beinheben liegend": {
+  "id": "iTkcbPUuTes",
+  "titel": "Side-Lying Leg Raise (Glute Med)",
+  "kanal": "Gavin Buehler",
+  "dauer": 122
+ },
+ "Kabel-Abduktion stehend": {
+  "id": "bGlm-qTnfTI",
+  "titel": "How To Do A STANDING CABLE HIP ABDUCTION | Exercise Demonstration Video and Guide",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 40
+ },
+ "Abduktion mit Band sitzend": {
+  "id": "evslMlzxhuU",
+  "titel": "Seated Banded Hip Abduction",
+  "kanal": "Jenny LaBaw",
+  "dauer": 50
+ },
+ "Monster Walk mit Band": {
+  "id": "hE4UsbLMjC8",
+  "titel": "Resistance Band Monster Walk",
+  "kanal": "Clench Fitness",
+  "dauer": 212
+ },
+ "Kabel-Pull-Through": {
+  "id": "4oZ_0_bQcOg",
+  "titel": "How to Do Cable Pull Throughs",
+  "kanal": "Chris and Eric Martinez",
+  "dauer": 83
+ },
+ "Sumo-Kreuzheben": {
+  "id": "JbY72Him34Q",
+  "titel": "How To Correctly Perform A Sumo Deadlift",
+  "kanal": "PureGym",
+  "dauer": 60
+ },
+ "Sumo-Kniebeuge": {
+  "id": "QqvTW0pzLFw",
+  "titel": "4-3-1 Dumbbell Sumo Squat",
+  "kanal": "Men's Health",
+  "dauer": 59
+ },
+ "Reverse Hyperextension": {
+  "id": "MT0U96RqkhM",
+  "titel": "Reverse Hyperextension for Low Back Pain? | Sciatica Relief",
+  "kanal": "RehabFix",
+  "dauer": 42
+ },
+ "Hyperextension mit Po-Fokus": {
+  "id": "miOnXoBNbmU",
+  "titel": "Glute Focused Back Extension",
+  "kanal": "Katie Orlic",
+  "dauer": 51
+ },
+ "Knicks-Ausfallschritt": {
+  "id": "cVYnf2CFO9M",
+  "titel": "How to perform  a Curtsy Lunge",
+  "kanal": "Dedham Health & Athletic Complex",
+  "dauer": 70
+ },
+ "Ausfallschritt rückwärts von der Erhöhung": {
+  "id": "W0wZ-yk6WR4",
+  "titel": "Deficit Reverse Lunge",
+  "kanal": "Fit Together Personal Training",
+  "dauer": 47
+ },
+ "Hohe Step-ups": {
+  "id": "KGyVfgh0fhk",
+  "titel": "High Stepup",
+  "kanal": "Men's Health",
+  "dauer": 62
+ },
+ "Rumänisches Kreuzheben mit Kurzhanteln": {
+  "id": "hQgFixeXdZo",
+  "titel": "Dumbbell Romanian (RDL) Deadlift |TECHNIQUE for Beginners",
+  "kanal": "Mike | J2FIT Strength & Conditioning",
+  "dauer": 79
+ },
+ "Kreuzheben mit gestreckten Beinen": {
+  "id": "CN_7cz3P-1U",
+  "titel": "Stiff Legged Deadlift",
+  "kanal": "Renaissance Periodization",
+  "dauer": 15
+ },
+ "Kickstand-Kreuzheben": {
+  "id": "93jCohkGzJQ",
+  "titel": "Single Leg Kickstand RDL",
+  "kanal": "The Active Life",
+  "dauer": 30
+ },
+ "Beinbeuger stehend": {
+  "id": "0aTuGuYYm2A",
+  "titel": "Standing single leg curl machine demo",
+  "kanal": "GidiPT",
+  "dauer": 30
+ },
+ "Kurzhantel-Beinbeuger liegend": {
+  "id": "ZHlBSI6JPsA",
+  "titel": "How to: Lying Leg Curl With a Dumbbell at Home",
+  "kanal": "LIVESTRONG",
+  "dauer": 85
+ },
+ "Beinbeuger mit Gymnastikball": {
+  "id": "xK0inkzCDyo",
+  "titel": "Stability Ball Hamstring Curl to strengthen legs",
+  "kanal": "Melita ReGen Lab + Performance Center",
+  "dauer": 65
+ },
+ "Hüftbrücke mit Füßen auf der Bank": {
+  "id": "AJmROVEXi4I",
+  "titel": "How to do ELEVATED GLUTE BRIDGE: technique and common mistakes",
+  "kanal": "Get Exercise Confident",
+  "dauer": 125
+ },
+ "Good Mornings": {
+  "id": "WXD7lqv4Y0k",
+  "titel": "Good Morning Exercise - How to Demo -  Strengthen Hamstrings & Lower Back",
+  "kanal": "Group HIIT",
+  "dauer": 29
+ },
+ "Kniebeuge ohne Gewicht": {
+  "id": "zhGVm7IBPuY",
+  "titel": "BHIP How to: Air Squat",
+  "kanal": "UCLA",
+  "dauer": 48
+ },
+ "Kniebeuge an der Multipresse": {
+  "id": "AHnX-aimA4E",
+  "titel": "How To: Smith Machine- Squat",
+  "kanal": "ScottHermanFitness",
+  "dauer": 136
+ },
+ "Pendelkniebeuge": {
+  "id": "4FKn1LvUDHI",
+  "titel": "avoiding common pendulum squat mistakes",
+  "kanal": "Get fit daily",
+  "dauer": 24
+ },
+ "Gürtel-Kniebeuge": {
+  "id": "NLTbFwW6wPg",
+  "titel": "Belt Squat Form Mistakes Destroying Your Gains",
+  "kanal": "Joey Thurman",
+  "dauer": 122
+ },
+ "Box-Kniebeuge": {
+  "id": "rMEPHwNhQfo",
+  "titel": "Box Squat Movement Demo",
+  "kanal": "The Active Life",
+  "dauer": 22
+ },
+ "Zercher-Kniebeuge": {
+  "id": "eDf49a4Vx5k",
+  "titel": "Zercher Squats",
+  "kanal": "The Barbell Physio",
+  "dauer": 15
+ },
+ "Goblet-Kniebeuge mit erhöhten Fersen": {
+  "id": "RUXLuZ_GLrE",
+  "titel": "Heel Elevated Goblet Squat For Blasting Quads",
+  "kanal": "nutritioneering",
+  "dauer": 44
+ },
+ "Pistol Squat auf die Box": {
+  "id": "vo4wzSG3QT0",
+  "titel": "Pistol Box Squat",
+  "kanal": "Kyle Norman",
+  "dauer": 18
+ },
+ "Split-Kniebeuge": {
+  "id": "hXpGSa5HYqY",
+  "titel": "How to do a SPLIT SQUAT",
+  "kanal": "Atomic Athlete",
+  "dauer": 25
+ },
+ "Einbeinige Beinpresse": {
+  "id": "BsOg0iBKs6A",
+  "titel": "Exercise Tutorial - Single leg press (glute bias)",
+  "kanal": "josh cowan",
+  "dauer": 33
+ },
+ "Beinstrecker einbeinig": {
+  "id": "I1F58vIjbvc",
+  "titel": "How To: Seated Single-Leg Extension (Cybex)",
+  "kanal": "ScottHermanFitness",
+  "dauer": 139
+ },
+ "Reverse Nordic": {
+  "id": "M4QeCiP5jIw",
+  "titel": "The Reverse Nordic Curl - a challenging exercise for your knee extensors",
+  "kanal": "Matthias von HNL Physiotherapie",
+  "dauer": 101
+ },
+ "Wandsitzen": {
+  "id": "cWTZ8Am1Ee0",
+  "titel": "How to Do a Wall Sit Exercise | 30 Seconds | MedBridge",
+  "kanal": "Medbridge",
+  "dauer": 28
+ },
+ "Spanische Kniebeuge": {
+  "id": "KkFB-9qMPAg",
+  "titel": "Spanish Squat - Chair variation",
+  "kanal": "Dr. Christy Lee",
+  "dauer": 32
+ },
+ "Kabel-Adduktion": {
+  "id": "EHq78mQYLbI",
+  "titel": "Cable Hip Abduction & Adduction",
+  "kanal": "Just Raw Skill",
+  "dauer": 44
+ },
+ "Adduktion liegend": {
+  "id": "fU1uwigjn1g",
+  "titel": "Side Lying Hip Adduction and Internal Rotation Strengthening Exercise",
+  "kanal": "Mobility Doc",
+  "dauer": 93
+ },
+ "Copenhagen Plank mit Knie": {
+  "id": "bU8aazv5voo",
+  "titel": "Short Lever Copenhagen Plank Tutorial - Proper Form and Technique",
+  "kanal": "Runna",
+  "dauer": 31
+ },
+ "Adduktoren-Drücken mit Ball": {
+  "id": "zOMrudaGHFQ",
+  "titel": "Adductor Ball Squeeze",
+  "kanal": "Mondo Sports Therapy",
+  "dauer": 26
+ },
+ "Wadenheben an der Multipresse": {
+  "id": "_-v83A-xams",
+  "titel": "Smith Machine Calf Raises ‐  Quick Instructional Video",
+  "kanal": "IKON Fitness",
+  "dauer": 31
+ },
+ "Esel-Wadenheben": {
+  "id": "XpKjmJjkCWg",
+  "titel": "donkey calf raise calves",
+  "kanal": "macrowaive",
+  "dauer": 58
+ },
+ "Wadenheben sitzend mit Kurzhantel": {
+  "id": "fFWpWJy8ybU",
+  "titel": "How To: Dumbbell Seated Calf Raise",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 46
+ },
+ "Wadenheben mit gebeugtem Knie": {
+  "id": "PGzcmhEsFdw",
+  "titel": "Calf Raises - Importance of Straight and Bent Knee Versions!",
+  "kanal": "PAIN SLAYERS GRACEVILLE PHYSIO",
+  "dauer": 113
+ },
+ "Knieheben stehend mit Band": {
+  "id": "joqsqQ8Gpwc",
+  "titel": "Banded Hip Flexor Strength - Standing March",
+  "kanal": "Dave Paczkowski",
+  "dauer": 42
+ },
+ "Langhantel-Schrägbankdrücken": {
+  "id": "7UB2HQg5FNY",
+  "titel": "Incline Barbell Bench Press - Chest Exercise",
+  "kanal": "MyTraining App",
+  "dauer": 57
+ },
+ "Negativ-Bankdrücken": {
+  "id": "Pf1nDoqx_1A",
+  "titel": "Decline Dumbbell Bench Press  - Chest Exercise - Bodybuilding.com",
+  "kanal": "Bodybuilding.com",
+  "dauer": 44
+ },
+ "Bankdrücken an der Multipresse": {
+  "id": "jjYdpy5qECk",
+  "titel": "Master the Smith Machine Bench Press: Perfect Form Step-by-Step ✅",
+  "kanal": "Idris",
+  "dauer": 103
+ },
+ "Schräge Brustpresse-Maschine": {
+  "id": "m0hxaheGG_E",
+  "titel": "Arsenal Strength Incline Chest Press Machine Tutorial",
+  "kanal": "Business & Bodybuilding",
+  "dauer": 64
+ },
+ "Butterfly-Maschine": {
+  "id": "wsNAD1BpiaE",
+  "titel": "HOW TO DO USE THE PEC DECK MACHINE| Coach Kelly Cues",
+  "kanal": "Kelly Matthews",
+  "dauer": 215
+ },
+ "Kabel-Flys von unten": {
+  "id": "KFl3Re5UbPo",
+  "titel": "How To: Low To High Cable Fly",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 47
+ },
+ "Kabel-Flys von oben": {
+  "id": "cITkrjS-Lgw",
+  "titel": "High to Low Cable Fly",
+  "kanal": "Melita ReGen Lab + Performance Center",
+  "dauer": 33
+ },
+ "Kurzhantel-Schrägbank-Flys": {
+  "id": "idAvu2HvqSQ",
+  "titel": "HOW TO: Incline Dumbbell Fly || PERFECT FORM (GROWTH & STRENGTH)",
+  "kanal": "ScottHermanFitness",
+  "dauer": 141
+ },
+ "Scheiben-Pressen": {
+  "id": "cIoUZOnypS8",
+  "titel": "Svend Press | Exercise Guide",
+  "kanal": "Bodybuilding.com",
+  "dauer": 50
+ },
+ "Liegestütze Füße erhöht": {
+  "id": "5QFjmotLfW4",
+  "titel": "How to perform decline push ups with good form",
+  "kanal": "Shawn Adair",
+  "dauer": 52
+ },
+ "Liegestütze an der Bank": {
+  "id": "cfns5VDVVvk",
+  "titel": "How To Do An Incline Push Up",
+  "kanal": "Train With Adby - Personal Training Gym",
+  "dauer": 133
+ },
+ "Archer-Liegestütze": {
+  "id": "25t7UBYCMbE",
+  "titel": "Archer Pushup, How to and Benefit",
+  "kanal": "SuperHuman Fitness",
+  "dauer": 48
+ },
+ "Einarmige Liegestütze": {
+  "id": "Fkwmqe3LJ5A",
+  "titel": "From Zero to One-Arm Pushup 💪",
+  "kanal": "GravityDefiance",
+  "dauer": 35
+ },
+ "Klatsch-Liegestütze": {
+  "id": "EYwWCgM198U",
+  "titel": "How to Do Clapping Push Ups | Mike Vazquez",
+  "kanal": "Bodybuilding.com",
+  "dauer": 62
+ },
+ "Seitheben-Maschine": {
+  "id": "pyjvL1DlAfg",
+  "titel": "The RIGHT Way to Use the Lateral Raise Machine",
+  "kanal": "Colossus Fitness",
+  "dauer": 147
+ },
+ "Seitheben mit Band": {
+  "id": "oHCxtt6g7UA",
+  "titel": "Build Wider Shoulders with Resistance Bands : Lateral Raise for Middle Deltoid",
+  "kanal": "Undersun Fitness",
+  "dauer": 116
+ },
+ "Vorgebeugtes Seitheben": {
+  "id": "evXOlgLTPCw",
+  "titel": "Bent Over Dumbbell Reverse Fly",
+  "kanal": "daniellagimodierept",
+  "dauer": 35
+ },
+ "Kabel-Reverse-Flys": {
+  "id": "bQTWUT3Am08",
+  "titel": "How To PROPERLY Do Cable Rear Delt Fly (TRY THIS!)",
+  "kanal": "Colossus Fitness",
+  "dauer": 138
+ },
+ "Aufrechtes Rudern": {
+  "id": "K0dYqPCaO14",
+  "titel": "How-To Perform Upright Rows | Dumbbell Exercise Tutorial",
+  "kanal": "Buff Dudes Workouts",
+  "dauer": 104
+ },
+ "Push Press": {
+  "id": "iaBVSJm78ko",
+  "titel": "The Push Press",
+  "kanal": "CrossFit",
+  "dauer": 63
+ },
+ "Außenrotation am Kabel": {
+  "id": "4JxAQjjlBaU",
+  "titel": "Rotator Cuff External Rotation Cable Machine | Optimum Whealth",
+  "kanal": "Optimum Whealth",
+  "dauer": 34
+ },
+ "Einarmiges Kabelrudern": {
+  "id": "1jN6qeXdvWA",
+  "titel": "Single Arm Cable Row - Tutorial",
+  "kanal": "Robur Exercise Library",
+  "dauer": 37
+ },
+ "Rudern an der Maschine": {
+  "id": "TeFo51Q_Nsc",
+  "titel": "How To Use The Seated Row Machine",
+  "kanal": "PureGym",
+  "dauer": 61
+ },
+ "Pendlay-Rudern": {
+  "id": "dqiD5jqw-_o",
+  "titel": "Pendlay Rows Vs Bent Over Barbell Rows",
+  "kanal": "Sober Fitness",
+  "dauer": 138
+ },
+ "Seal-Rudern": {
+  "id": "fBgDGkfT8Rc",
+  "titel": "Exercise Index - Seal Rows",
+  "kanal": "mountaindog1",
+  "dauer": 144
+ },
+ "Meadows-Rudern": {
+  "id": "G-jU1aPVhnY",
+  "titel": "How to Meadows Row \"The Right Way\"",
+  "kanal": "mountaindog1",
+  "dauer": 115
+ },
+ "Latzug mit engem Griff": {
+  "id": "8hzVLzu-RJk",
+  "titel": "Close Grip Lat Pulldown Form | 6 Quick Tips",
+  "kanal": "nutritioneering",
+  "dauer": 51
+ },
+ "Klimmzüge mit Zusatzgewicht": {
+  "id": "wk2HkH2_3m0",
+  "titel": "How to Build an Incredible Physique with Weighted Pull ups",
+  "kanal": "Kinobody",
+  "dauer": 117
+ },
+ "Negative Klimmzüge": {
+  "id": "3w8Pnbl70SQ",
+  "titel": "How To Do Negative Pull Ups",
+  "kanal": "Calixpert",
+  "dauer": 55
+ },
+ "Rudern mit Band": {
+  "id": "LSkyinhmA8k",
+  "titel": "How To Do A Resistance Band Row",
+  "kanal": "Get Healthy U - with Chris Freytag",
+  "dauer": 49
+ },
+ "Latzug mit Band": {
+  "id": "8zv8Pray4-w",
+  "titel": "Lat Pulldown with Resistance Band",
+  "kanal": "Neil & Linds - RWND Fit",
+  "dauer": 43
+ },
+ "Tischrudern": {
+  "id": "dTQaYYmKx-A",
+  "titel": "Bodyweight Row Using Table",
+  "kanal": "Ian McMillan ",
+  "dauer": 34
+ },
+ "Türrahmen-Rudern mit Handtuch": {
+  "id": "gfbPulQmzT0",
+  "titel": "DoorKnob Towel Row",
+  "kanal": "Prestige-Fit",
+  "dauer": 43
+ },
+ "Langhantel-Shrugs": {
+  "id": "9xGqgGFAtiM",
+  "titel": "Barbell Shrug - Shoulder Exercise - Bodybuilding.com",
+  "kanal": "Bodybuilding.com",
+  "dauer": 39
+ },
+ "Kurzhantel-Shrugs": {
+  "id": "cJRVVxmytaM",
+  "titel": "How To: Dumbbell Shrugs",
+  "kanal": "ScottHermanFitness",
+  "dauer": 102
+ },
+ "Nackenheben mit Scheibe": {
+  "id": "hYqVUHC-GhE",
+  "titel": "How To: Weight Plate Neck Extension",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 51
+ },
+ "Nackenbeugen mit Scheibe": {
+  "id": "ajcwzDCvQS0",
+  "titel": "Plate Loaded Neck Flexion",
+  "kanal": "Coach Wayland",
+  "dauer": 16
+ },
+ "Nacken-Isometrie mit der Hand": {
+  "id": "kwKq9n8ima4",
+  "titel": "How to Perform Neck Isometric Rehab Exercises for Neck Pain, Strength, and Stability",
+  "kanal": "Washington Park Chiropractic",
+  "dauer": 30
+ },
+ "Langhantel-Curls": {
+  "id": "ZQWL7omZh94",
+  "titel": "Barbell Curl: Good vs. Bad Form",
+  "kanal": "Testosterone Nation",
+  "dauer": 41
+ },
+ "Scott-Curls": {
+  "id": "Gydpcouclx8",
+  "titel": "Conquer the EZ-Bar Preacher Curl, Max Out Your Biceps",
+  "kanal": "Men's Health",
+  "dauer": 86
+ },
+ "Konzentrations-Curls": {
+  "id": "zcMh1frWru4",
+  "titel": "Want Bigger Arms? Do Concentration Curls Like THIS - Dorian Yates",
+  "kanal": "Bodybuildergreats",
+  "dauer": 52
+ },
+ "Spider-Curls": {
+  "id": "z1uuyKW5PRk",
+  "titel": "Dumbbell Spider Curl Form (How-To in 90 Seconds)",
+  "kanal": "Mike | J2FIT Strength & Conditioning",
+  "dauer": 91
+ },
+ "Bizepscurl-Maschine": {
+  "id": "MAAd2MYz5i8",
+  "titel": "Bicep Curl Machine Tutorial | Beginner’s Guide to Gym Machines (Build Muscle & Strength)",
+  "kanal": "Tim Bullici",
+  "dauer": 137
+ },
+ "Kabel-Curls hinter dem Körper": {
+  "id": "4O24gFksZ04",
+  "titel": "How To: Bayesian Cable Curl",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 75
+ },
+ "Bizeps-Curls mit Band": {
+  "id": "AaA7Yj3zHiU",
+  "titel": "How to do Bicep curls with resistance bands | YuryFit",
+  "kanal": "YuryFit",
+  "dauer": 27
+ },
+ "Trizeps-Kickbacks": {
+  "id": "6SS6K3lAwZ8",
+  "titel": "How To: Tricep Kickback (Dumbbell)",
+  "kanal": "ScottHermanFitness",
+  "dauer": 90
+ },
+ "Kurzhantel-Trizepsstrecken über Kopf": {
+  "id": "-Vyt2QdsR7E",
+  "titel": "How To: Standing Overhead Dumbbell Tricep Extension",
+  "kanal": "ScottHermanFitness",
+  "dauer": 103
+ },
+ "Einarmiges Trizepsdrücken am Kabel": {
+  "id": "RhkRr9eyOzQ",
+  "titel": "Single Arm Tricep Pushdowns: How To",
+  "kanal": "Hammer Fitness",
+  "dauer": 42
+ },
+ "JM-Press": {
+  "id": "UoFXp2jlWXY",
+  "titel": "The correct grip for JM Press - form and setup with Hypertrophy Coach Joe Bennett",
+  "kanal": "Hypertrophy Coach",
+  "dauer": 146
+ },
+ "Trizepsstrecken an der Maschine": {
+  "id": "jZWhrtxrFS0",
+  "titel": "Tricep Extension Machine Tutorial for Gym Beginners",
+  "kanal": "Tim Bullici",
+  "dauer": 124
+ },
+ "Trizepsstrecken mit Band": {
+  "id": "a5rUdCeTtSE",
+  "titel": "Resistance Band Tricep Extensions",
+  "kanal": "SKLZ",
+  "dauer": 48
+ },
+ "Sphinx-Liegestütze": {
+  "id": "wJfn8qOjdJ0",
+  "titel": "Sphinx Push Ups for Bigger Triceps | No Equipment Arm Workout | cult fit | @cult.official",
+  "kanal": "wearecult",
+  "dauer": 44
+ },
+ "Reverse Curls": {
+  "id": "uiH-2J85mzI",
+  "titel": "How to do dumbbell reverse curls",
+  "kanal": "Dr. Spencer Nadolsky",
+  "dauer": 56
+ },
+ "Reverse Handgelenk-Curls": {
+  "id": "FW7URAaC-vE",
+  "titel": "How To: Reverse Seated Wrist Curl",
+  "kanal": "ScottHermanFitness",
+  "dauer": 74
+ },
+ "Handgelenk-Roller": {
+  "id": "-lOFG0U_rlY",
+  "titel": "Wrist Roller - Forearm Exercise - Bodybuilding.com",
+  "kanal": "Bodybuilding.com",
+  "dauer": 40
+ },
+ "Scheiben-Kneifgriff": {
+  "id": "qG3qJXQMjjw",
+  "titel": "Plate Pinch Grip Hold",
+  "kanal": "Grown Strong",
+  "dauer": 16
+ },
+ "Hängen am Handtuch": {
+  "id": "tTeAcQdG73s",
+  "titel": "Towel Grip Dead Hang",
+  "kanal": "CrossFit Ceylon",
+  "dauer": 44
+ },
+ "Handtrainer": {
+  "id": "kq3zjEN_Fsc",
+  "titel": "Hand Grip Exercise - How to Use Strengtheners",
+  "kanal": "Gadget Zone",
+  "dauer": 176
+ },
+ "Crunches": {
+  "id": "O0pIQ2UqeCY",
+  "titel": "Abdominal Crunch",
+  "kanal": "California Department of Public Health",
+  "dauer": 78
+ },
+ "Fahrrad-Crunches": {
+  "id": "eqg47ZuGZXQ",
+  "titel": "Strengthening the core: Bicycle Crunch",
+  "kanal": "UCLA Health",
+  "dauer": 59
+ },
+ "Russian Twists": {
+  "id": "wkD8rjkodUI",
+  "titel": "How to Do a Russian Twist | Ab Workout",
+  "kanal": "Howcast",
+  "dauer": 92
+ },
+ "Beinheben liegend": {
+  "id": "3oIpxsn6FxQ",
+  "titel": "Perfect Lying Leg Raises Form to Strengthen Your Core & Avoid Back Pain",
+  "kanal": "Mobility Doc",
+  "dauer": 135
+ },
+ "Mountain Climbers": {
+  "id": "ruQ4ZwncXBg",
+  "titel": "Marines Force Fitness-Mountain Climbers",
+  "kanal": "U.S. Forces Fitness",
+  "dauer": 24
+ },
+ "Seitliches Knieheben hängend": {
+  "id": "Xuq8dvY45Wk",
+  "titel": "Hanging Knee Raise Oblique Twist",
+  "kanal": "TruForm Nutrition",
+  "dauer": 29
+ },
+ "Dragon Flag": {
+  "id": "U5pviWt7sMo",
+  "titel": "Core Strength Technique: Dragon Flags",
+  "kanal": "Coach Myers",
+  "dauer": 35
+ },
+ "Langhantel-Rollout": {
+  "id": "3C1TRMJveXo",
+  "titel": "Barbell Rollout",
+  "kanal": "The Active Life",
+  "dauer": 19
+ },
+ "Stir the Pot": {
+  "id": "1r63Wa2YzRY",
+  "titel": "Stir The Pot Exercise | Safe And Effective Core Exercise For Lower Back Pain",
+  "kanal": "Dr. Carl Baird",
+  "dauer": 113
+ },
+ "Pallof-Press mit Band": {
+  "id": "y1fOBVtANdM",
+  "titel": "How to do a Standing Banded Pallof Press",
+  "kanal": "TurnFit - Vancouver Personal Trainers",
+  "dauer": 39
+ },
+ "Seitbeugen mit Kurzhantel": {
+  "id": "BDXhn8ta3Vo",
+  "titel": "Dumbbell Side Bends",
+  "kanal": "The Barbell Physio",
+  "dauer": 25
+ },
+ "Bärengang": {
+  "id": "Ee1BQNI6zN4",
+  "titel": "Bear Crawl",
+  "kanal": "BSR Physical Therapy",
+  "dauer": 41
+ },
+ "Rückenstrecker-Maschine": {
+  "id": "HAS0dQ8O3-U",
+  "titel": "Life Fitness Back Extension Machine",
+  "kanal": "Marshall Recreation Center",
+  "dauer": 26
+ },
+ "Superman-Heben": {
+  "id": "J9zXkxUAfUA",
+  "titel": "Core Exercise: Superman",
+  "kanal": "Children's Hospital Colorado",
+  "dauer": 63
+ },
+ "Burpees": {
+  "id": "G2hv_NYhM-A",
+  "titel": "How To Do Burpees With Proper Form",
+  "kanal": "BuiltLean®",
+  "dauer": 69
+ },
+ "Thruster": {
+  "id": "Zvt5-mugUco",
+  "titel": "How To Do Barbell Thrusters | Exercise Guide",
+  "kanal": "Bodybuilding.com",
+  "dauer": 113
+ },
+ "Wall Balls": {
+  "id": "EqjGKsiIMCE",
+  "titel": "The Wall-Ball Shot",
+  "kanal": "CrossFit",
+  "dauer": 50
+ },
+ "Türkisches Aufstehen": {
+  "id": "sgd8n917Zv0",
+  "titel": "How to do a Turkish get-up",
+  "kanal": "Furthermore from Equinox",
+  "dauer": 28
+ },
+ "Battle Ropes": {
+  "id": "DfuvSn73Up4",
+  "titel": "Battle Ropes Basics",
+  "kanal": "Testosterone Nation",
+  "dauer": 27
+ },
+ "Rudergerät": {
+  "id": "6_eLpWiNijE",
+  "titel": "How To Use The Rowing Machine",
+  "kanal": "PureGym",
+  "dauer": 60
+ },
+ "Schlittenziehen": {
+  "id": "WmyURPVZYbo",
+  "titel": "Sled Drag/Pull (VMO/Quads)",
+  "kanal": "Phys Troop, Al Gayson, Royal Marines PTI & ERI",
+  "dauer": 39
+ },
+ "Bergsprints": {
+  "id": "VzHQUh5jzsI",
+  "titel": "⛰️ Hill Sprints Tutorial",
+  "kanal": "TaylorMade Coaching & Events",
+  "dauer": 150
+ },
+ "Kettlebell-Umsetzen": {
+  "id": "H4C21y08Wfw",
+  "titel": "How to do Kettlebell Clean / Easy Kettlebell Clean Drill",
+  "kanal": "Pavel Krotov",
+  "dauer": 83
+ },
+ "Katze-Kuh": {
+  "id": "LIVJZZyZ2qM",
+  "titel": "Cat - Cow Stretch",
+  "kanal": "Dr. Dawn",
+  "dauer": 15
+ },
+ "Brustwirbel-Rotation": {
+  "id": "C8wzQhlXPx8",
+  "titel": "How to do a Thoracic Rotation stretch",
+  "kanal": "Medibank",
+  "dauer": 25
+ },
+ "Taubenhaltung": {
+  "id": "Nz3gOPDNx5Q",
+  "titel": "Pigeon Pose - Hip Rotator Stretch - CORE Chiropractic",
+  "kanal": "CORE Chiropractic",
+  "dauer": 76
+ },
+ "Wadendehnung an der Wand": {
+  "id": "tUA4MO1kXV8",
+  "titel": "Wall calf stretch for calf pain",
+  "kanal": "The Running PTs",
+  "dauer": 33
+ },
+ "Sprunggelenk-Mobilisation": {
+  "id": "ElrpduJn92Y",
+  "titel": "Knee To Wall Exercise for Ankle Mobility",
+  "kanal": "Dr. Jess Harvey, Osteopath & Health Coach",
+  "dauer": 53
+ },
+ "Weltbeste Dehnung": {
+  "id": "vRWGwwLSIUQ",
+  "titel": "Worlds greatest stretch",
+  "kanal": "Pia Seeberg",
+  "dauer": 114
  }
 };

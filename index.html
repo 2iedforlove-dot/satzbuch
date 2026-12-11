@@ -431,6 +431,30 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 220px)}
 .arow .ad svg{width:16px;height:16px}
 .arow.drin .ad{background:var(--accent);color:var(--accent-ink)}
 .arow:active{background:var(--surface2)}
+/* Katalog */
+.listseg{margin:-4px 0 12px}
+.listseg .num,.katchips .num{opacity:.55;font-size:.9em;margin-left:3px}
+.katchips{padding-top:12px}
+.katseg{margin:10px 0 0}
+.kcard{padding:2px 0}
+.krow{display:grid;grid-template-columns:1fr auto;align-items:center}
+.krow + .krow{border-top:1px solid var(--line)}
+.kmain{display:flex;align-items:center;gap:2px;text-align:left;padding:11px 6px 11px 14px;min-width:0}
+.kmain b{display:block;font-weight:650;font-size:15px;line-height:1.25}
+.kmain small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.kmain .cdot{flex:none;margin-right:9px}
+.kmain:active{background:var(--surface2)}
+.kadd{width:40px;height:40px;margin-right:8px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);transition:transform .12s}
+.kadd:active{transform:scale(.9)}
+.kadd svg{width:17px;height:17px}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kbtns:empty{display:none}
+.kbtns .smallbtn{display:inline-flex;align-items:center;gap:6px}
+.kbtns .smallbtn svg{width:15px;height:15px}
+.arow .ad svg{transform:rotate(0)}
+.arow[data-kopen] .ad{background:none;color:var(--muted)}
+.arow[data-kopen] .ad svg{transform:rotate(-90deg)}
+.arow b .cdot{margin-right:8px}
 .apick{padding:0;overflow:hidden;margin-bottom:8px}
 .apick-h{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px}
 .apick-h .wk-tag{width:36px;height:36px;font-size:15px;border-radius:11px}
@@ -469,6 +493,7 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 220px)}
 <script src="plan.js"></script>
 <script src="extras.js"></script>
 <script src="varianten.js"></script>
+<script src="katalog.js"></script>
 <script src="videos.js"></script>
 <script src="bewegungen.js"></script>
 <script>
@@ -544,7 +569,7 @@ function guessGroup(name){
   if(/bauch|core|hollow|plank|sit|wheel|flag/.test(n)) return 'core';
   return 'sonst';
 }
-function groupOf(id){ const ex = db.ex[id]; if(!ex) return 'sonst'; return ex.gruppe || optionFor(ex.name)?.slot.gruppe || guessGroup(ex.name); }
+function groupOf(id){ const ex = db.ex[id]; if(!ex) return 'sonst'; const k = katalogFor(ex.name); return ex.gruppe || optionFor(ex.name)?.slot.gruppe || (k ? MUSKEL_GROB(k.m) : guessGroup(ex.name)); }
 
 /* Übungen und Sätze */
 function setsOf(id){ return db.sets.filter(s => s.ex === id).sort((a,b) => a.t - b.t); }
@@ -964,12 +989,130 @@ function openSwap(slotId){
 
 /* ---------- Übungsliste ---------- */
 function renderList(){
-  const ids = exercisesSorted();
-  app.innerHTML = `
-    ${header(ids.length ? `${ids.length} ${ids.length === 1 ? 'Übung' : 'Übungen'}` : 'Dein Verlauf', 'Übungen')}
-    ${ids.length ? `<ul class="list">${ids.map(rowHtml).join('')}</ul>` : emptyHtml()}`;
-  bindEmpty();
-  app.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => go({ name:'ex', id:b.dataset.ex }));
+  const ids = exercisesSorted(), K = window.KATALOG || [];
+  if(!listModus) listModus = ids.length ? 'verlauf' : 'katalog';
+  const seg = `<div class="seg listseg">
+      <button data-lm="katalog" class="${listModus === 'katalog' ? 'on' : ''}">Katalog <span class="num">${K.length}</span></button>
+      <button data-lm="verlauf" class="${listModus === 'verlauf' ? 'on' : ''}">Mein Verlauf <span class="num">${ids.length}</span></button></div>`;
+  if(listModus === 'katalog'){
+    const zahl = m => K.filter(x => x.m === m).length;
+    app.innerHTML = `
+      ${header('Alle Übungen nach Muskel', 'Übungen')}
+      ${seg}
+      <input class="field" id="katQ" type="search" placeholder="Suchen, z. B. Hip Thrust oder Kabel" value="${esc(katQ)}" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+      <div class="chips katchips">
+        <button class="chip ${katMuskel ? '' : 'on'}" data-km="">Alle</button>
+        ${(window.MUSKELN || []).map(m => `<button class="chip ${katMuskel === m.id ? 'on' : ''}" data-km="${m.id}">${esc(m.name)} <span class="num">${zahl(m.id)}</span></button>`).join('')}
+      </div>
+      <div class="seg katseg">
+        <button data-ko="" class="${katOhne ? '' : 'on'}">Alles</button>
+        <button data-ko="1" class="${katOhne ? 'on' : ''}">Ohne Gym-Geräte</button></div>
+      <div id="katListe"></div>`;
+    const q = document.getElementById('katQ');
+    q.oninput = () => { katQ = q.value; katListe(); };
+    app.querySelectorAll('[data-km]').forEach(b => b.onclick = () => {
+      katMuskel = b.dataset.km; app.querySelectorAll('[data-km]').forEach(c => c.classList.toggle('on', c === b)); katListe(); });
+    app.querySelectorAll('[data-ko]').forEach(b => b.onclick = () => {
+      katOhne = !!b.dataset.ko; app.querySelectorAll('[data-ko]').forEach(c => c.classList.toggle('on', c === b)); katListe(); });
+    const on = app.querySelector('.katchips .on'); if(on) on.parentElement.scrollLeft = on.offsetLeft - 40;
+    katListe();
+  } else {
+    app.innerHTML = `
+      ${header(ids.length ? `${ids.length} ${ids.length === 1 ? 'Übung' : 'Übungen'}` : 'Dein Verlauf', 'Übungen')}
+      ${seg}
+      ${ids.length ? `<ul class="list">${ids.map(rowHtml).join('')}</ul>` : emptyHtml()}`;
+    bindEmpty();
+    app.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => go({ name:'ex', id:b.dataset.ex }));
+  }
+  app.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { listModus = b.dataset.lm; render(); });
+}
+
+/* ---------- Katalog: alle Übungen nach Muskel, zum Nachschlagen und Eintragen ---------- */
+let listModus = null, katMuskel = '', katQ = '', katOhne = false;
+const MUSKEL_NAME = id => (window.MUSKELN || []).find(m => m.id === id)?.name || '';
+const MUSKEL_GROB = id => (window.MUSKELN || []).find(m => m.id === id)?.grob || 'sonst';
+function katalogFor(name){
+  const n = String(name || '').trim().toLowerCase(); if(!n) return null;
+  return (window.KATALOG || []).find(x => x.name.toLowerCase() === n) || null;
+}
+const katNorm = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[-’'/+·]/g, ' ');
+/* Passt ein Suchwort? 2 = Wortanfang, 1 = mitten im Wort (Bank|drücken), 0 = nein.
+   „rücken“ soll aber nicht in „drücken“ landen. */
+function katPasst(text, w){
+  let best = 0, i = text.indexOf(w);
+  while(i >= 0){
+    if(i === 0 || text[i - 1] === ' ') return 2;
+    if(w.length > 2 && !(text[i - 1] === 'd' && w.startsWith('r'))) best = 1;
+    i = text.indexOf(w, i + 1);
+  }
+  return best;
+}
+function katSuche(q, liste){
+  const worte = katNorm(q.trim()).split(/\s+/).filter(Boolean);
+  if(!worte.length) return liste;
+  return liste.map(x => {
+    const t = katNorm(`${x.name} ${x.geraet} ${MUSKEL_NAME(x.m)}`), n = katNorm(x.name);
+    let wert = 0;
+    for(const w of worte){ const p = katPasst(t, w); if(!p) return null; wert += p + (katPasst(n, w) ? 2 : 0); }
+    return { x, wert };
+  }).filter(Boolean).sort((a, b) => b.wert - a.wert).map(e => e.x);
+}
+function katTreffer(){
+  return katSuche(katQ, (window.KATALOG || []).filter(x => (!katMuskel || x.m === katMuskel) && (!katOhne || x.art === 'cali')));
+}
+function katRow(x){
+  const id = findEx(x.name), n = id ? setsOf(id).length : 0;
+  const extra = [hat3d(x.name) ? '3D' : '', videoOf(x.name) ? 'Video' : '', n ? `${n} ${n === 1 ? 'Satz' : 'Sätze'}` : ''].filter(Boolean);
+  return `<div class="krow"><button class="kmain" data-kopen="${esc(x.name)}"><span class="cdot ${x.art}"></span><span style="min-width:0"><b>${esc(x.name)}</b>
+      <small>${esc(x.geraet || '')}${x.plan ? ' · im Plan' : ''}${extra.length ? ' · ' + extra.join(' · ') : ''}</small></span></button>
+    <button class="kadd" data-klog="${esc(x.name)}" aria-label="Satz eintragen: ${esc(x.name)}">${I.plus}</button></div>`;
+}
+function katListe(){
+  const box = document.getElementById('katListe'); if(!box) return;
+  const t = katTreffer();
+  if(!t.length){ box.innerHTML = `<p class="info" style="text-align:center;margin:28px 0">Nichts gefunden. Im Eintragen-Fenster kannst du jede Übung auch frei eintippen.</p>`; return; }
+  const gruppen = katMuskel ? [{ id: katMuskel }] : (window.MUSKELN || []);
+  box.innerHTML = gruppen.map(m => {
+    const l = t.filter(x => x.m === m.id); if(!l.length) return '';
+    return `<h2 class="section"><span>${esc(MUSKEL_NAME(m.id))}</span><span class="num">${l.length}</span></h2>
+      <div class="card kcard">${l.map(katRow).join('')}</div>`;
+  }).join('');
+  box.querySelectorAll('[data-kopen]').forEach(b => b.onclick = () => openKatalog(b.dataset.kopen));
+  box.querySelectorAll('[data-klog]').forEach(b => b.onclick = () => openLog(b.dataset.klog));
+}
+function katZiel(k){
+  const po = optionFor(k.name);
+  return po ? zielText(po.opt) : `${k.s} × ${k.von}–${k.bis} ${k.einheit === 'sec' ? 's' : 'Wdh.'}${k.seite ? ' pro Seite' : ''}`;
+}
+function openKatalog(name){
+  const k = katalogFor(name); if(!k) return openLog(name);
+  const id = findEx(k.name), n = id ? setsOf(id).length : 0;
+  const ersatz = k.ersatz.map(katalogFor).filter(Boolean);
+  const gleich = (window.KATALOG || []).filter(x => x.m === k.m && x.name !== k.name && !k.ersatz.includes(x.name));
+  const ohne = gleich.filter(x => x.art === 'cali'), mit = gleich.filter(x => x.art === 'gym');
+  const zeile = x => `<button class="arow" data-kopen="${esc(x.name)}"><span style="min-width:0"><b><span class="cdot ${x.art}"></span>${esc(x.name)}</b><small>${esc(x.geraet || '')}${x.m !== k.m ? ' · ' + esc(MUSKEL_NAME(x.m)) : ''}</small></span><span class="ad">${I.chev}</span></button>`;
+  const block = (titel, rechts, l) => l.length ? `<h2 class="section"><span>${titel}</span><span>${rechts}</span></h2><div class="card" style="padding:2px 0">${l.map(zeile).join('')}</div>` : '';
+  const drin = imTraining(k.name);
+  openSheet(`
+    <div class="sheet-head"><div style="min-width:0"><h2>${esc(k.name)}</h2><p>${esc(MUSKEL_NAME(k.m))} · ${esc(k.geraet || '')}</p></div><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
+    <p class="info ziel">${k.plan ? 'Ziel im Plan' : 'Richtwert'}: ${katZiel(k)}</p>
+    ${k.tipp ? `<p class="info">${esc(k.tipp)}</p>` : ''}
+    <div style="margin-top:12px">${demoRow(k.name)}${videoRow(k.name)}</div>
+    <button class="primary" id="kLog" style="margin-top:14px">Satz eintragen</button>
+    <div class="kbtns">
+      ${db.training ? `<button class="smallbtn ghost" id="kTr">${drin ? `${I.check} Im Training` : `${I.plus} Ins laufende Training`}</button>` : ''}
+      ${id ? `<button class="smallbtn ghost" id="kVerlauf">Verlauf · ${n} ${n === 1 ? 'Satz' : 'Sätze'}</button>` : ''}
+    </div>
+    ${block('Statt dessen', 'gleiche Muskeln', ersatz)}
+    ${block(`Auch für ${esc(MUSKEL_NAME(k.m))}`, 'ohne Gym-Geräte', ohne.slice(0, 8))}
+    ${block(`Auch für ${esc(MUSKEL_NAME(k.m))}`, 'im Studio', mit.slice(0, 8))}`);
+  document.getElementById('closeBtn').onclick = () => closeSheet();
+  document.getElementById('kLog').onclick = () => openLog(k.name);
+  const tr = document.getElementById('kTr');
+  if(tr) tr.onclick = () => { if(!drin){ zumTraining([k.name]); toast(`${k.name} ist im Training`); render(); openKatalog(k.name); } };
+  const vl = document.getElementById('kVerlauf');
+  if(vl) vl.onclick = () => { closeSheet(true); go({ name:'ex', id }, true); };
+  sheet.querySelectorAll('[data-kopen]').forEach(b => b.onclick = () => openKatalog(b.dataset.kopen));
 }
 const emptyHtml = () => `<div class="empty">
     <div class="glyph">${I.bars}</div>
@@ -1249,7 +1392,9 @@ function openLog(name = ''){
 function applyDefaults(){
   const id = findEx(log.name), po = optionFor(log.name);
   log.pause = po ? pauseSec(po.slot.pause) : (db.ex[id]?.pause || 90);
+  const ko = !po && katalogFor(log.name);
   if(po){ log.unit = po.opt.einheit; log.w = po.opt.bw ? 0 : log.w; log.r = po.opt.von; }
+  else if(ko){ log.unit = ko.einheit; log.w = ko.bw ? 0 : log.w; log.r = ko.von; }
   if(id){
     if(db.ex[id].unit) log.unit = db.ex[id].unit;
     const s = setsOf(id); if(s.length){ const l = s[s.length-1]; log.w = l.w; log.r = l.r; }
@@ -1260,14 +1405,14 @@ function applyDefaults(){
   if(st){ log.w = st.w; log.r = o.von; }
 }
 function syncLog(){
-  const id = findEx(log.name), po = optionFor(log.name), named = !!log.name.trim();
+  const id = findEx(log.name), po = optionFor(log.name), ko = !po && katalogFor(log.name), named = !!log.name.trim();
   document.getElementById('w').value = fmt(log.w, 2);
   document.getElementById('r').value = log.r;
   const sec = log.unit === 'sec';
-  document.getElementById('wLabel').textContent = sec || po?.opt.bw || (id && modeOf(id) !== 'kg') ? 'Zusatz kg' : 'Gewicht kg';
+  document.getElementById('wLabel').textContent = sec || po?.opt.bw || (!id && ko?.bw) || (id && modeOf(id) !== 'kg') ? 'Zusatz kg' : 'Gewicht kg';
   document.getElementById('rLabel').textContent = sec ? 'Sekunden' : 'Wdh.';
   const us = document.getElementById('unitSeg');
-  us.style.display = named && !id && !po ? '' : 'none';
+  us.style.display = named && !id && !po && !ko ? '' : 'none';
   us.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.unit === log.unit));
 
   /* Plan-Übung: nur die Alternativen dieses Platzes. Sonst: zuletzt benutzte Übungen. */
@@ -1277,6 +1422,13 @@ function syncLog(){
   if(po){
     items = po.slot.optionen.map(o => ({ name: o.name, art: o.art, on: o.name.toLowerCase() === cur }));
     chipsT.innerHTML = `Alternativen für <b>${esc(po.slot.titel)}</b>`;
+  } else if(ko){
+    items = [ko.name, ...ko.ersatz].map(n => katalogFor(n) || { name: n }).map(x => ({ name: x.name, art: x.art, on: x.name.toLowerCase() === cur }));
+    chipsT.innerHTML = `Gleiche Muskeln: <b>${esc(MUSKEL_NAME(ko.m))}</b>`;
+  } else if(named && !id && cur.length > 1){
+    /* Getippter Name, den es noch nicht gibt: passende Übungen aus dem Katalog vorschlagen */
+    items = katSuche(cur, window.KATALOG || []).slice(0, 12).map(x => ({ name: x.name, art: x.art }));
+    chipsT.textContent = items.length ? 'Aus dem Katalog' : '';
   } else {
     items = exercisesSorted().slice(0, 12).map(x => ({ name: db.ex[x].name, on: x === id }));
     chipsT.textContent = items.length ? 'Zuletzt benutzt' : '';
@@ -1293,13 +1445,13 @@ function syncLog(){
   document.getElementById('pchips').innerHTML = pv.map(v => `<button class="${v === log.pause ? 'on' : ''}" data-p="${v}">${fmtClock(v)}</button>`).join('');
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { log.pause = +b.dataset.p; syncLog(); });
 
-  document.getElementById('ziel').textContent = po ? `Ziel: ${zielText(po.opt)} · Pause ${po.slot.pause}` : '';
+  document.getElementById('ziel').textContent = po ? `Ziel: ${zielText(po.opt)} · Pause ${po.slot.pause}` : ko ? `Richtwert: ${katZiel(ko)} · ${MUSKEL_NAME(ko.m)}` : '';
   const lastEl = document.getElementById('last');
   const ses = id ? sessions(id).filter(s => s.day !== today()) : [];
   if(ses.length){
     const s = ses[ses.length-1], mode = modeOf(id);
     lastEl.innerHTML = `Letztes Mal (${relDay(s.day)}): <b class="num">${s.sets.map(x => fmtSetPlain(x, mode).replace(' kg × ', '×')).join(' · ')}</b>`;
-  } else lastEl.textContent = named && !id ? (po ? 'Erstes Mal – starte locker.' : 'Neue Übung') : '';
+  } else lastEl.textContent = named && !id ? (po || ko ? 'Erstes Mal – starte locker.' : 'Neue Übung') : '';
   document.getElementById('saveBtn').disabled = !named;
   const pSlot = po && slotFor(log.name);
   document.getElementById('progBox').innerHTML = pSlot ? progHtml(pSlot, pSlot.optionen.find(x => x.name.toLowerCase() === cur)) : '';
@@ -1328,6 +1480,8 @@ function saveSet(){
   const ex = db.ex[id];
   if(!ex.unit && log.unit === 'sec' && !setsOf(id).length) ex.unit = 'sec';
   if(!ex.gruppe && po) ex.gruppe = po.slot.gruppe;
+  const ko = !po && katalogFor(name);
+  if(!ex.gruppe && ko) ex.gruppe = MUSKEL_GROB(ko.m);
   /* Erster Satz ohne laufendes Training: Stoppuhr startet von selbst */
   let gestartet = false;
   if(!db.training){ trainingStarten(heutigeEinheit(name)?.id, true); gestartet = true; }
@@ -1595,6 +1749,10 @@ function aSuche(q){
   for(const w of ALLE_WK()) for(const s of w.slots) for(const o of s.optionen){
     const k = o.name.toLowerCase(), e = alle.get(k) || alle.set(k, { name: o.name }).get(k);
     e.plan ||= `${w.id} · ${s.titel}`;
+  }
+  for(const x of window.KATALOG || []){
+    const k = x.name.toLowerCase(), e = alle.get(k) || alle.set(k, { name: x.name }).get(k);
+    e.plan ||= MUSKEL_NAME(x.m);
   }
   let items;
   if(!n) items = exercisesSorted().slice(0, 6).map(id => alle.get(db.ex[id].name.toLowerCase()));

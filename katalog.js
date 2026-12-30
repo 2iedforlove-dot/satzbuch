@@ -14,6 +14,7 @@
     { id: 'bauch', name: 'Bauch & Core', grob: 'core' },
     { id: 'unterer', name: 'Unterer Rücken', grob: 'core' },
     { id: 'po', name: 'Po', grob: 'beine' },
+    { id: 'tempo', name: 'Sprint & Schnelligkeit', grob: 'beine' },
     { id: 'quads', name: 'Oberschenkel vorn', grob: 'beine' },
     { id: 'beinbeuger', name: 'Beinbeuger', grob: 'beine' },
     { id: 'adduktoren', name: 'Innenschenkel', grob: 'beine' },
@@ -38,12 +39,13 @@
     beinbeuger: ['Rumänisches Kreuzheben', 'Einbeiniges Kreuzheben', 'Gleit-Beinbeuger', 'Nordic Curls', 'Beinbeuger liegend', 'Beinbeuger sitzend', 'Glute-Ham Raise'],
     adduktoren: ['Adduktoren-Maschine', 'Copenhagen Plank', 'Cossack Squat'],
     waden: ['Einbeiniges Wadenheben', 'Wadenheben stehend', 'Wadenheben sitzend', 'Wadenheben an der Beinpresse', 'Tibialis-Heben', 'Pogo-Sprünge', 'Seilspringen'],
-    hueftbeuger: ['Liegendes Knieheben mit Band', 'Kabel-Knieheben', 'Knieheben im Einbeinstand', 'Hürdengehen', 'Nachziehbein an der Wand', 'Wall Drill'],
-    explosiv: ['Box Jumps', 'Standweitsprung', 'Einbeinige Sprünge auf die Box', 'Depth Jumps', 'Hocksprünge', 'Hürdensprünge', 'Ausfallschritt-Sprünge', 'Skater-Sprünge', 'Sprungläufe', 'Umsetzen aus dem Hang', 'Hochzug aus dem Hang', 'Umsetzen vom Boden', 'Trap-Bar-Sprung', 'Kurzhantel-Sprungkniebeuge', 'Kurzhantel-Reißen einarmig', 'Medizinball-Wurf über Kopf', 'Medizinball-Stoß aus der Hocke', 'Schlittenschieben'],
+    hueftbeuger: ['Liegendes Knieheben mit Band', 'Kabel-Knieheben', 'Knieheben im Einbeinstand', 'Hürdengehen', 'Nachziehbein an der Wand'],
+    tempo: ['Wall Drill', 'Sprungläufe'],
+    explosiv: ['Box Jumps', 'Standweitsprung', 'Einbeinige Sprünge auf die Box', 'Depth Jumps', 'Hocksprünge', 'Hürdensprünge', 'Ausfallschritt-Sprünge', 'Skater-Sprünge', 'Umsetzen aus dem Hang', 'Hochzug aus dem Hang', 'Umsetzen vom Boden', 'Trap-Bar-Sprung', 'Kurzhantel-Sprungkniebeuge', 'Kurzhantel-Reißen einarmig', 'Medizinball-Wurf über Kopf', 'Medizinball-Stoß aus der Hocke', 'Schlittenschieben'],
     beweglich: ['Couch Stretch', 'Pike-Dehnung', 'Pancake-Dehnung', 'Jefferson Curl', 'Tiefe Hocke halten', '90/90-Wechsel', 'Schulter-Dislocates mit Band', 'Handgelenk-Vorbereitung', 'Deutsches Hängen', 'Skin the Cat'],
   };
 
-  /* Neue Übungen. n Name, m Muskel, g Gerät, a cali|gym, e 'sec' für Halten, s pro Seite,
+  /* Neue Übungen. z = eigenes Ziel [Sätze, von, bis], n Name, m Muskel, g Gerät, a cali|gym, e 'sec' für Halten, s pro Seite,
      t Tipp, yt Suchbegriff fürs Video, x Alternativen für dieselben Muskeln */
   const NEU = [
     /* ---------- Po ---------- */
@@ -213,7 +215,7 @@
     { n: 'Battle Ropes', m: 'explosiv', g: 'Seile', a: 'gym', e: 'sec', yt: 'battle ropes basics', t: 'Leicht in den Knien, Seile abwechselnd schnell auf und ab schlagen. 20–30 s Vollgas, Pause, wieder.', x: ['Medizinball-Slams', 'Burpees', 'Rudergerät'] },
     { n: 'Rudergerät', m: 'explosiv', g: 'Rudergerät', a: 'gym', e: 'sec', yt: 'how to use a rowing machine', t: 'Beine – Rücken – Arme, zurück Arme – Rücken – Beine. Die Kraft kommt zu 60 % aus den Beinen.', x: ['Schlittenziehen', 'Battle Ropes', 'Burpees'] },
     { n: 'Schlittenziehen', m: 'explosiv', g: 'Schlitten + Gurt / Seil', a: 'gym', e: 'sec', yt: 'sled pull drag', t: 'Rückwärts gehend ziehen trifft die Oberschenkel vorn, Hand-über-Hand am Seil den Rücken.', x: ['Schlittenschieben', 'Rudergerät', 'Bergsprints'] },
-    { n: 'Bergsprints', m: 'explosiv', g: 'Hügel / Rampe', a: 'cali', yt: 'hill sprint technique', t: '10–15 s bergauf mit vollem Einsatz, gehend zurück als Pause. Schont die Beinbeuger mehr als flache Sprints.', x: ['Schlittenschieben', 'Sprungläufe', 'Box Jumps'] },
+    { n: 'Bergsprints', m: 'tempo', g: 'Hügel / Rampe', a: 'cali', yt: 'hill sprint technique', t: '10–15 s bergauf mit vollem Einsatz, gehend zurück als Pause. Schont die Beinbeuger mehr als flache Sprints.', x: ['Schlittenschieben', 'Sprungläufe', 'Box Jumps'] },
     { n: 'Kettlebell-Umsetzen', m: 'explosiv', g: 'Kettlebell', a: 'gym', s: true, yt: 'kettlebell clean form', t: 'Aus dem Swing die Kugel eng am Körper in die Ablage vor der Schulter ziehen. Weich auffangen, nicht auf den Unterarm knallen lassen.', x: ['Kettlebell-Swing', 'Umsetzen aus dem Hang', 'Kurzhantel-Reißen einarmig'] },
 
     /* ---------- Beweglichkeit ---------- */
@@ -223,6 +225,90 @@
     { n: 'Wadendehnung an der Wand', m: 'beweglich', g: 'Wand', a: 'cali', e: 'sec', s: true, yt: 'calf stretch wall', t: 'Hinteres Bein gestreckt, Ferse am Boden. Dann Knie beugen für den tiefen Wadenmuskel.', x: ['Sprunggelenk-Mobilisation', 'Tiefe Hocke halten', 'Pike-Dehnung'] },
     { n: 'Sprunggelenk-Mobilisation', m: 'beweglich', g: 'Wand', a: 'cali', s: true, yt: 'knee to wall ankle mobility', t: 'Zehen 10 cm vor der Wand, Knie zur Wand schieben, Ferse bleibt unten. Hilft bei tiefer Kniebeuge.', x: ['Wadendehnung an der Wand', 'Tiefe Hocke halten', 'Cossack Squat'] },
     { n: 'Weltbeste Dehnung', m: 'beweglich', g: 'Boden', a: 'cali', s: true, yt: 'worlds greatest stretch', t: 'Großer Ausfallschritt, Ellbogen zum Fußknöchel, dann den Arm zur Decke aufdrehen. Dehnt Hüfte, Beinbeuger und Brustwirbel.', x: ['Couch Stretch', 'Brustwirbel-Rotation', 'Taubenhaltung'] },
+
+    /* ---------- Sprint & Schnelligkeit ---------- (z = [Sätze, von, bis]; 1 Wdh. = ein Lauf) */
+    { n: 'Fallende Starts', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [3, 2, 3], yt: 'falling start sprint drill', t: 'Gerade stehen, nach vorn kippen, erst im letzten Moment loslaufen. 10 m voll. Zeigt dir die richtige Vorlage beim Antritt.', x: ['Liegestützstart', 'Dreipunktstart', 'Antritte 30 m'] },
+    { n: 'Liegestützstart', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [3, 2, 3], yt: 'push up start sprint drill', t: 'Aus der Bauchlage aufspringen und 10–15 m voll sprinten. Trainiert den ersten Schritt.', x: ['Fallende Starts', 'Reaktionsstarts', 'Dreipunktstart'] },
+    { n: 'Dreipunktstart', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [3, 2, 3], yt: 'three point stance acceleration drill', t: 'Eine Hand am Boden, Hüfte hoch, explosiv wegdrücken. Die ersten Schritte lang und kräftig, Oberkörper bleibt vorn.', x: ['Fallende Starts', 'Liegestützstart', 'Widerstandssprint mit Band'] },
+    { n: 'Reaktionsstarts', m: 'tempo', g: 'Bahn + Partner', a: 'cali', z: [3, 3, 4], yt: 'sprint reaction start drill partner', t: 'Partner klatscht oder zeigt eine Richtung, du startest sofort 5–10 m. Ohne Partner: Zufallston am Handy.', x: ['Liegestützstart', 'Pendellauf 5-10-5', 'Fallende Starts'] },
+    { n: 'Antritte 30 m', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 3, 4], yt: 'acceleration sprint training 30m', t: '30 m mit vollem Einsatz, zurückgehen. Zwischen den Läufen mindestens 2 min Pause, sonst trainierst du Ausdauer statt Tempo.', x: ['Fliegende 20er', 'Bergsprints', 'Schlittensprint'] },
+    { n: 'Fliegende 20er', m: 'tempo', g: 'Bahn', a: 'cali', z: [2, 2, 3], yt: 'flying 20m sprint training', t: '20–30 m anlaufen, dann 20 m mit höchstem Tempo, locker auslaufen. Die beste Übung für die Höchstgeschwindigkeit. 3–5 min Pause.', x: ['Steigerungsläufe', 'Wicket-Läufe', 'Antritte 30 m'] },
+    { n: 'Steigerungsläufe', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 3, 4], yt: 'stride outs running drill', t: '60–80 m, von locker auf etwa 90 % steigern. Sauber laufen, nicht pressen. Gut zum Aufwärmen.', x: ['Fliegende 20er', 'Antritte 30 m', 'Wicket-Läufe'] },
+    { n: 'Treppensprints', m: 'tempo', g: 'Treppe', a: 'cali', z: [2, 3, 5], yt: 'stair sprints training', t: 'Jede oder jede zweite Stufe schnell hoch, gehend zurück. Vorsichtig: auf den Vorfuß und Blick auf die Stufen.', x: ['Bergsprints', 'Antritte 30 m', 'Schlittensprint'] },
+    { n: 'Schlittensprint', m: 'tempo', g: 'Schlitten + Gurt', a: 'gym', z: [2, 2, 3], yt: 'resisted sled sprint technique', t: 'Leichter Schlitten, 15–20 m sprinten. Nur so schwer, dass du höchstens etwa 10 % langsamer wirst.', x: ['Widerstandssprint mit Band', 'Bergsprints', 'Schlittenschieben'] },
+    { n: 'Widerstandssprint mit Band', m: 'tempo', g: 'Band + Partner', a: 'cali', z: [2, 2, 3], yt: 'resisted sprint with band partner', t: 'Partner hält das Band um deine Hüfte und läuft leicht gebremst mit. 10–15 m, dann ein Lauf ohne Band.', x: ['Schlittensprint', 'Bergsprints', 'Dreipunktstart'] },
+    { n: 'A-Skip', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'a skip drill sprinting', t: 'Hopserlauf mit hohem Knie, Fuß aktiv von oben unter die Hüfte setzen. 20 m pro Lauf.', x: ['Kniehebelauf', 'B-Skip', 'Wall Drill'] },
+    { n: 'B-Skip', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'b skip drill sprinting', t: 'Wie A-Skip, dann das Bein nach vorn strecken und aktiv nach unten-hinten ziehen. Bereitet die Beinbeuger auf Sprints vor.', x: ['A-Skip', 'Scherenläufe', 'Kniehebelauf'] },
+    { n: 'Kniehebelauf', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'high knees running drill form', t: 'Schnelle Schritte, Knie bis Hüfthöhe, aufrecht bleiben, Arme mitnehmen. 15–20 m.', x: ['A-Skip', 'Anfersen', 'Fußgelenksarbeit'] },
+    { n: 'Anfersen', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'butt kicks running drill', t: 'Fersen schnell Richtung Gesäß, Knie zeigen dabei leicht nach vorn. Kurze Bodenkontakte.', x: ['Kniehebelauf', 'Fußgelenksarbeit', 'B-Skip'] },
+    { n: 'Fußgelenksarbeit', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'ankling drill sprinting dribbles', t: 'Kleine, schnelle Schritte aus dem Sprunggelenk, Fußballen federn. Leise und schnell.', x: ['Pogo-Sprünge', 'Seilspringen', 'Kniehebelauf'] },
+    { n: 'Scherenläufe', m: 'tempo', g: 'Bahn / Rasen', a: 'cali', z: [2, 2, 3], yt: 'straight leg bounds drill', t: 'Mit fast gestreckten Beinen nach vorn greifen und den Boden nach hinten wegziehen. Trifft Po und Beinbeuger.', x: ['B-Skip', 'Sprungläufe', 'A-Skip'] },
+    { n: 'Wicket-Läufe', m: 'tempo', g: 'Minihürden', a: 'cali', z: [2, 2, 3], yt: 'wicket drill sprinting', t: '8–10 flache Hürden in gleichem Abstand, ein Schritt pro Lücke. Verbessert Schrittlänge und Haltung bei hohem Tempo.', x: ['Fliegende 20er', 'Hürdengehen', 'Steigerungsläufe'] },
+    { n: 'Koordinationsleiter', m: 'tempo', g: 'Koordinationsleiter', a: 'cali', z: [3, 3, 4], yt: 'agility ladder drills for speed', t: 'Schnelle Fußfolgen durch die Leiter. Bringt flinke Füße, ersetzt aber keine Sprints.', x: ['Ickey Shuffle', 'Fußgelenksarbeit', 'Seilspringen'] },
+    { n: 'Ickey Shuffle', m: 'tempo', g: 'Koordinationsleiter', a: 'cali', z: [3, 3, 4], yt: 'ickey shuffle agility ladder', t: 'Rein, rein, raus, abwechselnd nach links und rechts durch die Leiter. Erst langsam, dann schnell.', x: ['Koordinationsleiter', 'Skater-Sprünge', 'Pendellauf 5-10-5'] },
+    { n: 'Pendellauf 5-10-5', m: 'tempo', g: '3 Hütchen', a: 'cali', z: [2, 2, 3], yt: '5 10 5 shuttle drill technique', t: '5 m zur einen Seite, 10 m zurück, 5 m zur Mitte. Beim Wenden tief gehen und außen abdrücken.', x: ['T-Lauf', 'Reaktionsstarts', 'Seitsprung mit Antritt'] },
+    { n: 'T-Lauf', m: 'tempo', g: '4 Hütchen', a: 'cali', z: [2, 2, 3], yt: 't drill agility', t: '10 m vor, seitlich nach links, ganz nach rechts, zur Mitte, rückwärts zurück. Schult Bremsen und Richtungswechsel.', x: ['Pendellauf 5-10-5', 'Koordinationsleiter', 'Reaktionsstarts'] },
+    { n: 'Seitsprung mit Antritt', m: 'tempo', g: 'Rasen / Halle', a: 'cali', s: true, z: [3, 3, 4], yt: 'lateral bound into sprint', t: 'Seitlich abspringen, auf einem Bein landen und sofort 5 m lossprinten.', x: ['Skater-Sprünge', 'Pendellauf 5-10-5', 'Reaktionsstarts'] },
+
+    /* ---------- Sprungkraft ---------- */
+    { n: 'Anhocksprünge', m: 'explosiv', g: 'Boden', a: 'cali', z: [3, 5, 8], yt: 'tuck jumps form', t: 'Aus dem Stand hoch, Knie zur Brust, weich und leise landen. Qualität vor Menge.', x: ['Hocksprünge', 'Box Jumps', 'Hürdensprünge'] },
+    { n: 'Dreiersprung aus dem Stand', m: 'explosiv', g: 'Rasen / Halle', a: 'cali', z: [3, 2, 3], yt: 'standing triple jump drill', t: 'Drei weite Sprünge hintereinander ohne Pause am Boden. Miss die Weite, daran siehst du den Fortschritt.', x: ['Standweitsprung', 'Sprungläufe', 'Einbeinige Hops'] },
+    { n: 'Einbeinige Hops', m: 'explosiv', g: 'Boden', a: 'cali', s: true, z: [3, 5, 8], yt: 'single leg hops plyometric', t: 'Auf einem Bein kurze, federnde Sprünge nach vorn. Knie stabil, Bodenkontakt kurz.', x: ['Pogo-Sprünge', 'Sprungläufe', 'Seitliche Sprünge über die Linie'] },
+    { n: 'Seitliche Sprünge über die Linie', m: 'explosiv', g: 'Boden', a: 'cali', z: [3, 10, 20], yt: 'lateral line hops', t: 'Beidbeinig schnell seitlich hin und her. So kurz wie möglich am Boden bleiben.', x: ['Pogo-Sprünge', 'Skater-Sprünge', 'Seilspringen'] },
+    { n: 'Kniende Sprünge', m: 'explosiv', g: 'Matte', a: 'cali', z: [3, 3, 5], yt: 'kneeling jump exercise', t: 'Aus dem Kniestand mit Armschwung in die Hocke springen. Reine Hüftkraft, ohne Anlauf.', x: ['Sitzsprünge auf die Box', 'Box Jumps', 'Kettlebell-Swing'] },
+    { n: 'Sitzsprünge auf die Box', m: 'explosiv', g: 'Bank + Box', a: 'cali', z: [3, 3, 5], yt: 'seated box jump', t: 'Sitzend starten und ohne Schwungholen auf die Box springen. Trainiert die Kraft aus dem Stillstand.', x: ['Box Jumps', 'Kniende Sprünge', 'Trap-Bar-Sprung'] },
+    { n: 'Medizinball-Brustpass', m: 'explosiv', g: 'Medizinball + Wand', a: 'gym', z: [3, 5, 8], yt: 'medicine ball chest pass wall', t: 'Ball explosiv gegen die Wand stoßen, fangen, sofort wieder.', x: ['Medizinball-Stoß aus der Hocke', 'Klatsch-Liegestütze', 'Medizinball-Slams'] },
+
+    /* ---------- Oberschenkel vorn ---------- */
+    { n: 'Pause-Kniebeuge', m: 'quads', g: 'Langhantel', a: 'gym', z: [3, 4, 6], yt: 'pause squat form', t: 'Unten 2 s still halten, dann explosiv hoch. Etwa 80 % vom normalen Gewicht.', x: ['Kniebeuge', 'Box-Kniebeuge', 'Front-Kniebeuge'] },
+    { n: 'Tempo-Kniebeuge', m: 'quads', g: 'Langhantel / Kurzhantel', a: 'gym', z: [3, 6, 8], yt: 'tempo squat', t: '4 s runter, 1 s unten, normal hoch. Macht leichte Gewichte schwer.', x: ['Pause-Kniebeuge', 'Goblet-Kniebeuge', 'Kniebeuge'] },
+    { n: 'Kniebeuge aus den Ablagen', m: 'quads', g: 'Langhantel + Rack', a: 'gym', z: [3, 3, 5], yt: 'anderson squat', t: 'Stange liegt tief im Rack, von dort ohne Schwung aufstehen. Trainiert die Startkraft.', x: ['Box-Kniebeuge', 'Pause-Kniebeuge', 'Kniebeuge'] },
+    { n: 'Safety-Bar-Kniebeuge', m: 'quads', g: 'Safety-Squat-Stange', a: 'gym', z: [3, 6, 10], yt: 'safety bar squat form', t: 'Griffe vorn, Schultern entspannt. Gut, wenn die Schultern bei der Kniebeuge zwicken.', x: ['Kniebeuge', 'Front-Kniebeuge', 'Gürtel-Kniebeuge'] },
+    { n: 'Landmine-Kniebeuge', m: 'quads', g: 'Langhantel in Ecke', a: 'gym', yt: 'landmine squat', t: 'Stangenende vor der Brust, leicht dagegen lehnen und tief gehen. Leicht zu lernen.', x: ['Goblet-Kniebeuge', 'Hackenschmidt-Kniebeuge', 'Pendelkniebeuge'] },
+    { n: 'Radfahrer-Kniebeuge', m: 'quads', g: 'Keil + Kurzhantel', a: 'gym', yt: 'cyclist squat', t: 'Fersen hoch auf den Keil, Füße eng. Knie weit nach vorn, Oberkörper aufrecht.', x: ['Goblet-Kniebeuge mit erhöhten Fersen', 'Sissy Squat', 'Beinstrecker'] },
+    { n: 'Langhantel-Ausfallschritte', m: 'quads', g: 'Langhantel', a: 'gym', s: true, yt: 'barbell lunge form', t: 'Stange auf dem Rücken, großer Schritt, hinteres Knie knapp über den Boden.', x: ['Ausfallschritte gehend', 'Bulgarische Split-Kniebeuge', 'Ausfallschritte an der Multipresse'] },
+    { n: 'Seitlicher Ausfallschritt', m: 'quads', g: 'Boden / Kurzhantel', a: 'cali', s: true, yt: 'lateral lunge form', t: 'Weit zur Seite treten, Hüfte nach hinten, das andere Bein bleibt gestreckt. Wichtig für Richtungswechsel.', x: ['Cossack Squat', 'Sumo-Kniebeuge', 'Slider-Ausfallschritt'] },
+    { n: 'Slider-Ausfallschritt', m: 'quads', g: 'Handtuch / Slider', a: 'cali', s: true, yt: 'slider reverse lunge', t: 'Ein Fuß auf dem Slider gleitet nach hinten und zurück. Ruhig und knieschonend.', x: ['Ausfallschritte rückwärts', 'Split-Kniebeuge', 'Seitlicher Ausfallschritt'] },
+    { n: 'Step-down', m: 'quads', g: 'Stufe / Box', a: 'cali', s: true, yt: 'step down exercise knee', t: 'Auf der Stufe stehen, das freie Bein langsam zum Boden senken, nur antippen. Stärkt die Knie fürs Bremsen.', x: ['Peterson-Step-up', 'Skater Squat', 'Step-ups'] },
+    { n: 'Peterson-Step-up', m: 'quads', g: 'Flache Stufe', a: 'cali', s: true, z: [3, 12, 20], yt: 'peterson step up', t: 'Seitlich auf flacher Stufe, Standfuß auf dem Ballen, Knie weit nach vorn. Trainiert den inneren Oberschenkel am Knie.', x: ['Poliquin-Step-up', 'Step-down', 'Beinstrecker'] },
+    { n: 'Poliquin-Step-up', m: 'quads', g: 'Keil / Stufe', a: 'cali', s: true, z: [3, 10, 15], yt: 'poliquin step up', t: 'Standfuß schräg auf dem Keil, Knie nach vorn schieben und strecken. Knieschutz für Sprünge.', x: ['Peterson-Step-up', 'Step-down', 'Sissy Squat'] },
+    { n: 'Split-Kniebeuge halten', m: 'quads', g: 'Boden / Kurzhantel', a: 'cali', e: 'sec', s: true, z: [3, 20, 40], yt: 'isometric split squat hold', t: 'Unten knapp über dem Boden halten und fest in den Boden drücken. Stärkt Sehnen, ermüdet wenig.', x: ['Wandsitzen', 'Split-Kniebeuge', 'Spanische Kniebeuge'] },
+
+    /* ---------- Beinbeuger und Po ---------- */
+    { n: 'Nordic Curls mit Band', m: 'beinbeuger', g: 'Band + Partner', a: 'cali', z: [3, 4, 6], yt: 'band assisted nordic curl', t: 'Band hilft von oben. So schaffst du die ganze Bewegung sauber. Der beste Schutz vor Zerrungen beim Sprinten.', x: ['Nordic Curls', 'Gleit-Beinbeuger', 'Razor Curls'] },
+    { n: 'Razor Curls', m: 'beinbeuger', g: 'Bank / Partner', a: 'cali', z: [3, 5, 8], yt: 'razor curl hamstring', t: 'Wie Nordic, aber mit gebeugter Hüfte nach vorn gleiten. Leichter als der gestreckte Nordic.', x: ['Nordic Curls mit Band', 'Nordic Curls', 'Glute-Ham Raise'] },
+    { n: 'Lange Hamstring-Brücke halten', m: 'beinbeuger', g: 'Bank / Boden', a: 'cali', e: 'sec', s: true, z: [3, 15, 30], yt: 'long lever hamstring bridge isometric', t: 'Ferse weit weg, Knie nur leicht gebeugt, Hüfte hoch halten. Genau die Spannung wie beim Sprint.', x: ['Hüftbrücke mit Füßen auf der Bank', 'Nordic Curls', 'Gleit-Beinbeuger'] },
+    { n: 'Kettlebell-Kreuzheben', m: 'beinbeuger', g: 'Kettlebell', a: 'gym', yt: 'kettlebell deadlift form', t: 'Kugel zwischen den Füßen, Hüfte nach hinten, Rücken gerade. Gut zum Lernen der Hüftbeugung.', x: ['Trap-Bar-Kreuzheben', 'Rumänisches Kreuzheben mit Kurzhanteln', 'Kettlebell-Swing'] },
+    { n: 'Seitlicher Step-up', m: 'po', g: 'Box / Bank', a: 'cali', s: true, yt: 'lateral step up glutes', t: 'Seitlich neben der Box, mit dem oberen Bein hochdrücken.', x: ['Hohe Step-ups', 'Seitlicher Ausfallschritt', 'Step-ups'] },
+    { n: 'Einbeinige Hyperextension', m: 'po', g: '45°-Bank', a: 'gym', s: true, yt: 'single leg back extension', t: 'Nur ein Bein eingehakt, aus der Hüfte strecken. Po und Beinbeuger arbeiten einzeln.', x: ['Hyperextension mit Po-Fokus', 'Einbeiniger Hip Thrust', 'Einbeiniges Kreuzheben'] },
+
+    /* ---------- Waden, Füße, Hüftbeuger, Innenschenkel ---------- */
+    { n: 'Wadenheben halten', m: 'waden', g: 'Stufe / Multipresse', a: 'cali', e: 'sec', s: true, z: [3, 20, 45], yt: 'isometric calf raise hold', t: 'Auf halber Höhe einbeinig halten, gern mit Gewicht. Macht die Achillessehne fest für Sprints.', x: ['Einbeiniges Wadenheben', 'Pogo-Sprünge', 'Wadenheben stehend'] },
+    { n: 'Tibialis-Heben mit Gewicht', m: 'waden', g: 'Tib-Bar / Kettlebell', a: 'gym', z: [3, 12, 20], yt: 'weighted tibialis raise', t: 'Sitzend oder an der Wand die Fußspitzen mit Gewicht anziehen. Beugt Schienbeinschmerzen vor.', x: ['Tibialis-Heben', 'Wadenheben sitzend', 'Fußgelenksarbeit'] },
+    { n: 'Doppeldurchschläge', m: 'waden', g: 'Springseil', a: 'cali', z: [3, 10, 30], yt: 'double unders jump rope tutorial', t: 'Seil geht pro Sprung zweimal durch. Federn aus dem Fußgelenk.', x: ['Seilspringen', 'Pogo-Sprünge', 'Seitliche Sprünge über die Linie'] },
+    { n: 'Kurzfuß-Übung', m: 'waden', g: 'barfuß', a: 'cali', e: 'sec', s: true, z: [3, 15, 30], yt: 'short foot exercise', t: 'Barfuß das Fußgewölbe anheben, ohne die Zehen einzurollen. Kräftige Füße geben die Kraft besser an den Boden weiter.', x: ['Wadenheben halten', 'Tibialis-Heben', 'Einbeiniges Wadenheben'] },
+    { n: 'Knieheben mit Kettlebell am Fuß', m: 'hueftbeuger', g: 'Kettlebell', a: 'gym', s: true, yt: 'kettlebell hip flexor raise', t: 'Kugel über die Fußspitze hängen, Knie über Hüfthöhe ziehen. Starke Hüftbeuger bringen das Knie schneller nach vorn.', x: ['Kabel-Knieheben', 'Knieheben stehend mit Band', 'Hängendes Knieheben'] },
+    { n: 'Beinheben im Sitzen', m: 'hueftbeuger', g: 'Boden', a: 'cali', s: true, yt: 'seated straight leg raise hip flexor', t: 'Sitzend mit gestrecktem Bein, Hände neben das Knie, Bein vom Boden heben.', x: ['Knieheben stehend mit Band', 'Pike-Kompression', 'L-Sit'] },
+    { n: 'Slider-Adduktion', m: 'adduktoren', g: 'Handtuch / Slider', a: 'cali', s: true, yt: 'slider adductor lunge', t: 'Stehend ein Bein auf dem Slider zur Seite gleiten lassen und wieder heranziehen.', x: ['Cossack Squat', 'Copenhagen Plank', 'Adduktoren-Maschine'] },
+
+    /* ---------- Oberkörper ---------- */
+    { n: 'Floor Press', m: 'brust', g: 'Kurzhantel / Langhantel', a: 'gym', yt: 'dumbbell floor press', t: 'Am Boden liegend drücken, Ellbogen kurz ablegen. Schont die Schultern, trainiert auch den Trizeps.', x: ['Kurzhantel-Bankdrücken', 'Enges Bankdrücken', 'Liegestütze'] },
+    { n: 'Einarmiges Kurzhantel-Bankdrücken', m: 'brust', g: 'Kurzhantel + Bank', a: 'gym', s: true, yt: 'single arm dumbbell bench press', t: 'Eine Hantel, der Bauch hält dagegen.', x: ['Kurzhantel-Bankdrücken', 'Archer-Liegestütze', 'Floor Press'] },
+    { n: 'Ring-Flys', m: 'brust', g: 'Ringe', a: 'cali', z: [3, 6, 12], yt: 'ring flys chest', t: 'Ringe leicht gebeugt nach außen öffnen und zurück. Ringe höher ist leichter.', x: ['Kurzhantel-Flys', 'Kabel-Flys', 'Ring-Liegestütze'] },
+    { n: 'Z-Press', m: 'schultern', g: 'Kurzhantel / Langhantel', a: 'gym', yt: 'z press form', t: 'Am Boden mit gestreckten Beinen sitzen und über Kopf drücken. Kein Schummeln mit den Beinen.', x: ['Langhantel-Überkopfdrücken', 'Kurzhantel-Schulterdrücken', 'Pike-Liegestütze'] },
+    { n: 'Lu-Heben', m: 'schultern', g: 'Kurzhantel', a: 'gym', yt: 'lu raise', t: 'Seitheben bis ganz über den Kopf, leichtes Gewicht.', x: ['Kurzhantel-Seitheben', 'Y-Heben liegend', 'Kabel-Seitheben'] },
+    { n: 'Wall Walk', m: 'schultern', g: 'Wand', a: 'cali', z: [3, 3, 5], yt: 'wall walk handstand drill', t: 'Aus dem Liegestütz mit den Füßen die Wand hochlaufen, bis fast in den Handstand, und zurück.', x: ['Handstand an der Wand', 'Erhöhte Pike-Liegestütze', 'Planche Lean'] },
+    { n: 'Schreibmaschinen-Klimmzüge', m: 'ruecken', g: 'Stange', a: 'cali', z: [3, 3, 6], yt: 'typewriter pull ups', t: 'Oben bleiben und von einer Hand zur anderen wandern.', x: ['Archer-Klimmzüge', 'Klimmzüge', 'Latzug'] },
+    { n: 'L-Sit-Klimmzüge', m: 'ruecken', g: 'Stange', a: 'cali', z: [3, 3, 8], yt: 'l sit pull ups', t: 'Beine gestreckt nach vorn halten und Klimmzüge machen. Gut für den Front Lever.', x: ['Klimmzüge', 'Tuck Front Lever Raises', 'Hängendes Beinheben'] },
+    { n: 'Australische Klimmzüge Füße erhöht', m: 'ruecken', g: 'Stange + Box', a: 'cali', yt: 'feet elevated inverted row', t: 'Füße auf der Box, Körper waagrecht, Brust zur Stange.', x: ['Australische Klimmzüge', 'Ring-Rudern', 'Tuck-Front-Lever-Rudern'] },
+    { n: 'Schrägbank-Shrugs', m: 'nacken', g: 'Kurzhantel + Schrägbank', a: 'gym', yt: 'incline dumbbell shrug', t: 'Bauch auf der Schrägbank, Schulterblätter nach hinten-oben ziehen.', x: ['Kurzhantel-Shrugs', 'Face Pulls', 'Scap-Pull-ups'] },
+    { n: 'Zottman-Curls', m: 'bizeps', g: 'Kurzhantel', a: 'gym', yt: 'zottman curl', t: 'Hoch mit Handflächen nach oben, oben drehen, im Obergriff langsam runter.', x: ['Kurzhantel-Curls', 'Reverse Curls', 'Hammer-Curls'] },
+    { n: 'Drag-Curls', m: 'bizeps', g: 'Langhantel / SZ-Stange', a: 'gym', yt: 'drag curl', t: 'Stange am Körper hochziehen, Ellbogen wandern nach hinten.', x: ['SZ-Curls', 'Langhantel-Curls', 'Kabel-Curls'] },
+    { n: 'Tate-Press', m: 'trizeps', g: 'Kurzhantel + Bank', a: 'gym', yt: 'tate press', t: 'Liegend die Hanteln zur Brust kippen (Ellbogen nach außen) und wieder strecken.', x: ['SZ-Stirndrücken', 'Trizepsdrücken am Kabel', 'JM-Press'] },
+    { n: 'Klappmesser', m: 'bauch', g: 'Boden', a: 'cali', yt: 'jackknife sit up', t: 'Gestreckte Arme und Beine gleichzeitig zusammenführen.', x: ['V-Ups', 'Toes to Bar', 'Hollow Body Rocks'] },
+    { n: 'Hollow-Arch-Rollen', m: 'bauch', g: 'Matte', a: 'cali', yt: 'hollow to arch rolls', t: 'Aus der Hollow-Position auf den Bauch in die Bogenspannung rollen, ohne Arme und Füße abzulegen.', x: ['Hollow Body Hold', 'Superman halten', 'Dead Bug'] },
+    { n: 'Hyperextension halten', m: 'unterer', g: '45°-Bank', a: 'cali', e: 'sec', yt: 'back extension isometric hold', t: 'Körper in einer Linie halten.', x: ['Superman halten', 'Rückenstrecker', 'Bird Dog'] },
+    { n: 'Beinpendel', m: 'beweglich', g: 'Wand', a: 'cali', s: true, z: [2, 10, 15], yt: 'leg swings dynamic warm up', t: 'An der Wand festhalten, Bein locker vor und zurück, dann seitlich. Vor Sprints statt langem Dehnen.', x: ['Weltbeste Dehnung', 'Couch Stretch', '90/90-Wechsel'] },
   ];
 
   /* ---------- Katalog zusammensetzen ---------- */
@@ -240,7 +326,7 @@
   for(const x of NEU){
     if(nachName[x.n]){ console.warn('Katalog: doppelt', x.n); continue; }
     const einheit = x.e || 'reps', bw = x.a === 'cali';
-    const ziel = einheit === 'sec' ? { s: 3, von: 20, bis: 45 } : bw ? { s: 3, von: 10, bis: 20 } : { s: 3, von: 8, bis: 12 };
+    const ziel = x.z ? { s: x.z[0], von: x.z[1], bis: x.z[2] } : einheit === 'sec' ? { s: 3, von: 20, bis: 45 } : bw ? { s: 3, von: 10, bis: 20 } : { s: 3, von: 8, bis: 12 };
     liste.push(nachName[x.n] = { name: x.n, m: x.m, geraet: x.g, art: x.a, einheit, bw, seite: !!x.s, tipp: x.t, yt: x.yt, ersatz: x.x || [], neu: true, ...ziel });
   }
   liste.sort((a, b) => a.name.localeCompare(b.name, 'de'));

@@ -2075,5 +2075,437 @@ window.VIDEOS = {
   "titel": "Worlds greatest stretch",
   "kanal": "Pia Seeberg",
   "dauer": 114
+ },
+ "Fallende Starts": {
+  "id": "Ko1AQdIfD3Q",
+  "titel": "Falling Start Sprint Drill",
+  "kanal": "Cricket Strength and Conditioning",
+  "dauer": 31
+ },
+ "Liegestützstart": {
+  "id": "IKf8i7b5VfY",
+  "titel": "SPRINT DRILLS: Acceleration Drills, 10m Push Up Start",
+  "kanal": "Trackwired",
+  "dauer": 33
+ },
+ "Dreipunktstart": {
+  "id": "mlfw95c3Q-8",
+  "titel": "Acceleration: Three Point, Full Stance",
+  "kanal": "Zachary Lesieur",
+  "dauer": 74
+ },
+ "Reaktionsstarts": {
+  "id": "JrhLuQOCrR8",
+  "titel": "Partner Point Reaction Drill",
+  "kanal": "Body Art Athletics",
+  "dauer": 50
+ },
+ "Antritte 30 m": {
+  "id": "-9LN1bxU0jM",
+  "titel": "SPRINT DRILLS: Acceleration Drills 30m Start with Clap",
+  "kanal": "Trackwired",
+  "dauer": 35
+ },
+ "Fliegende 20er": {
+  "id": "hqWWQqr5Nvc",
+  "titel": "20m Fly | Maximum Velocity Sprint Training",
+  "kanal": "Chris Stevens",
+  "dauer": 11
+ },
+ "Steigerungsläufe": {
+  "id": "IQrbQMPbTtU",
+  "titel": "Build Up Strides (Running Drill)",
+  "kanal": "The Barefoot Sprinter",
+  "dauer": 23
+ },
+ "Treppensprints": {
+  "id": "2OwzD_UPL30",
+  "titel": "How To Do STAIRS HIIT SPRINTS | Exercise Demonstration Video and Guide",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 58
+ },
+ "Schlittensprint": {
+  "id": "qDqI5DZhSvk",
+  "titel": "Resisted Sled Sprints",
+  "kanal": "Peter Mamo",
+  "dauer": 38
+ },
+ "Widerstandssprint mit Band": {
+  "id": "tVt9DnNFUu8",
+  "titel": "Partner Band Resisted Sprints",
+  "kanal": "Josh Kauten",
+  "dauer": 11
+ },
+ "A-Skip": {
+  "id": "aSDyoraNOZc",
+  "titel": "A skip, B skip, C skip for running drills",
+  "kanal": "The Running PTs",
+  "dauer": 24
+ },
+ "B-Skip": {
+  "id": "aSDyoraNOZc",
+  "titel": "A skip, B skip, C skip for running drills",
+  "kanal": "The Running PTs",
+  "dauer": 24
+ },
+ "Kniehebelauf": {
+  "id": "n9F1yoXmn2g",
+  "titel": "How to do High Knees Running Drill",
+  "kanal": "Run Your Personal Best",
+  "dauer": 50
+ },
+ "Anfersen": {
+  "id": "583IXOhp7eI",
+  "titel": "Butt Kicks - Running Drill",
+  "kanal": "Dr. Christy Lee",
+  "dauer": 40
+ },
+ "Fußgelenksarbeit": {
+  "id": "-pMvwB3lM4k",
+  "titel": "How to Perform the Ankling Running Drill",
+  "kanal": "Jason Curtis",
+  "dauer": 98
+ },
+ "Scherenläufe": {
+  "id": "g1Wb9DbbO1g",
+  "titel": "Straight Leg Bounds Running Form Drill Demonstration",
+  "kanal": "StrengthRunning",
+  "dauer": 28
+ },
+ "Wicket-Läufe": {
+  "id": "IFVBmCO1bvU",
+  "titel": "Running between the wicket drills",
+  "kanal": "Anup Kumar Samantaroy",
+  "dauer": 20
+ },
+ "Koordinationsleiter": {
+  "id": "66oUAhI0nQQ",
+  "titel": "20 Agility Ladder Drills - Bootcamp ideas for personal Trainers",
+  "kanal": "Bootcamp Co.",
+  "dauer": 73
+ },
+ "Ickey Shuffle": {
+  "id": "9PDkdZD2eWA",
+  "titel": "How To Do The AGILITY LADDER FORWARD ICKEY SHUFFLE | Exercise Demonstration Video and Guide",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 49
+ },
+ "Pendellauf 5-10-5": {
+  "id": "fZoJVVuqY3U",
+  "titel": "How To Do The 5-10-5 Shuttle Run Drill | Exercise Demonstration Video and Guide",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 52
+ },
+ "T-Lauf": {
+  "id": "MEuT0aRco9I",
+  "titel": "SPEED and AGILITY Drills: T-Drill",
+  "kanal": "Your Moment is Now",
+  "dauer": 142
+ },
+ "Seitsprung mit Antritt": {
+  "id": "A7U5qfPzV34",
+  "titel": "21.01.20. lateral bound into sprint",
+  "kanal": "p3cPro",
+  "dauer": 20
+ },
+ "Anhocksprünge": {
+  "id": "qGk0MTjwLPo",
+  "titel": "Tuck Jumps",
+  "kanal": "Bulldog Gear",
+  "dauer": 15
+ },
+ "Dreiersprung aus dem Stand": {
+  "id": "NRAuJOYyyG0",
+  "titel": "Triple Jump Drill [Standing Triple Jump]",
+  "kanal": "Nigel Lewis",
+  "dauer": 11
+ },
+ "Einbeinige Hops": {
+  "id": "bLxN9UST8a8",
+  "titel": "Plyometrics (Phase 1) ACL Exercise: Single Leg Hops",
+  "kanal": "MedStar Health",
+  "dauer": 32
+ },
+ "Seitliche Sprünge über die Linie": {
+  "id": "5z_SGopNdco",
+  "titel": "Lateral Line Hops",
+  "kanal": "The Strength Code ",
+  "dauer": 43
+ },
+ "Kniende Sprünge": {
+  "id": "4qK55avGyy4",
+  "titel": "Kneeling Jump Squat | Plyometric | Strength and Conditioning Exercises",
+  "kanal": "Rehab My Patient",
+  "dauer": 42
+ },
+ "Sitzsprünge auf die Box": {
+  "id": "64OAo8kINPQ",
+  "titel": "Seated Box Jump",
+  "kanal": "OPEX Fitness",
+  "dauer": 17
+ },
+ "Medizinball-Brustpass": {
+  "id": "U1uXbG-j1NI",
+  "titel": "Medicine Ball: Chest Pass",
+  "kanal": "RockIt Fitness",
+  "dauer": 38
+ },
+ "Pause-Kniebeuge": {
+  "id": "nknf16JJTZo",
+  "titel": "The Paused Squat: Gym Shorts (How To)",
+  "kanal": "Barbell Logic",
+  "dauer": 49
+ },
+ "Tempo-Kniebeuge": {
+  "id": "P9Hxs237fVQ",
+  "titel": "Tempo Squats",
+  "kanal": "Matthew Stevens",
+  "dauer": 22
+ },
+ "Kniebeuge aus den Ablagen": {
+  "id": "6QDdfRcp5Ko",
+  "titel": "Anderson Squats",
+  "kanal": "Testosterone Nation",
+  "dauer": 31
+ },
+ "Safety-Bar-Kniebeuge": {
+  "id": "CqN02EAAtc8",
+  "titel": "The Safety Bar Squat",
+  "kanal": "Testosterone Nation",
+  "dauer": 33
+ },
+ "Landmine-Kniebeuge": {
+  "id": "_mfORB47xMs",
+  "titel": "Landmine Squat Tutorial",
+  "kanal": "Ben Bruno",
+  "dauer": 60
+ },
+ "Radfahrer-Kniebeuge": {
+  "id": "jqIIgJIHbLs",
+  "titel": "Cyclist Squats | Knee Pain Rehab",
+  "kanal": "Jamie Stewart",
+  "dauer": 56
+ },
+ "Langhantel-Ausfallschritte": {
+  "id": "jfE5UTunYik",
+  "titel": "Barbell Lunge | Lunge | Strength and Conditioning Exercises",
+  "kanal": "Rehab My Patient",
+  "dauer": 41
+ },
+ "Seitlicher Ausfallschritt": {
+  "id": "MvpBUsQrt_4",
+  "titel": "Lateral Lunges",
+  "kanal": "MGHOrthopaedics",
+  "dauer": 28
+ },
+ "Slider-Ausfallschritt": {
+  "id": "aRpXyDlUlIE",
+  "titel": "Slider Long Reverse Lunge",
+  "kanal": "Testosterone Nation",
+  "dauer": 45
+ },
+ "Step-down": {
+  "id": "LRdfjaG3L8I",
+  "titel": "Step-Down Exercise For Runner's Knee & IT Band Syndrome",
+  "kanal": "Back In Motion Chiropractic & Sports Rehab",
+  "dauer": 101
+ },
+ "Peterson-Step-up": {
+  "id": "yuvRE6PsvJw",
+  "titel": "Peterson Step Ups",
+  "kanal": "The Barbell Physio",
+  "dauer": 56
+ },
+ "Poliquin-Step-up": {
+  "id": "AzbtpwYr2So",
+  "titel": "Poliquin Step Up",
+  "kanal": "PriorityStrength",
+  "dauer": 24
+ },
+ "Split-Kniebeuge halten": {
+  "id": "zzUZOMiE-mg",
+  "titel": "Split Squat w/ Isometric Hold",
+  "kanal": "Onnit Academy",
+  "dauer": 19
+ },
+ "Nordic Curls mit Band": {
+  "id": "RS9yc3i69M8",
+  "titel": "How To Do A RESISTANCE BAND ASSISTED NORDIC HAMSTRING CURL | Exercise Demonstration Video and Guide",
+  "kanal": "Live Lean TV Daily Exercises",
+  "dauer": 75
+ },
+ "Razor Curls": {
+  "id": "fSag8SqWyVY",
+  "titel": "Razor Hamstring Curl (floor)",
+  "kanal": "Higher Ground Athletics",
+  "dauer": 51
+ },
+ "Lange Hamstring-Brücke halten": {
+  "id": "N5n6BDQlYbA",
+  "titel": "Long Lever Isometric Hamstring Bridge",
+  "kanal": "Elite Performance Institute",
+  "dauer": 86
+ },
+ "Kettlebell-Kreuzheben": {
+  "id": "hinonqqzatk",
+  "titel": "How To Do a Kettlebell Deadlift | The Right Way | Well+Good",
+  "kanal": "Well+Good",
+  "dauer": 132
+ },
+ "Seitlicher Step-up": {
+  "id": "VF0Gi7AhdSo",
+  "titel": "Lateral Step-Ups - Strengthen glutes, quads and adductors with this functional exercise.",
+  "kanal": "Melita ReGen Lab + Performance Center",
+  "dauer": 45
+ },
+ "Einbeinige Hyperextension": {
+  "id": "6_IddWooKKo",
+  "titel": "How to Properly Execute the Single-Leg Back Extension",
+  "kanal": "Brent Lee Hill",
+  "dauer": 75
+ },
+ "Wadenheben halten": {
+  "id": "U8z_GOI2CP4",
+  "titel": "Achilles tendonitis exercise - 3 part isometric calf raise hold",
+  "kanal": "Lowcountry Chiropractic",
+  "dauer": 29
+ },
+ "Tibialis-Heben mit Gewicht": {
+  "id": "-4LLYFNbHrE",
+  "titel": "Tibialis raises (weighted)",
+  "kanal": "Keith Riel",
+  "dauer": 15
+ },
+ "Doppeldurchschläge": {
+  "id": "s8YjkbvShAQ",
+  "titel": "Double Unders Tutorial 🏆 #skipping #jumprope #jumpingrope #boxing #crossfit #doubleunders",
+  "kanal": "Eddie Jumps",
+  "dauer": 60
+ },
+ "Kurzfuß-Übung": {
+  "id": "DoEIW4Y8MEo",
+  "titel": "Short foot exercise",
+  "kanal": "TrackActive",
+  "dauer": 19
+ },
+ "Knieheben mit Kettlebell am Fuß": {
+  "id": "lWHsUh-4LjA",
+  "titel": "HOW TO: Kettlebell Hip Flexor Raise",
+  "kanal": "Jacob Zemer",
+  "dauer": 69
+ },
+ "Beinheben im Sitzen": {
+  "id": "G3K1hAU3mf0",
+  "titel": "HOW TO: seated straight leg raise (hip flexor strengthening exercise)",
+  "kanal": "Made to Move",
+  "dauer": 56
+ },
+ "Slider-Adduktion": {
+  "id": "oxtSmG7ybkc",
+  "titel": "Slider Adductor Lunge - Lower Body",
+  "kanal": "Perform 360",
+  "dauer": 41
+ },
+ "Floor Press": {
+  "id": "Bx4QPVH-J1g",
+  "titel": "Dumbbell Floor Press: The RIGHT Way (Most People Do This Wrong)",
+  "kanal": "Colossus Fitness",
+  "dauer": 111
+ },
+ "Einarmiges Kurzhantel-Bankdrücken": {
+  "id": "d6Ba29xFBnw",
+  "titel": "How to do a Single Arm Dumbbell Bench Press | Tiger Fitness",
+  "kanal": "Tiger Fitness",
+  "dauer": 30
+ },
+ "Ring-Flys": {
+  "id": "u4r5AyRUwfo",
+  "titel": "4 Tips For Bodyweight Chest Flys",
+  "kanal": "Beautiful Strength Fitness",
+  "dauer": 140
+ },
+ "Z-Press": {
+  "id": "BK2z6pRRbvQ",
+  "titel": "Dumbbell Z Press (How To, Coaching Tips & Benefits)",
+  "kanal": "Horton Barbell",
+  "dauer": 133
+ },
+ "Lu-Heben": {
+  "id": "FfDy-4HN_PU",
+  "titel": "WHY Lu Xiaojun's  \"Lu Raises\" are Genius for Weightlifting",
+  "kanal": "Brandon Accardi",
+  "dauer": 146
+ },
+ "Wall Walk": {
+  "id": "9TKfShDYax4",
+  "titel": "Wall Walk Tutorial | Handstand Drill",
+  "kanal": "Andrew Alinda",
+  "dauer": 174
+ },
+ "Schreibmaschinen-Klimmzüge": {
+  "id": "TVT5Ro_g1Go",
+  "titel": "Typewriter Pull-Ups",
+  "kanal": "Street Workout Foundation",
+  "dauer": 29
+ },
+ "L-Sit-Klimmzüge": {
+  "id": "-mFROOBeXaA",
+  "titel": "15 Levels of L-Sit Pull Ups - It is Said That Only 1 Person Out of 10 Million Can Reach Level 9",
+  "kanal": "Noa Man WORKOUT",
+  "dauer": 146
+ },
+ "Australische Klimmzüge Füße erhöht": {
+  "id": "7GYfJuoEsbQ",
+  "titel": "Feet Elevated Inverted Row",
+  "kanal": "ken whittier",
+  "dauer": 40
+ },
+ "Schrägbank-Shrugs": {
+  "id": "pj4pyNv_2_I",
+  "titel": "How To High Incline Dumbbell Shrug",
+  "kanal": "Hammer Fitness Online",
+  "dauer": 143
+ },
+ "Zottman-Curls": {
+  "id": "D7bMA4WEKMI",
+  "titel": "How to Perform Zottman Curls | Bicep / Forearms Exercise Tutorial",
+  "kanal": "Buff Dudes Workouts",
+  "dauer": 102
+ },
+ "Drag-Curls": {
+  "id": "5PdEraHkF1A",
+  "titel": "Dumbbell Drag Curl",
+  "kanal": "My PT Hub",
+  "dauer": 18
+ },
+ "Tate-Press": {
+  "id": "9Lpwk3nLve8",
+  "titel": "How To: TATE PRESS",
+  "kanal": "Core Blend Training",
+  "dauer": 45
+ },
+ "Klappmesser": {
+  "id": "GEZ8NLbtc8Q",
+  "titel": "Jackknife Sit Up - Core / Abs - Bodybuilding.com",
+  "kanal": "Bodybuilding.com",
+  "dauer": 51
+ },
+ "Hollow-Arch-Rollen": {
+  "id": "JSXP4sB99Cg",
+  "titel": "Hollow to Arch with Rolls",
+  "kanal": "TrainFTW",
+  "dauer": 15
+ },
+ "Hyperextension halten": {
+  "id": "Y0rwQ01YKlA",
+  "titel": "Back Extension Isometric Hold",
+  "kanal": "ROAM",
+  "dauer": 28
+ },
+ "Beinpendel": {
+  "id": "D17eUtUt0zQ",
+  "titel": "Dynamic Warm-Up Leg Swings",
+  "kanal": "MyPhysioRehab",
+  "dauer": 27
  }
 };

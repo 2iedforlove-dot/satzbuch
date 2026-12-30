@@ -20,17 +20,22 @@ let audio = null, ausgang = null;
 try{ if(navigator.audioSession) navigator.audioSession.type = 'ambient'; }catch(e){}
 addEventListener('load', () => setTimeout(() => Object.keys(TON).forEach(n =>
   fetch(`ton/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if(b){ tonRoh[n] = b; tonLesen(n); } }).catch(() => {})), 400));
+/* Schon beim Laden entpacken, damit gleich der erste Tipp klingt. Der Offline-Kontext braucht dafür keine Berührung. */
+let leser = null;
 async function tonLesen(n){
-  if(!audio || !tonRoh[n]) return;
+  if(!tonRoh[n]) return;
   const b = tonRoh[n]; delete tonRoh[n];
-  try{ tonDa[n] = await audio.decodeAudioData(b); }catch(e){}
+  try{
+    leser ||= new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+    tonDa[n] = await new Promise((ok, no) => leser.decodeAudioData(b, ok, no));
+  }catch(e){}
 }
 function unlockAudio(){
   try{
     if(!audio){ audio = new (window.AudioContext || window.webkitAudioContext)();
       /* Begrenzer: Glocke, Jubel und Stimme zusammen sollen nicht übersteuern */
       ausgang = audio.createDynamicsCompressor(); ausgang.threshold.value = -8; ausgang.ratio.value = 12; ausgang.attack.value = .002; ausgang.release.value = .12; ausgang.connect(audio.destination);
-      Object.keys(tonRoh).forEach(tonLesen); }
+    }
     if(audio.state !== 'running') audio.resume();
   }catch(e){}
 }
@@ -243,6 +248,39 @@ function einzaehlen(ende){
   }
   zaehlt.uhren.push(setTimeout(updateTimerUI, rest + 8));
 }
+/* 3-2-1 vor dem Training. Tippen überspringt. */
+function startZaehlen(fertig){
+  if(document.querySelector('.startzaehler')) return;
+  if(document.hidden){ fertig(); return; }
+  const s = schicht('startzaehler', '<p>Tippen zum Überspringen</p>'), uhren = [], quellen = [];
+  let los = false;
+  const start = () => {
+    if(los) return; los = true;
+    uhren.forEach(clearTimeout); quellen.forEach(q => { try{ q?.stop(); }catch(x){} });
+    s.remove(); document.querySelector('.zaehler')?.remove(); fertig();
+  };
+  for(let n = 3; n > 0; n--){
+    const t = 250 + (3 - n) * 1000;
+    quellen.push(ton('zahl', { vorlauf:t / 1000, hoehe:n === 1 ? 1.14 : 1, laut:ansagenAn() ? .6 : 1 }), ansagenAn() ? ton('ansage-' + n, { vorlauf:t / 1000 }) : null);
+    uhren.push(setTimeout(() => { grosseZahl(n); navigator.vibrate?.(30); }, t));
+  }
+  uhren.push(setTimeout(start, 3250));
+  setTimeout(() => { s.onclick = start; }, 350);   /* der Tipp auf „Training starten“ selbst zählt nicht */
+}
+/* Bildschirm bleibt an, solange die Pause läuft. Sonst sperrt sich das Handy und der Countdown fällt aus. */
+let wach = null, wachWill = false;
+async function wachHalten(an){
+  wachWill = an;
+  if(!an){ const w = wach; wach = null; w?.release().catch(() => {}); return; }
+  if(wach || document.hidden || !navigator.wakeLock) return;
+  try{
+    const w = await navigator.wakeLock.request('screen');
+    if(!wachWill || wach){ w.release().catch(() => {}); return; }
+    wach = w; w.addEventListener('release', () => { if(wach === w) wach = null; });
+  }catch(x){}
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && wachWill) wachHalten(true); });
+
 function grosseZahl(n){
   if(document.hidden) return;
   document.querySelector('.zaehler')?.remove();

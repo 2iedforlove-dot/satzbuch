@@ -735,6 +735,8 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
 .stempel p{font-size:15px;font-weight:700;margin-top:14px;padding:7px 16px;border-radius:20px;background:rgba(20,11,6,.82);color:var(--akz)}
 .zaehler{position:fixed;inset:0;z-index:44;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle 300px,rgba(14,7,3,.88) 25%,rgba(14,7,3,.6) 60%,rgba(14,7,3,0))}
 .zaehler b{font:400 min(78vw,360px)/.8 var(--serif);letter-spacing:-.05em;color:#fffaf4;text-shadow:0 0 70px rgba(255,110,30,.95),0 6px 60px rgba(10,4,0,.85)}
+.startzaehler{position:fixed;inset:0;z-index:43;display:grid;place-items:end center;padding-bottom:calc(env(safe-area-inset-bottom) + 60px);background:rgba(10,5,2,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.startzaehler p{font-size:14px;font-weight:600;color:#eadfd3}
 .zaehler.los b{font-size:min(56vw,260px);color:#ffd9b5}
 .moment{position:fixed;inset:0;z-index:45;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 45%,rgba(120,42,8,.93),rgba(14,7,4,.97) 68%)}
 .moment > :not(.strahlen){position:relative}
@@ -2164,6 +2166,7 @@ function finishRest(){
 function updateTimerUI(){
   if(rest && Date.now() >= rest.end) return finishRest();
   einzaehlen(rest ? rest.end : 0);
+  if(!!rest !== wachWill) wachHalten(!!rest);
   const left = restLeft();
   const t = document.getElementById('timer');
   if(t){
@@ -2219,8 +2222,9 @@ function heutigeEinheit(name){
   return kand.find(w => !n || planNamen(w).some(x => x.toLowerCase() === n)) || null;
 }
 let uhrTick = null;
-function trainingStarten(wkId, still){
+function trainingStarten(wkId, still, gezaehlt){
   if(db.training) return;
+  if(!still && !gezaehlt){ unlockAudio(); navigator.vibrate?.(15); startZaehlen(() => trainingStarten(wkId, false, true)); return; }
   const w = wkId ? wkById(wkId) : null;
   db.training = { start: Date.now(), wk: w?.id || null, name: w ? w.name : 'Freies Training', ex: w ? planNamen(w) : [] };
   save(); unlockAudio(); navigator.vibrate?.(15);
@@ -2675,7 +2679,16 @@ if(rest){ if(rest.end > Date.now()) restTick = setInterval(updateTimerUI, 250); 
 updateTimerUI();
 uhrHolen();
 setTimeout(welleLaden, 600);
-if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+/* Neue Fassung: beim Öffnen und bei jeder Rückkehr nachsehen, dann einmal neu laden. Nicht mitten im Eintragen, in der Pause oder beim Start. */
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  const sw = navigator.serviceWorker; let neu = false;
+  const hatte = !!sw.controller;
+  const laden = () => { if(neu && !sheetOpen && !rest && !document.querySelector('.startzaehler,.moment,.welle.an')){ neu = false; location.reload(); } };
+  sw.addEventListener('controllerchange', () => { if(hatte){ neu = true; laden(); } });
+  sw.register('sw.js', { updateViaCache:'none' }).then(r => {
+    document.addEventListener('visibilitychange', () => { if(document.hidden) return; laden(); r.update().catch(() => {}); });
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Satzbuch</title>
+<script>{ const w = new URLSearchParams(location.search).get('bewegung') || localStorage.getItem('satzbuch.bewegung') || 'auto';
+  document.documentElement.classList.toggle('bew', w === 'an' || (w === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches)); }</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -67,7 +69,7 @@ h1{font:700 34px/1.05 var(--display);letter-spacing:-.02em}
 .smallbtn{justify-self:start;height:40px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:750;font-size:14px}
 
 /* Trainings */
-.wk{padding:0;overflow:hidden;margin-bottom:10px}
+.wk{padding:0;overflow:clip;margin-bottom:10px}
 .wk-head{width:100%;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;text-align:left}
 .wk-tag{width:44px;height:44px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font:800 18px var(--display);color:var(--accent);flex:none}
 .wk-head h3{font:700 18px/1.15 var(--display);letter-spacing:-.01em}
@@ -170,7 +172,7 @@ h1{font:700 34px/1.05 var(--display);letter-spacing:-.02em}
 .heat-g i.now{box-shadow:0 0 0 1.5px var(--text)}
 .split{display:grid;gap:12px}
 .split-row{display:grid;grid-template-columns:72px 1fr 54px;align-items:center;gap:10px;font-size:14px}
-.split-row .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.split-row .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:clip}
 .split-row .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .split-row .v{text-align:right;font-weight:650}
 .split-row .v small{color:var(--faint);font-weight:600}
@@ -326,6 +328,7 @@ h1 i{color:var(--accent);font-style:normal}
 .top{padding:14px 0 22px}
 .top.sub h1{font:400 30px/1.05 var(--serif);letter-spacing:-.01em}
 .eyebrow{letter-spacing:.14em;font-size:11px}
+.top .eyebrow{margin-bottom:9px}
 .card{background:linear-gradient(180deg,#18140f,#110e0b);border:1px solid rgba(255,240,225,.055);border-radius:20px}
 .iconbtn{background:rgba(255,240,225,.06);border:1px solid rgba(255,240,225,.06)}
 .section{font-size:11.5px;letter-spacing:.14em;margin:34px 2px 12px}
@@ -483,12 +486,130 @@ textarea.field{resize:none;font:inherit;font-size:15px}
 .wsum .tile.gross{grid-column:1 / -1;text-align:center}
 .wsum .tile.gross b{font:400 64px/1 var(--serif);letter-spacing:0}
 
-@media (prefers-reduced-motion: reduce){*{transition:none!important}.wdot{animation:none}}
+/* ---------- Bewegung und Tiefe (v17) ----------
+   html.bew = Bewegung an (Menü → Bewegung, sonst nach Geräteeinstellung).
+   Scroll-Animationen laufen als CSS-Scroll-Timeline auf dem Compositor; ohne Unterstützung bleibt alles einfach stehen. */
+:root{--kurve:cubic-bezier(.16,1,.3,1);--faint:#8c8176;--muted:#aaa095}
+html:not(.bew) *,html:not(.bew) *::before,html:not(.bew) *::after{transition:none!important;animation:none!important}
+
+/* Schmale Kopfleiste, sobald der große Titel weggescrollt ist */
+.kopf{position:fixed;left:0;right:0;top:0;z-index:7;padding-top:env(safe-area-inset-top);background:rgba(10,9,8,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-100%);transition:transform .32s var(--kurve),opacity .2s;pointer-events:none}
+.kopf b{display:block;max-width:520px;margin:0 auto;padding:0 var(--pad);font:400 22px/46px var(--serif);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.gescrollt .kopf{opacity:1;transform:none}
+
+/* Heute-Karte: Bild der Glutwelle, Name der Einheit als Titel */
+.todaycard{gap:8px}
+.todaycard.mitbild{min-height:340px;align-content:end;padding:22px 20px 8px;background:#0f0c0a}
+.todaycard.mitbild::after{display:none}
+.tc-bild{position:absolute;inset:-60px 0 0;background:url(glut.jpg) center 30%/cover no-repeat;pointer-events:none}
+.tc-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.1) 0%,rgba(15,12,10,.3) 38%,rgba(15,12,10,.9) 72%,#0f0c0a 100%)}
+.todaycard > *:not(.tc-bild){position:relative;z-index:1}
+.todaycard.mitbild h2{font-size:46px;line-height:.98;text-wrap:balance}
+.todaycard.mitbild .eyebrow{color:var(--text)}
+.tc-meta{font-size:15px;color:var(--text);opacity:.86}
+.tc-meta b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.todaycard .primary{margin-top:10px}
+.tc-mehr{height:44px;font-weight:650;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.primary:focus-visible,.tab:focus-visible,.slot-main:focus-visible,.wk-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Planwahl eingeklappt */
+.pwahl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--text);letter-spacing:0;text-transform:none;padding:10px 0 10px 12px;margin:-10px 0}
+.pwahl svg{width:15px;height:15px;color:var(--accent);transition:transform .3s var(--kurve)}
+.pwahl.auf svg{transform:rotate(180deg)}
+.pbox{margin-bottom:6px}
+
+/* Umschalter: die Markierung gleitet */
+.seg{position:relative;isolation:isolate;grid-auto-columns:minmax(0,1fr);--n:2;--i:0}
+.seg:has(> :nth-child(3)){--n:3}
+.seg:has(> :nth-child(4)){--n:4}
+.seg:has(> :nth-child(2).on){--i:1}
+.seg:has(> :nth-child(3).on){--i:2}
+.seg:has(> :nth-child(4).on){--i:3}
+.seg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:11px;background:linear-gradient(180deg,#2d241d,#211a15);box-shadow:inset 0 0 0 1px rgba(255,106,43,.28);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--kurve)}
+.seg:has(> :only-child)::before,.seg:not(:has(> .on))::before{opacity:0}
+.seg button.on,.wk .seg button.on,.xseg button.on{background:none;box-shadow:none;color:var(--text)}
+
+/* Tab-Leiste: Strich wandert zum aktiven Tab */
+.tabbar-in{position:relative;--t:0}
+.tabbar-in:has(.tab:nth-child(2).on){--t:1}
+.tabbar-in:has(.tab:nth-child(3).on){--t:2}
+.tabbar-in::before{content:"";position:absolute;top:-1px;left:0;width:33.333%;height:2px;background:linear-gradient(90deg,transparent 30%,var(--accent) 30%,var(--accent) 70%,transparent 70%);transform:translateX(calc(var(--t)*100%));transition:transform .4s var(--kurve)}
+.tab{transition:color .2s,transform .15s}
+.tab:active{transform:scale(.94)}
+.tab.on svg{filter:none}
+
+/* Satz-Knopf rechts, beim Runterscrollen nur das Plus */
+.fab{left:auto;right:max(16px,calc(50% - 244px));transform:none}
+.fab:active{transform:scale(.95)}
+.fab > span:not(.num){display:inline-block;max-width:140px;overflow:hidden;white-space:nowrap;transition:max-width .32s var(--kurve),opacity .2s,margin .32s var(--kurve)}
+.fab:not(.timing):not(.done){transition:transform .15s,padding .32s var(--kurve)}
+body.runter .fab:not(.timing):not(.done){padding:0 17px}
+body.runter .fab:not(.timing):not(.done) > span{max-width:0;opacity:0;margin-left:-8px}
+
+/* Seite kommt gestaffelt herein (nur beim Öffnen und Tab-Wechsel) */
+@keyframes herein{from{opacity:0;transform:translateY(22px)}}
+html.bew #app.auf > *{animation:herein .55s var(--kurve) both;animation-delay:calc(var(--n,8)*38ms)}
+#app.auf > :nth-child(1){--n:0} #app.auf > :nth-child(2){--n:1} #app.auf > :nth-child(3){--n:2} #app.auf > :nth-child(4){--n:3}
+#app.auf > :nth-child(5){--n:4} #app.auf > :nth-child(6){--n:5} #app.auf > :nth-child(7){--n:6} #app.auf > :nth-child(8){--n:7}
+@keyframes wachsen{from{transform:scaleY(0)}}
+@keyframes ziehen{from{transform:scaleX(0)}}
+@keyframes ringzu{from{stroke-dashoffset:233}}
+html.bew #app.auf .ring circle + circle{stroke-dashoffset:0;animation:ringzu 1.1s .15s var(--kurve) both}
+
+/* Scroll-gebunden: Titel zieht sich zurück, Bild hat Tiefe, Zeilen tauchen auf und sinken oben weg */
+.wk{scroll-margin-top:calc(env(safe-area-inset-top) + 60px)}
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 10%){
+  @keyframes titelweg{to{opacity:0;transform:translateY(26px) scale(.82)}}
+  @keyframes tiefe{to{transform:translateY(64px) scale(1.12)}}
+  @keyframes auftauchen{from{opacity:0;translate:0 38px;scale:.955}}
+  @keyframes absinken{to{opacity:.12;translate:0 14px;scale:.93}}
+  html.bew #app:not(.auf) .top:not(.sub) h1{transform-origin:left bottom;animation:titelweg linear both;animation-timeline:scroll(root);animation-range:0 96px}
+  html.bew .tc-bild{animation:tiefe linear both;animation-timeline:scroll(root);animation-range:0 460px}
+  html.bew #app:not(.auf) :is(.slot,.row,.tile,.wk:not(.open),.rules p){
+    animation:auftauchen linear both,absinken linear both;
+    animation-timeline:view(block 52px 62px),view(block 52px 62px);
+    animation-range:entry 0% entry 110%,exit 0% exit 100%}
+  html.bew #app:not(.auf) :is(.heat,.chartcard,.split,.streak,.session){animation:auftauchen linear both;animation-timeline:view(block 52px 62px);animation-range:entry 0% entry 90%}
+  html.bew .chartcard rect{transform-box:fill-box;transform-origin:bottom;animation:wachsen linear both;animation-timeline:view(block 0px 62px);animation-range:entry 30% cover 42%}
+  html.bew .split-row .bar i{transform-origin:left;animation:ziehen linear both;animation-timeline:view(block 0px 62px);animation-range:entry 20% cover 32%}
+}
+
+/* Fenster lässt sich nach unten wegziehen */
+.sheet{transition:transform .42s var(--kurve)}
+.sheet.zieht{transition:none}
+.grab{padding:10px 60px;margin:-10px auto 4px;width:auto;height:25px;background:none;touch-action:none;cursor:grab;display:grid;place-items:center}
+.grab::before{content:"";width:38px;height:5px;border-radius:3px;background:var(--line)}
+.sheet-head{touch-action:pan-x}
+
+/* Training läuft: ein Abschnitt je Übung, die nächste ist hervorgehoben */
+.wseg{display:flex;gap:4px;margin:14px 0 4px}
+.wseg i{flex:1;height:5px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.wseg i::before{content:"";display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,#ff8650,#ff5a1f);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .5s var(--kurve)}
+.wrow{background:rgba(255,240,225,.035);border:1px solid rgba(255,240,225,.04)}
+.wrow.fertig{opacity:.62}
+.wrow.jetzt{background:linear-gradient(100deg,rgba(255,106,43,.17),rgba(255,106,43,.04) 70%);border-color:rgba(255,106,43,.38)}
+.wrow.jetzt .slot-main{padding-top:16px;padding-bottom:16px}
+.wrow.jetzt .slot-name{font:400 24px/1.05 var(--serif)}
+.wrow.jetzt .slot-n{background:var(--accent);color:var(--accent-ink)}
+.wuhr{font-size:88px}
+
+/* Glutwelle: Video auf Schwarz, per „screen“ über die App gelegt; dahinter kurz eine dunkle Fläche */
+.welle{position:fixed;inset:0;z-index:40;display:none;overflow:hidden;touch-action:none}
+.welle.an{display:block}
+.welle-grund{position:absolute;left:0;right:0;top:0;height:130%;background:linear-gradient(180deg,transparent,#0a0705 17%);will-change:transform,opacity}
+.welle-blend{position:fixed;inset:0;z-index:41;display:none;mix-blend-mode:screen;pointer-events:none}
+.welle.an + .welle-blend{display:block}
+.welle-blend video{width:100%;height:100%;object-fit:fill;display:block}
+.welle-text{position:fixed;inset:0;z-index:42;display:none;place-content:center;justify-items:center;text-align:center;padding:0 28px;pointer-events:none;text-shadow:0 2px 30px rgba(40,10,0,.75),0 1px 3px rgba(40,10,0,.6)}
+.welle.an ~ .welle-text{display:grid}
+.welle-text p{font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff6ec}
+.welle-text h2{font:400 58px/.96 var(--serif);letter-spacing:-.015em;color:#fffaf3;margin:8px 0 10px;text-wrap:balance;max-width:420px;overflow-wrap:break-word}
 </style>
 </head>
 <body>
+<div class="kopf" aria-hidden="true"><b id="kopfT"></b></div>
 <main id="app"></main>
-<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Satz</button>
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Satz</span></button>
 <nav class="tabbar"><div class="tabbar-in">
   <button class="tab" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
   <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Übungen</button>
@@ -499,6 +620,9 @@ textarea.field{resize:none;font:inherit;font-size:15px}
 <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
+<div class="welle" id="welle"><div class="welle-grund"></div></div>
+<div class="welle-blend"><video id="welleV" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+<div class="welle-text" id="welleT" role="status"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script src="plan.js"></script>
@@ -815,14 +939,14 @@ function belebeDetail3d(){
 
 /* ---------- Navigation ---------- */
 let view = { name:'plan' };
-let metric = null, offen = null, xModus = 'low';
+let metric = null, offen = null, xModus = 'low', planOffen = false;
 const MODUS_NAME = { low: 'Low-Key', kurz: 'Kurz & hart', high: 'High-Key', tempo: 'Schnell' };
 let sheetOpen = false;
 history.replaceState({ view }, '');
 function go(v, replace){
   view = v; metric = null;
   history[replace ? 'replaceState' : 'pushState']({ view:v }, '');
-  render(); scrollTo(0,0);
+  render(); scrollTo(0,0); auftreten();
 }
 addEventListener('popstate', e => {
   const st = e.state || { view:{ name:'plan' } };
@@ -837,11 +961,117 @@ document.getElementById('fab').onclick = () => {
   openLog(timerEx || (view.name === 'ex' ? db.ex[view.id].name : '') || naechsteUebung());
 };
 
+/* ---------- Bewegung ---------- */
+const KURVE = 'cubic-bezier(.16,1,.3,1)';
+const bewegt = () => document.documentElement.classList.contains('bew');
+const bewWahl = () => localStorage.getItem('satzbuch.bewegung') || 'auto';
+function bewSetzen(w){
+  localStorage.setItem('satzbuch.bewegung', w);
+  document.documentElement.classList.toggle('bew', w === 'an' || (w === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches));
+  welleLaden();
+}
+/* Seite gestaffelt hereinholen: nur beim Öffnen und Tab-Wechsel, nicht bei jedem Neuzeichnen */
+let aufT;
+function auftreten(){
+  if(!bewegt()) return;
+  app.classList.add('auf'); clearTimeout(aufT);
+  aufT = setTimeout(() => app.classList.remove('auf'), 900);
+}
+/* Kopfleiste und Satz-Knopf reagieren aufs Scrollen */
+let scrollAlt = 0, scrollWartet = false;
+function scrollPruefen(){
+  scrollWartet = false;
+  const y = Math.max(0, scrollY), b = document.body.classList;
+  b.toggle('gescrollt', y > 84);
+  if(y < 40) b.remove('runter'); else if(Math.abs(y - scrollAlt) > 6) b.toggle('runter', y > scrollAlt);
+  scrollAlt = y;
+}
+addEventListener('scroll', () => { if(!scrollWartet){ scrollWartet = true; requestAnimationFrame(scrollPruefen); } }, { passive:true });
+/* Umschalter gleiten auch dann, wenn die Seite dabei neu gezeichnet wird */
+const segAlt = new Map();
+new MutationObserver(() => {
+  app.querySelectorAll('.seg').forEach(s => {
+    const bs = [...s.children], i = bs.findIndex(b => b.classList.contains('on')), key = view.name + Object.keys(bs[0]?.dataset || {})[0], alt = segAlt.get(key);
+    segAlt.set(key, i);
+    if(bewegt() && alt >= 0 && i >= 0 && alt !== i)
+      s.animate([{ transform:`translateX(${alt * 100}%)` }, { transform:`translateX(${i * 100}%)` }], { duration:340, easing:KURVE, pseudoElement:'::before' });
+  });
+}).observe(document.getElementById('app'), { childList:true });
+/* Einheit aufklappen: Inhalt wird aufgedeckt, die Karten darunter gleiten nach unten */
+function aufklappen(k){
+  const body = k.querySelector('.wk-body'); if(!bewegt() || !body) return;
+  const h = body.offsetHeight, o = { duration:460, easing:KURVE };
+  k.animate([{ clipPath:`inset(0 0 ${h}px 0 round 20px)` }, { clipPath:'inset(0 0 0 0 round 20px)' }], o);
+  for(let n = k.nextElementSibling; n; n = n.nextElementSibling)
+    if(n.getBoundingClientRect().top - h < innerHeight) n.animate([{ transform:`translateY(${-h}px)` }, { transform:'none' }], o);
+}
+/* Fenster am Griff oder Kopf nach unten ziehen */
+{
+  let y0 = null, y1 = 0, t1 = 0, tempo = 0;
+  const sh = document.getElementById('sheet');
+  sh.addEventListener('pointerdown', e => {
+    if(!e.target.closest('.grab,.sheet-head') || e.target.closest('button,input') || sh.scrollTop > 0) return;
+    y0 = y1 = e.clientY; t1 = e.timeStamp; tempo = 0; sh.setPointerCapture(e.pointerId); sh.classList.add('zieht');
+  });
+  sh.addEventListener('pointermove', e => {
+    if(y0 === null) return;
+    const d = e.clientY - y0, dt = e.timeStamp - t1;
+    if(dt > 0) tempo = .7 * (e.clientY - y1) / dt + .3 * tempo;
+    y1 = e.clientY; t1 = e.timeStamp;
+    sh.style.transform = `translateY(${d > 0 ? d : d / 6}px)`;
+  });
+  const los = e => {
+    if(y0 === null) return;
+    const d = e.clientY - y0; y0 = null;
+    sh.classList.remove('zieht'); sh.offsetHeight; sh.style.transform = '';
+    if(e.type === 'pointerup' && (d > 130 || (d > 24 && tempo > .55))) closeSheet();
+  };
+  sh.addEventListener('pointerup', los); sh.addEventListener('pointercancel', los);
+}
+
+/* ---------- Glutwelle: Übergang im Training ----------
+   Läuft beim Start, nach jeder fertigen Übung und am Ende. tausch() wechselt den Inhalt, solange die Welle ihn verdeckt.
+   Ohne Bewegung, ohne geladenes Video oder im Stromsparmodus passiert der Wechsel einfach sofort. Tippen überspringt. */
+/* Höhe der Vorhangmitte im Video (Sekunde → Anteil von oben), gemessen; die dunkle Fläche zieht genau dahinter hoch */
+const WELLE = { voll: 1.12, ende: 1.75, mitte: [[0, 1], [.25, .81], [.5, .57], [.75, .32], [1, .14], [1.12, 0]] };
+let welleDa = false, welleStopp = null;
+async function welleLaden(){
+  if(welleDa || !bewegt()) return;
+  try{
+    const r = await fetch('welle.mp4'); if(!r.ok) return;
+    const v = document.getElementById('welleV');
+    v.oncanplay = () => { welleDa = true; };
+    v.src = URL.createObjectURL(await r.blob()); v.load();
+  }catch(e){}
+}
+function welle(text, tausch, tempo = 1){
+  let getan = false;
+  const wechsel = () => { if(!getan){ getan = true; tausch(); } };
+  if(!bewegt() || !welleDa || welleStopp || document.hidden){ wechsel(); return; }
+  const box = document.getElementById('welle'), v = document.getElementById('welleV'), grund = box.firstElementChild, txt = document.getElementById('welleT');
+  const uhren = [], anis = [], voll = WELLE.voll / tempo * 1000, ende = WELLE.ende / tempo * 1000;
+  welleStopp = () => {
+    welleStopp = null; uhren.forEach(clearTimeout); box.classList.remove('an'); v.pause(); v.currentTime = 0; anis.forEach(a => a.cancel()); wechsel();
+  };
+  txt.innerHTML = `${text.klein ? `<p>${esc(text.klein)}</p>` : ''}<h2>${esc(text.gross).replace(' · ', '<br>')}</h2>${text.unten ? `<p>${esc(text.unten)}</p>` : ''}`;
+  v.playbackRate = tempo; box.classList.add('an');
+  const H = innerHeight, zeit = t => t * 1000 / tempo / ende;
+  anis.push(grund.animate([...WELLE.mitte.map(([t, y]) => ({ offset:zeit(t), transform:`translateY(${(y * H - H * .24 * (1 - y)).toFixed(0)}px)` })), { offset:1, transform:`translateY(${(-H * .24).toFixed(0)}px)` }], { duration:ende, fill:'both' }));
+  anis.push(grund.animate([{ opacity:1 }, { opacity:1, offset:.8, easing:'ease-out' }, { opacity:0 }], { duration:ende, fill:'both' }));
+  [...txt.children].forEach((el, i) => anis.push(el.animate([
+    { opacity:0, transform:'translateY(54px)', easing:KURVE }, { opacity:1, transform:'none', offset:.4 }, { opacity:1, transform:'none', offset:.78, easing:'ease-in' }, { opacity:0, transform:'translateY(-26px)' }],
+    { duration:ende - 700 / tempo, delay:(610 + i * 45) / tempo, fill:'both' })));
+  box.onpointerdown = e => { e.preventDefault(); welleStopp?.(); };
+  uhren.push(setTimeout(wechsel, voll), setTimeout(() => welleStopp?.(), ende + 90));
+  v.play().catch(() => welleStopp?.());
+}
+
 const app = document.getElementById('app');
 function render(){
   const n = view.name;
   if(n === 'ex') renderEx(view.id); else if(n === 'list') renderList(); else if(n === 'stats') renderStats(); else renderPlan();
   const tab = n === 'ex' ? 'list' : n;
+  document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik' }[n] || 'Plan';
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
   const mb = document.getElementById('menuBtn'); if(mb) mb.onclick = openMenu;
   uhrPlanBald();
@@ -865,10 +1095,9 @@ function renderPlan(){
 
   const tw = workoutOn(dow), sport = WOCHE[dow] || [];
   const lines = sport.map(s => `<p class="tline"><span class="tdot ${s.art}"></span><span><b>${s.name}</b> · ${s.zeit}</span></p>`);
-  if(tw) lines.push(`<p class="tline"><span class="tdot gym"></span><span><b>Gym: ${tw.name}</b>${sport.length ? ' · nachmittags' : ''}</span></p>`);
-  const xw = extraHeute();
-  if(xw) lines.push(`<p class="tline"><span class="tdot x"></span><span><b>Extra: ${xw.name}</b> · ${xw.dauer}</span></p>`);
-  let title = tw ? 'Gym-Tag' : xw ? 'Extra-Tag' : sport.length ? 'Training im Verein' : 'Ruhetag';
+  const xw = extraHeute(), tr = db.training, held = tw || xw;
+  if(tw && xw) lines.push(`<p class="tline"><span class="tdot x"></span><span><b>Extra: ${xw.name}</b> · ${xw.dauer}</span></p>`);
+  let title = tr ? tr.name : held ? held.name : sport.length ? 'Training im Verein' : 'Ruhetag';
   let extra = '';
   if(!tw){
     for(let i = 1; i <= 7; i++){ const d = (dow + i) % 7, w = workoutOn(d);
@@ -880,16 +1109,20 @@ function renderPlan(){
   app.innerHTML = `
     ${header(now.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long' }), 'Plan')}
     <div class="wstrip">${strip}</div>
-    <section class="card todaycard">
-      <p class="eyebrow">Heute</p><h2>${title}</h2>${lines.join('')}${extra}
-      <div class="tbtns">${db.training ? `<button class="smallbtn" data-wopen>Training läuft · öffnen</button>`
-        : tw || xw ? `<button class="smallbtn" data-wstart="${(tw || xw).id}">Training starten</button>` : `<button class="smallbtn ghost" data-wstart="">Freies Training starten</button>`}${tw ? `<button class="smallbtn ghost" data-open="${tw.id}">${tw.kurz || tw.id} ansehen</button>` : ''}${xw ? `<button class="smallbtn ghost" data-open="${xw.id}">Extra ansehen</button>` : ''}</div>
+    <section class="card todaycard ${held || tr ? 'mitbild' : ''}">
+      ${held || tr ? '<div class="tc-bild" aria-hidden="true"></div>' : ''}
+      <p class="eyebrow">${tr ? 'Training läuft' : 'Heute'}</p><h2>${esc(title)}</h2>
+      ${tr ? `<p class="tc-meta"><b data-uhr>${fmtDauer(trainingSek(tr))}</b> · ${trainingSaetze(tr).length} Sätze</p>` : held ? `<p class="tc-meta">${planNamen(held).length} Übungen · ${held.dauer.replace('~', 'etwa ')}${tw && sport.length ? ' · nachmittags' : ''}</p>` : ''}
+      ${lines.join('')}${extra}
+      ${tr ? `<button class="primary" data-wopen>Training öffnen</button>`
+        : held ? `<button class="primary" data-wstart="${held.id}">Training starten</button><button class="tc-mehr" data-open="${held.id}">Übungen ansehen</button>`
+        : `<div class="tbtns"><button class="smallbtn ghost" data-wstart="">Freies Training starten</button></div>`}
     </section>
-    <h2 class="section"><span>Trainings</span><span>3 × pro Woche</span></h2>
-    <div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <h2 class="section"><span>Trainings</span><button class="pwahl ${planOffen ? 'auf' : ''}" id="pwahl" aria-expanded="${planOffen}">${{ mix:'Abwechslung', skill:'Skill-Fokus' }[wpAktiv()] || 'Eigene Mischung'} · ${{ mix:'Gemischt', cali:'Calisthenics', gym:'Gym' }[currentStil()] || 'Eigene Wahl'}${I.chev}</button></h2>
+    ${planOffen ? `<div class="pbox"><div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${{ mix:'Mittwoch Skill (Planche und Front Lever im Wochenwechsel), Freitag Oberkörper, Beintag mit Sprint und Sprung. Die Übungen wechseln jede Woche.', skill:'Zwei Skill-Tage (Planche, Front Lever) und ein Beintag, jede Woche dieselben Übungen.' }[wpAktiv()] || 'Eigene Mischung: unten pro Tag den Plan wählen.'}</p>
     <div class="seg stil">${[['mix','Gemischt'],['cali','Calisthenics'],['gym','Gym']].map(([k,l]) => `<button data-stil="${k}" class="${currentStil() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <p class="info" style="margin:0 2px 12px">${{ mix:'Skills mit Körpergewicht, Kraft mit Geräten.', cali:'Alles mit Körpergewicht, in Stufen.', gym:'Alles an Geräten, trainiert dieselben Muskeln.' }[currentStil()] || 'Eigene Auswahl. Tipp auf ⇄ neben einer Übung zum Wechseln.'}</p>
+    <p class="info" style="margin:0 2px 12px">${{ mix:'Skills mit Körpergewicht, Kraft mit Geräten.', cali:'Alles mit Körpergewicht, in Stufen.', gym:'Alles an Geräten, trainiert dieselben Muskeln.' }[currentStil()] || 'Eigene Auswahl. Tipp auf ⇄ neben einer Übung zum Wechseln.'}</p></div>` : ''}
     ${WORKOUTS.map(w => workoutHtml(aktiv(w))).join('')}
     <h2 class="section"><span>Extra-Einheiten</span><span>wenn du Zeit hast</span></h2>
     <div class="seg xseg">${[['low','Low-Key'],['kurz','Kurz & hart'],['high','High-Key'],['tempo','Schnell']].map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -904,10 +1137,19 @@ function renderPlan(){
       <p><b>Leichtathletik geht vor.</b> Fühlen sich die Beine vor einem Wettkampf schwer an, lass Tag C ausfallen oder mach nur die Hälfte der Sätze.</p>
     </section>`;
 
-  app.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { offen = offen === b.dataset.toggle ? '' : b.dataset.toggle; renderPlan(); });
+  document.getElementById('pwahl').onclick = () => { planOffen = !planOffen; renderPlan();
+    const pb = app.querySelector('.pbox'); if(pb && bewegt()) pb.animate([{ opacity:0, transform:'translateY(-10px)' }, { opacity:1, transform:'none' }], { duration:300, easing:KURVE }); };
+  app.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
+    const id = b.dataset.toggle, vorher = b.closest('.wk').getBoundingClientRect().top;
+    offen = offen === id ? '' : id; renderPlan();
+    const k = document.getElementById('wk-' + id); if(!k) return;
+    /* Die angetippte Karte bleibt unter dem Finger, auch wenn darüber eine andere zugeht */
+    scrollBy(0, k.getBoundingClientRect().top - vorher);
+    if(offen === id) aufklappen(k);
+  });
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
     offen = b.dataset.open; const xw = (window.EXTRAS || []).find(w => w.id === offen); if(xw) xModus = xw.modus; renderPlan();
-    document.getElementById('wk-' + offen)?.scrollIntoView({ behavior:'smooth', block:'start' });
+    document.getElementById('wk-' + offen)?.scrollIntoView({ behavior: bewegt() ? 'smooth' : 'auto', block:'start' });
   });
   app.querySelectorAll('[data-log]').forEach(b => b.onclick = () => openLog(b.dataset.log));
   app.querySelectorAll('[data-wstart]').forEach(b => b.onclick = () => trainingStarten(b.dataset.wstart));
@@ -1301,7 +1543,7 @@ function renderStats(){
   const W = 320, H = 130, B = 20, T = 18, mx = Math.max(...weeks.map(w => w.sets), 1), bw = (W - 4) / WEEKS;
   const mxIdx = weeks.findIndex(w => w.sets === mx);
   const bars = weeks.map((w, i) => { const h = w.sets / mx * (H - B - T), x = 2 + i * bw, cur = i === WEEKS - 1;
-    return `<rect x="${(x + 3).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="4" fill="${cur ? 'var(--accent)' : '#34343a'}"/>
+    return `<rect x="${(x + 3).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="4" fill="${cur ? 'var(--accent)' : '#40362d'}"/>
       ${(cur || i === mxIdx) && w.sets ? `<text x="${(x + bw/2).toFixed(1)}" y="${(H - B - h - 6).toFixed(1)}" text-anchor="middle" fill="${cur ? 'var(--accent)' : 'var(--muted)'}" font-size="10.5" font-weight="700">${w.sets}</text>` : ''}`; }).join('');
   const wl = i => `<text x="${(2 + i * bw + bw/2).toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="var(--faint)" font-size="10" font-weight="600">${weeks[i].start.toLocaleDateString('de-DE', { day:'numeric', month:'numeric' })}</text>`;
 
@@ -1323,7 +1565,7 @@ function renderStats(){
       <div><p class="eyebrow">Wochen-Serie</p>
         <div class="big num">${streak}<small>${streak === 1 ? 'Woche' : 'Wochen'}</small></div>
         <p class="sub">in Folge mit ${ZIEL} Gym-Tagen${thisWeek < ZIEL ? ` · noch ${ZIEL - thisWeek} diese Woche` : ''}</p></div>
-      <div class="ring">${ringSvg(thisWeek / ZIEL)}<div><b class="num">${thisWeek}/${ZIEL}</b><span>diese Woche</span></div></div>
+      <div class="ring">${ringSvg(thisWeek / ZIEL)}<div><b class="num">${thisWeek}/${ZIEL}</b><span>Woche</span></div></div>
     </section>
     <div class="tiles">
       <div class="tile"><p class="eyebrow">Trainingstage</p><b class="num">${totalDays}</b></div>
@@ -1631,13 +1873,23 @@ function saveSet(){
     confetti();
   }
   else if(prIds(id).has(set.id)){ toast('Neuer Rekord 🎉', true); confetti(); }
-  else if(po && n === po.opt.s) toast('Übung geschafft ✓');
   else if(gestartet) toast('Gespeichert · Trainingsuhr läuft');
   else toast('Gespeichert');
   if(!po) ex.pause = log.pause;
   save();
   startRest(log.pause, name);
   syncLog(); render();
+  const soll = (po || ko && { opt:ko })?.opt.s;
+  if(db.training && soll && saetzeImTraining(name).length === soll) uebungFertig(name);
+}
+/* Übung fertig: Welle, darunter öffnet sich schon die nächste offene Übung. Die Pause läuft weiter. */
+function uebungFertig(name){
+  const tr = db.training, next = naechsteUebung(), soll = n => optionFor(n)?.opt.s || 1;
+  const fertig = tr.ex.filter(n => saetzeImTraining(n).length >= soll(n)).length;
+  welle(next ? { klein:`${name} geschafft`, gross:next, unten:`Übung ${Math.min(fertig + 1, tr.ex.length)} von ${tr.ex.length}` } : { klein:`${name} geschafft`, gross:'Alles erledigt', unten:`${tr.ex.length} von ${tr.ex.length} Übungen` }, () => {
+    if(!sheetOpen || !log || log.name.trim().toLowerCase() !== name.toLowerCase()) return;
+    if(next){ if(rest){ rest.ex = next; saveRest(); } openLog(next); } else openTraining();
+  }, 1.25);
 }
 
 /* ---------- Pausen-Timer (Countdown, läuft auch bei geschlossenem Fenster weiter) ---------- */
@@ -1683,7 +1935,7 @@ function updateTimerUI(){
   const done = restDone && Date.now() - restDone.at < 8000;
   const state = rest && !sheetOpen ? 'run' : done && !sheetOpen ? 'done' : 'idle';
   if(state === 'run') fab.innerHTML = `${miniRing(left / rest.total)}<span class="num">${fmtClock(left)}</span>`;
-  else if(state !== fabState) fab.innerHTML = state === 'done' ? `${I.next}<span>Nächster Satz</span>` : `${I.plus}Satz`;
+  else if(state !== fabState) fab.innerHTML = state === 'done' ? `${I.next}<span>Nächster Satz</span>` : `${I.plus}<span>Satz</span>`;
   fab.classList.toggle('timing', state === 'run'); fab.classList.toggle('done', state === 'done');
   fabState = state;
 }
@@ -1745,8 +1997,8 @@ function trainingStarten(wkId, still){
   const w = wkId ? wkById(wkId) : null;
   db.training = { start: Date.now(), wk: w?.id || null, name: w ? w.name : 'Freies Training', ex: w ? planNamen(w) : [] };
   save(); unlockAudio(); navigator.vibrate?.(15);
-  uhrLaeuft(); render();
-  if(!still) openTraining();
+  const zeigen = () => { uhrLaeuft(); render(); if(!still && db.training) openTraining(); };
+  if(still) zeigen(); else welle({ klein:'Los geht’s', gross:db.training.name, unten:w ? `${db.training.ex.length} Übungen` : '' }, zeigen);
 }
 function zumTraining(names){
   const tr = db.training; if(!tr) return 0;
@@ -1785,7 +2037,7 @@ function wRowHtml(name, i){
   const ok = ziel ? sets.length >= ziel : sets.length > 0, mode = id ? modeOf(id) : 'kg';
   const letzter = sets.length ? fmtSetPlain(sets[sets.length - 1], mode) : '';
   const sub = [po ? zielText(po.opt) : '', letzter ? 'zuletzt ' + letzter : ''].filter(Boolean).join(' · ') || 'Noch kein Satz';
-  return `<div class="wrow">
+  return `<div class="wrow ${ok ? 'fertig' : name === naechsteUebung() ? 'jetzt' : ''}">
     <button class="slot-main" data-wlog="${esc(name)}">
       <span class="slot-n ${ok ? 'ok' : ''}">${ok ? I.check : i + 1}</span>
       <div style="min-width:0"><p class="slot-name">${esc(name)}</p><p class="slot-ziel">${esc(sub)}</p></div>
@@ -1801,6 +2053,7 @@ function openTraining(){
     <div class="sheet-head"><div><h2>${esc(tr.name)}</h2><p>Gestartet um ${fmtUhrzeit(tr.start)}</p></div><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
     <div class="wuhr" data-uhr>${fmtDauer(trainingSek(tr))}</div>
     <p class="wuhr-sub"><b class="num">${sets.length}</b> ${sets.length === 1 ? 'Satz' : 'Sätze'} · <b class="num">${fertig}/${tr.ex.length}</b> Übungen fertig</p>
+    ${tr.ex.length ? `<div class="wseg" aria-hidden="true">${tr.ex.map(n => `<i style="--f:${Math.min(1, saetzeImTraining(n).length / (optionFor(n)?.opt.s || 1)).toFixed(2)}"></i>`).join('')}</div>` : ''}
     <h2 class="section"><span>Übungen</span><span>tippen zum Eintragen</span></h2>
     ${tr.ex.length ? `<div class="wlist">${tr.ex.map(wRowHtml).join('')}</div>` : '<p class="info" style="text-align:center;margin:4px 0 0">Noch keine Übungen. Füge welche hinzu oder trag einfach einen Satz ein.</p>'}
     <button class="wadd" id="wAdd">${I.plus}Übung hinzufügen</button>
@@ -1918,8 +2171,7 @@ function trainingBeenden(auto){
   (db.trainings ||= []).push(rec);
   db.training = null; save(); uhrLaeuft(); render();
   if(auto) return rec;
-  zeigeAbschluss(rec, sets, spaet);
-  if(prs) confetti();
+  welle({ klein:rec.name, gross:'Geschafft', unten:`${rec.saetze} ${rec.saetze === 1 ? 'Satz' : 'Sätze'} in ${fmtDauerKurz((rec.end - rec.start) / 1000)}` }, () => { zeigeAbschluss(rec, sets, spaet); if(prs) confetti(); });
 }
 function zeigeAbschluss(rec, sets, spaet){
   const ids = [...new Set(sets.map(s => s.ex))];
@@ -1943,9 +2195,10 @@ function zeigeAbschluss(rec, sets, spaet){
 
 /* ---------- Menüs ---------- */
 function openMenu(){
-  openSheet(`<div class="sheet-head"><h2>Daten</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
+  openSheet(`<div class="sheet-head"><h2>Einstellungen</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
     <div class="menu">
       <button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>
+      <button id="bewBtn">Bewegung: ${{ auto:'Automatisch', an:'An', aus:'Aus' }[bewWahl()]}<small>${{ auto:'Folgt der Einstellung deines Geräts', an:'Alle Animationen und die Glutwelle laufen', aus:'Keine Animationen' }[bewWahl()]} · tippen zum Ändern</small></button>
       <button id="exp">Sichern<small>Alle Sätze und deine Planwahl als Datei speichern</small></button>
       <button id="imp">Wiederherstellen<small>Eine gesicherte Datei laden</small></button>
       <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf und alle Sätze. Eigene Übungen bleiben.</small></button>
@@ -1953,6 +2206,7 @@ function openMenu(){
     <p class="info" style="text-align:center;margin-top:16px">${uhr ? 'Dein heutiges Training wird mit der Uhr abgeglichen, sonst bleibt alles auf diesem Gerät.' : 'Deine Daten bleiben auf diesem Gerät.'}</p>`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
   document.getElementById('uhrBtn').onclick = openUhr;
+  document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {
@@ -2025,7 +2279,7 @@ function toast(msg, pr, undo){
   clearTimeout(toastT); toastT = setTimeout(hide, undo ? 4000 : 1800);
 }
 function confetti(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!bewegt()) return;
   const c = document.getElementById('confetti'), x = c.getContext('2d'), dpr = devicePixelRatio || 1;
   c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
   const cols = ['#ff6a2b','#f5efe7','#ffb27a','#e4c9a6'];
@@ -2190,12 +2444,13 @@ if(!planCfg().wp) wpSetzen('mix');
 eigeneLaden();
 trainingAufraeumen();
 document.addEventListener('visibilitychange', () => { if(!document.hidden){ trainingAufraeumen(); uhrZeigen(); } });
-render();
+render(); auftreten();
 uhrLaeuft();
 /* Laufende Pause nach dem Neuladen fortsetzen */
 if(rest){ if(rest.end > Date.now()) restTick = setInterval(updateTimerUI, 250); else { rest = null; saveRest(); } }
 updateTimerUI();
 uhrHolen();
+setTimeout(welleLaden, 600);
 if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

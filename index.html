@@ -59,8 +59,6 @@ h1{font:700 34px/1.05 var(--display);letter-spacing:-.02em}
 .wd .t.done{background:var(--accent);color:var(--accent-ink)}
 .wd.now .t{box-shadow:inset 0 0 0 1.5px var(--text)}
 
-.todaycard{margin-top:12px;display:grid;gap:10px}
-.todaycard h2{font:700 22px/1.15 var(--display);letter-spacing:-.01em}
 .tline{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .tline b{color:var(--text);font-weight:650}
 .tdot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
@@ -333,9 +331,6 @@ h1 i{color:var(--accent);font-style:normal}
 .iconbtn{background:rgba(255,240,225,.06);border:1px solid rgba(255,240,225,.06)}
 .section{font-size:11.5px;letter-spacing:.14em;margin:34px 2px 12px}
 .section > span:first-child::before{content:"";display:inline-block;width:16px;height:1px;background:var(--accent);margin-right:9px;vertical-align:middle}
-.todaycard{position:relative;overflow:hidden;padding:20px}
-.todaycard::after{content:"";position:absolute;right:-70px;top:-80px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,43,.28),transparent 68%);pointer-events:none}
-.todaycard h2{font:400 38px/1 var(--serif);letter-spacing:-.01em}
 .tbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;position:relative;z-index:1}
 .smallbtn{height:42px;border-radius:21px;padding:0 18px;background:linear-gradient(180deg,#ff8650,#ff5a1f);box-shadow:0 6px 20px rgba(255,90,31,.28)}
 .smallbtn.ghost{background:none;box-shadow:inset 0 0 0 1px rgba(255,240,225,.18);color:var(--text)}
@@ -497,19 +492,8 @@ html:not(.bew) *,html:not(.bew) *::before,html:not(.bew) *::after{transition:non
 .kopf b{display:block;max-width:520px;margin:0 auto;padding:0 var(--pad);font:400 22px/46px var(--serif);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.gescrollt .kopf{opacity:1;transform:none}
 
-/* Heute-Karte: Bild der Glutwelle, Name der Einheit als Titel */
-.todaycard{gap:8px}
-.todaycard.mitbild{min-height:340px;align-content:end;padding:22px 20px 8px;background:#0f0c0a}
-.todaycard.mitbild::after{display:none}
-.tc-bild{position:absolute;inset:-60px 0 0;background:url(glut.jpg) center 30%/cover no-repeat;pointer-events:none}
-.tc-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.1) 0%,rgba(15,12,10,.3) 38%,rgba(15,12,10,.9) 72%,#0f0c0a 100%)}
-.todaycard > *:not(.tc-bild){position:relative;z-index:1}
-.todaycard.mitbild h2{font-size:46px;line-height:.98;text-wrap:balance}
-.todaycard.mitbild .eyebrow{color:var(--text)}
 .tc-meta{font-size:15px;color:var(--text);opacity:.86}
 .tc-meta b{font-variant-numeric:tabular-nums;color:var(--accent)}
-.todaycard .primary{margin-top:10px}
-.tc-mehr{height:44px;font-weight:650;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
 .primary:focus-visible,.tab:focus-visible,.slot-main:focus-visible,.wk-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Planwahl eingeklappt */
@@ -560,11 +544,9 @@ html.bew #app.auf .ring circle + circle{stroke-dashoffset:0;animation:ringzu 1.1
 .wk{scroll-margin-top:calc(env(safe-area-inset-top) + 60px)}
 @supports (animation-timeline:view()) and (animation-range:entry 0% cover 10%){
   @keyframes titelweg{to{opacity:0;transform:translateY(26px) scale(.82)}}
-  @keyframes tiefe{to{transform:translateY(64px) scale(1.12)}}
   @keyframes auftauchen{from{opacity:0;translate:0 38px;scale:.955}}
   @keyframes absinken{to{opacity:.12;translate:0 14px;scale:.93}}
   html.bew #app:not(.auf) .top:not(.sub) h1{transform-origin:left bottom;animation:titelweg linear both;animation-timeline:scroll(root);animation-range:0 96px}
-  html.bew .tc-bild{animation:tiefe linear both;animation-timeline:scroll(root);animation-range:0 460px}
   html.bew #app:not(.auf) :is(.slot,.row,.tile,.wk:not(.open),.rules p){
     animation:auftauchen linear both,absinken linear both;
     animation-timeline:view(block 52px 62px),view(block 52px 62px);
@@ -604,12 +586,148 @@ html.bew #app.auf .ring circle + circle{stroke-dashoffset:0;animation:ringzu 1.1
 .welle.an ~ .welle-text{display:grid}
 .welle-text p{font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff6ec}
 .welle-text h2{font:400 58px/.96 var(--serif);letter-spacing:-.015em;color:#fffaf3;margin:8px 0 10px;text-wrap:balance;max-width:420px;overflow-wrap:break-word}
+
+/* ---------- Glas (v18) ----------
+   Hinten: bildschirmfüllender, langsam ziehender Rauch (bg-*.mp4, je Seite einer). Vorne: alles auf dunkel getöntem Glas.
+   Nur die äußeren Flächen haben einen Weichzeichner; was darin liegt, ist bloß durchscheinend (spart Rechenzeit). */
+:root{
+  --surface:rgba(255,238,222,.075); --surface2:rgba(255,238,222,.12); --line:rgba(255,238,222,.14);
+  --text:#fffaf4; --muted:#ddd3c8; --faint:#c6bbaf; --accent:#ff8748; --accent-soft:rgba(255,125,60,.17); --akz:#ffd2b0; --sand:#f3dcbc;
+  --glas:linear-gradient(180deg,rgba(42,27,18,.56),rgba(20,12,8,.68));
+  --kante:inset 0 1px 0 rgba(255,246,235,.26),inset 0 0 0 1px rgba(255,240,225,.1),0 18px 44px -14px rgba(0,0,0,.55);
+  --weich:blur(24px) saturate(150%);
+}
+html{background:#0a0705}
+body{background:none}
+/* Weiche Verläufe unter den schwebenden Leisten, damit durchlaufender Text dort ausläuft */
+body::before,body::after{all:unset;content:"";position:fixed;left:0;right:0;z-index:4;pointer-events:none}
+body::before{top:0;height:calc(env(safe-area-inset-top) + 84px);background:linear-gradient(180deg,rgba(12,7,4,.92) 30%,rgba(12,7,4,0));opacity:0;transition:opacity .25s}
+body.gescrollt::before{opacity:1}
+body::after{bottom:0;height:calc(env(safe-area-inset-bottom) + 120px);background:linear-gradient(0deg,rgba(12,7,4,.88) 25%,rgba(12,7,4,0))}
+.hinter{position:fixed;left:0;right:0;top:-5vh;height:112vh;height:112lvh;z-index:-1;overflow:hidden;pointer-events:none}
+.hinter > div{position:absolute;inset:0;opacity:0;background:center/cover no-repeat;transform:scale(1.08);transition:opacity .9s ease,transform 1.6s var(--kurve)}
+.hinter > .an{opacity:1;transform:none}
+.hinter video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hinter video.da{opacity:1}
+[data-h=plan]{background-image:url(bg-plan.jpg)!important;filter:brightness(.86)}
+[data-h=list]{background-image:url(bg-list.jpg)!important;filter:brightness(.74)}
+[data-h=stats]{background-image:url(bg-stats.jpg)!important}
+.hinter::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.34),rgba(10,6,4,.02) 22%,rgba(10,6,4,.06) 60%,rgba(10,6,4,.4))}
+.hinter::before{content:"";position:absolute;inset:0;z-index:1;background:#0a0604;opacity:0}
+
+/* Glasflächen */
+.card,.row,.tile,.wstrip,.kopf,.tabbar,.wbar button,#app > .seg,#app .listseg,#app > .field,.toast,.sheet,.fab.timing,.iconbtn,.prog{
+  background:var(--glas);border:0;box-shadow:var(--kante);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich)}
+.sheet .iconbtn,.sheet .card,.sheet .tile,.sheet .prog,.card .iconbtn,.card .prog{background:var(--surface);box-shadow:inset 0 0 0 1px rgba(255,240,225,.09);-webkit-backdrop-filter:none;backdrop-filter:none}
+.card{border-radius:26px}
+.row,.tile{border-radius:22px}
+/* Der Katalog ist sehr lang: dort getönt statt weichgezeichnet */
+.kcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(26,17,12,.8)}
+.slot,.wrow{background:rgba(255,238,222,.065);border:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,240,225,.075)}
+.slot{margin-top:7px}
+.slot-n{background:rgba(255,238,222,.14);color:var(--text)}
+.slot-n.ok{color:var(--accent-ink)}
+.swap{border-left-color:rgba(255,238,222,.1);color:var(--text)}
+.seg,.wk .seg,.sheet .seg{background:rgba(0,0,0,.26);border:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,240,225,.07)}
+#app > .seg,#app .listseg{background:var(--glas);box-shadow:var(--kante)}
+.seg::before{border-radius:13px;background:rgba(255,238,222,.17);box-shadow:inset 0 1px 0 rgba(255,246,235,.28),0 4px 12px rgba(0,0,0,.25)}
+.chip,.vchips .chip{background:rgba(255,238,222,.11);color:var(--text)}
+.chip.on{background:var(--text);color:#1b0f08}
+.vchips .chip.on{background:var(--accent);color:var(--accent-ink)}
+.xbtn{background:rgba(255,238,222,.1);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,246,235,.18),inset 0 0 0 1px rgba(255,240,225,.09);border-radius:18px;height:50px}
+.xbtn.voll{background:linear-gradient(180deg,#ff9a61,#ff6a2b);color:var(--accent-ink)}
+.wk-tag{background:rgba(255,125,60,.2)}
+.stepper,.opt,.vid-row,.menu button,.timer-run,.f3d-start{background:rgba(255,238,222,.075);border:0;box-shadow:inset 0 0 0 1px rgba(255,240,225,.08);border-radius:22px}
+.opt.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.field{background:rgba(0,0,0,.26);border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,240,225,.09)}
+.primary,.smallbtn:not(.ghost),.fab{background:linear-gradient(180deg,#ff9a61,#ff6428);box-shadow:inset 0 1px 0 rgba(255,240,225,.55),0 14px 34px -8px rgba(255,90,31,.6)}
+.primary{border-radius:28px}
+.smallbtn.ghost{background:rgba(255,238,222,.12);box-shadow:inset 0 1px 0 rgba(255,246,235,.22),inset 0 0 0 1px rgba(255,240,225,.1)}
+.wende{background:rgba(255,238,222,.12);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,246,235,.22),inset 0 0 0 1px rgba(255,240,225,.1)}
+
+/* Orange nur für Flächen und Zeichen; Schrift auf Glas ist hell genug für jede Stelle im Rauch */
+.ready,.linkbtn,.info.ziel,.tag.cali,.yt,.wk-tag:not(.high),.tc-meta b,.pwahl svg,.up{color:var(--akz)}
+.tag.cali{background:rgba(255,125,60,.24)}
+#app .xbtn:not(.voll),#app .wende{background:var(--glas);box-shadow:var(--kante)}
+.card .xbtn:not(.voll){background:rgba(255,238,222,.1)!important}
+
+/* Text, der direkt auf dem Bild steht */
+.section,.top h1,.top .eyebrow,#app > .info,.hero,.planlink,.held{text-shadow:0 1px 2px rgba(10,5,2,.5),0 2px 22px rgba(10,5,2,.65)}
+.section{color:var(--text);margin-top:38px}
+.top .eyebrow,#app > .info{color:var(--text)}
+#app > .info{margin-bottom:14px!important}
+
+/* Plan: Einheit groß auf dem Bild, darunter die Woche als Glasleiste */
+.top.schmal{align-items:center;padding:8px 0 0}
+.top.schmal .eyebrow{margin:0;font-size:12px}
+.held{min-height:min(54dvh,470px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 4px 22px}
+.held h1{font:400 clamp(58px,18.5vw,84px)/.88 var(--serif);letter-spacing:-.025em;margin-left:-2px;overflow-wrap:break-word}
+.held .tc-meta{font-size:16px;font-weight:600;opacity:1}
+.held .tline,.held .tline b{color:var(--text)}
+.held-b{display:flex;gap:10px;margin-top:10px;text-shadow:none}
+.held-b .primary{flex:1;margin:0;height:60px;border-radius:30px}
+.glasbtn{height:60px;padding:0 22px;border-radius:30px;font-weight:700;font-size:15px;background:var(--glas);box-shadow:var(--kante);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich);transition:transform .15s}
+.glasbtn:active{transform:scale(.96)}
+.glasbtn.breit{flex:1}
+.wstrip{border-radius:26px;padding:12px 8px 8px;gap:2px}
+.wd .l{color:var(--muted)}
+.wd .t{background:none;border:0;min-height:44px;border-radius:16px;color:var(--text)}
+.wd .t.rest{color:var(--faint)}
+.wd .t.gym{background:none;color:var(--akz)}
+.wd.now .t{background:rgba(255,238,222,.17);box-shadow:inset 0 1px 0 rgba(255,246,235,.3)}
+.wd .t.done,.wd.now .t.done{background:linear-gradient(180deg,#ff9a61,#ff6428);color:var(--accent-ink)}
+.pbox{background:var(--glas);box-shadow:var(--kante);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich);border-radius:26px;padding:14px;margin-bottom:10px}
+.pbox .info:last-child{margin-bottom:2px!important}
+.wk .wk-head{padding:18px 16px}
+.wk-head h3{font-size:28px}
+
+/* Schwebende Leisten */
+.kopf{left:16px;right:16px;max-width:488px;margin:0 auto;top:calc(env(safe-area-inset-top) + 8px);padding:0;border-radius:23px;transform:translateY(-90px)}
+.tabbar{left:max(16px,calc(50% - 244px));right:calc(max(16px,50% - 244px) + 74px);bottom:calc(env(safe-area-inset-bottom) + 14px);padding:5px;border-radius:32px;transition:right .4s var(--kurve)}
+.tabbar-in{max-width:none;isolation:isolate}
+.tabbar-in::before{top:0;bottom:0;height:auto;z-index:-1;border-radius:27px;background:rgba(255,238,222,.17);box-shadow:inset 0 1px 0 rgba(255,246,235,.3)}
+.tab{padding:7px 0 6px;height:54px;align-content:center;color:var(--muted);font-size:11px}
+.tab.on,.tab.on svg{color:var(--text)}
+.fab{right:max(16px,calc(50% - 244px));bottom:calc(env(safe-area-inset-bottom) + 14px)!important;height:64px;min-width:64px;padding:0;justify-content:center;border-radius:32px}
+.fab svg{width:26px;height:26px}
+.fab:not(.timing):not(.done) > span{display:none}
+body.runter .fab:not(.timing):not(.done){padding:0}
+.fab.timing{padding:0 18px 0 14px;font-size:19px;color:var(--text)}
+.fab.done{padding:0 18px 0 14px;font-size:14px}
+body:has(.fab.timing) .tabbar{right:calc(max(16px,50% - 244px) + 126px)}
+body:has(.fab.done) .tabbar{right:calc(max(16px,50% - 244px) + 126px)}
+.wbar{bottom:calc(env(safe-area-inset-bottom) + 84px);padding-bottom:4px}
+.wbar button{height:58px;border-radius:29px;padding:0 20px;max-width:488px}
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
+body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
+
+/* Fenster schwebt als Glasplatte */
+.scrim{background:rgba(8,4,2,.3)}
+.sheet{left:8px;right:8px;bottom:8px;max-width:504px;max-height:90dvh;border-radius:34px;padding-bottom:18px;transform:translateY(calc(100% + 30px));background:linear-gradient(180deg,rgba(50,32,22,.6),rgba(20,12,8,.74));-webkit-backdrop-filter:blur(36px) saturate(180%);backdrop-filter:blur(36px) saturate(180%)}
+.grab::before{background:rgba(255,238,222,.35)}
+.sheet-head h2{font-size:36px}
+.wrow.jetzt{background:linear-gradient(100deg,rgba(255,125,60,.34),rgba(255,125,60,.1) 75%);box-shadow:inset 0 1px 0 rgba(255,246,235,.25),inset 0 0 0 1px rgba(255,135,72,.45)}
+.toast{border-radius:22px;color:var(--text);padding:13px 20px}
+.toast.pr{background:linear-gradient(180deg,#ff9a61,#ff6428);color:var(--accent-ink)}
+.streak .big,.hero .big{font-size:88px}
+.heat-g i.now{box-shadow:0 0 0 1.5px var(--text)}
+
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 10%){
+  @keyframes abdunkeln{to{opacity:.3}}
+  @keyframes wandern{to{transform:translateY(-5vh)}}
+  @keyframes heldweg{to{opacity:0;transform:translateY(-30px) scale(.94);filter:blur(6px)}}
+  .hinter::before{animation:abdunkeln linear both;animation-timeline:scroll(root);animation-range:0 420px}
+  html.bew .hinter{animation:wandern linear both;animation-timeline:scroll(root);animation-range:0 1600px}
+  html.bew #app:not(.auf) .held{transform-origin:left bottom;animation:heldweg linear both;animation-timeline:view(block 40px 0px);animation-range:exit 5% exit 95%}
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glas:rgba(28,19,13,.92)}}
 </style>
 </head>
 <body>
+<div class="hinter" id="hinter" aria-hidden="true"><div data-h="plan" class="an"></div><div data-h="list"></div><div data-h="stats"></div></div>
 <div class="kopf" aria-hidden="true"><b id="kopfT"></b></div>
 <main id="app"></main>
-<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Satz</span></button>
+<button class="fab" id="fab" aria-label="Satz eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Satz</span></button>
 <nav class="tabbar"><div class="tabbar-in">
   <button class="tab" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
   <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Übungen</button>
@@ -968,7 +1086,7 @@ const bewWahl = () => localStorage.getItem('satzbuch.bewegung') || 'auto';
 function bewSetzen(w){
   localStorage.setItem('satzbuch.bewegung', w);
   document.documentElement.classList.toggle('bew', w === 'an' || (w === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches));
-  welleLaden();
+  welleLaden(); rauchLaden();
 }
 /* Seite gestaffelt hereinholen: nur beim Öffnen und Tab-Wechsel, nicht bei jedem Neuzeichnen */
 let aufT;
@@ -1029,6 +1147,47 @@ function aufklappen(k){
   sh.addEventListener('pointerup', los); sh.addEventListener('pointercancel', los);
 }
 
+/* ---------- Hintergrund: langsamer Rauch, je Seite einer ----------
+   Zuerst das Standbild, dann blendet das Video darüber. Steht bei offenem Fenster, im Hintergrund und ohne Bewegung.
+   Schafft das Gerät keine flüssigen Bilder, bleibt für diese Sitzung das Standbild. */
+let rauchLahm = false, rauchGeprueft = false;
+const rauchAn = () => document.querySelector('.hinter > .an');
+function hintergrund(){
+  const k = { list:'list', ex:'list', stats:'stats' }[view.name] || 'plan';
+  document.querySelectorAll('.hinter > div').forEach(d => d.classList.toggle('an', d.dataset.h === k));
+  rauchLaden();
+}
+async function rauchLaden(){
+  const d = rauchAn();
+  if(bewegt() && !rauchLahm && !d.dataset.laedt){
+    d.dataset.laedt = 1;
+    try{
+      const r = await fetch(`bg-${d.dataset.h}.mp4`); if(!r.ok) throw 0;
+      const v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.onplaying = () => { v.classList.add('da'); rauchPruefen(); };
+      v.src = URL.createObjectURL(await r.blob()); d.append(v);
+    }catch(e){ delete d.dataset.laedt; }
+  }
+  rauchLaufen();
+}
+function rauchLaufen(){
+  document.querySelectorAll('.hinter video').forEach(v => {
+    if(bewegt() && !rauchLahm && !document.hidden && !sheetOpen && v.parentElement === rauchAn()) v.play().catch(() => {}); else v.pause();
+  });
+}
+function rauchPruefen(){
+  if(rauchGeprueft) return; rauchGeprueft = true;
+  setTimeout(() => {
+    let n = 0; const t0 = performance.now();
+    (function f(t){ n++; if(t - t0 < 2000) return requestAnimationFrame(f);
+      const fps = n / (t - t0) * 1000;
+      if(fps > 8 && fps < 42 && !document.hidden){ rauchLahm = true; document.querySelectorAll('.hinter video').forEach(v => { v.pause(); v.classList.remove('da'); }); }
+    })(t0);
+  }, 1500);
+}
+document.addEventListener('visibilitychange', rauchLaufen);
+
 /* ---------- Glutwelle: Übergang im Training ----------
    Läuft beim Start, nach jeder fertigen Übung und am Ende. tausch() wechselt den Inhalt, solange die Welle ihn verdeckt.
    Ohne Bewegung, ohne geladenes Video oder im Stromsparmodus passiert der Wechsel einfach sofort. Tippen überspringt. */
@@ -1074,7 +1233,7 @@ function render(){
   document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik' }[n] || 'Plan';
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
   const mb = document.getElementById('menuBtn'); if(mb) mb.onclick = openMenu;
-  uhrPlanBald();
+  hintergrund(); uhrPlanBald();
 }
 const header = (eyebrow, title) => `<header class="top"><div><p class="eyebrow">${eyebrow}</p><h1>${title}<i>.</i></h1></div><button class="iconbtn" id="menuBtn" aria-label="Menü">${I.more}</button></header>`;
 
@@ -1107,17 +1266,17 @@ function renderPlan(){
   if(offen === null) offen = (tw || workoutOn([1,2,3,4,5,6,7].map(i => (dow + i) % 7).find(d => workoutOn(d))))?.id;
 
   app.innerHTML = `
-    ${header(now.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long' }), 'Plan')}
-    <div class="wstrip">${strip}</div>
-    <section class="card todaycard ${held || tr ? 'mitbild' : ''}">
-      ${held || tr ? '<div class="tc-bild" aria-hidden="true"></div>' : ''}
-      <p class="eyebrow">${tr ? 'Training läuft' : 'Heute'}</p><h2>${esc(title)}</h2>
-      ${tr ? `<p class="tc-meta"><b data-uhr>${fmtDauer(trainingSek(tr))}</b> · ${trainingSaetze(tr).length} Sätze</p>` : held ? `<p class="tc-meta">${planNamen(held).length} Übungen · ${held.dauer.replace('~', 'etwa ')}${tw && sport.length ? ' · nachmittags' : ''}</p>` : ''}
+    <header class="top schmal"><p class="eyebrow">${now.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long' })}</p><button class="iconbtn" id="menuBtn" aria-label="Menü">${I.more}</button></header>
+    <section class="held">
+      ${tr ? '<p class="tline"><span class="wdot"></span><span><b>Training läuft</b></span></p>' : ''}
+      <h1>${esc(title).replace(' · ', '<br>')}</h1>
+      ${tr ? `<p class="tc-meta"><b data-uhr class="num">${fmtDauer(trainingSek(tr))}</b> · ${trainingSaetze(tr).length === 1 ? '1 Satz' : trainingSaetze(tr).length + ' Sätze'}</p>` : held ? `<p class="tc-meta">${planNamen(held).length} Übungen · ${held.dauer.replace('~', 'etwa ')}${tw && sport.length ? ' · nachmittags' : ''}</p>` : ''}
       ${lines.join('')}${extra}
-      ${tr ? `<button class="primary" data-wopen>Training öffnen</button>`
-        : held ? `<button class="primary" data-wstart="${held.id}">Training starten</button><button class="tc-mehr" data-open="${held.id}">Übungen ansehen</button>`
-        : `<div class="tbtns"><button class="smallbtn ghost" data-wstart="">Freies Training starten</button></div>`}
+      <div class="held-b">${tr ? `<button class="primary" data-wopen>Training öffnen</button>`
+        : held ? `<button class="primary" data-wstart="${held.id}">Training starten</button><button class="glasbtn" data-open="${held.id}">Übungen</button>`
+        : `<button class="glasbtn breit" data-wstart="">Freies Training starten</button>`}</div>
     </section>
+    <div class="wstrip">${strip}</div>
     <h2 class="section"><span>Trainings</span><button class="pwahl ${planOffen ? 'auf' : ''}" id="pwahl" aria-expanded="${planOffen}">${{ mix:'Abwechslung', skill:'Skill-Fokus' }[wpAktiv()] || 'Eigene Mischung'} · ${{ mix:'Gemischt', cali:'Calisthenics', gym:'Gym' }[currentStil()] || 'Eigene Wahl'}${I.chev}</button></h2>
     ${planOffen ? `<div class="pbox"><div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${{ mix:'Mittwoch Skill (Planche und Front Lever im Wochenwechsel), Freitag Oberkörper, Beintag mit Sprint und Sprung. Die Übungen wechseln jede Woche.', skill:'Zwei Skill-Tage (Planche, Front Lever) und ein Beintag, jede Woche dieselben Übungen.' }[wpAktiv()] || 'Eigene Mischung: unten pro Tag den Plan wählen.'}</p>
@@ -1543,7 +1702,7 @@ function renderStats(){
   const W = 320, H = 130, B = 20, T = 18, mx = Math.max(...weeks.map(w => w.sets), 1), bw = (W - 4) / WEEKS;
   const mxIdx = weeks.findIndex(w => w.sets === mx);
   const bars = weeks.map((w, i) => { const h = w.sets / mx * (H - B - T), x = 2 + i * bw, cur = i === WEEKS - 1;
-    return `<rect x="${(x + 3).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="4" fill="${cur ? 'var(--accent)' : '#40362d'}"/>
+    return `<rect x="${(x + 3).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="4" fill="${cur ? 'var(--accent)' : 'rgba(255,238,222,.3)'}"/>
       ${(cur || i === mxIdx) && w.sets ? `<text x="${(x + bw/2).toFixed(1)}" y="${(H - B - h - 6).toFixed(1)}" text-anchor="middle" fill="${cur ? 'var(--accent)' : 'var(--muted)'}" font-size="10.5" font-weight="700">${w.sets}</text>` : ''}`; }).join('');
   const wl = i => `<text x="${(2 + i * bw + bw/2).toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="var(--faint)" font-size="10" font-weight="600">${weeks[i].start.toLocaleDateString('de-DE', { day:'numeric', month:'numeric' })}</text>`;
 
@@ -1698,14 +1857,14 @@ function openSheet(html){
   sheet.scrollTop = 0;
   if(!sheetOpen){ sheetOpen = true; history.pushState({ view, sheet:true }, ''); }
   requestAnimationFrame(() => { sheet.classList.add('open'); scrim.classList.add('open'); });
-  uhrZeigen();
+  uhrZeigen(); rauchLaufen();
 }
 function closeSheet(fromPop){
   if(!sheetOpen) return;
   sheetOpen = false; sheet.classList.remove('open'); scrim.classList.remove('open');
   log = null;
   if(!fromPop) history.back();
-  updateTimerUI(); uhrZeigen();
+  updateTimerUI(); uhrZeigen(); rauchLaufen();
   if(f3dModul) f3dModul.then(m => { if(sheet.querySelector('canvas')) m.stoppe(); belebeDetail3d(); });
 }
 scrim.onclick = () => closeSheet();
@@ -1935,7 +2094,7 @@ function updateTimerUI(){
   const done = restDone && Date.now() - restDone.at < 8000;
   const state = rest && !sheetOpen ? 'run' : done && !sheetOpen ? 'done' : 'idle';
   if(state === 'run') fab.innerHTML = `${miniRing(left / rest.total)}<span class="num">${fmtClock(left)}</span>`;
-  else if(state !== fabState) fab.innerHTML = state === 'done' ? `${I.next}<span>Nächster Satz</span>` : `${I.plus}<span>Satz</span>`;
+  else if(state !== fabState) fab.innerHTML = state === 'done' ? `${I.next}<span>Weiter</span>` : `${I.plus}<span>Satz</span>`;
   fab.classList.toggle('timing', state === 'run'); fab.classList.toggle('done', state === 'done');
   fabState = state;
 }

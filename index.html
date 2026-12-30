@@ -721,6 +721,62 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
   html.bew #app:not(.auf) .held{transform-origin:left bottom;animation:heldweg linear both;animation-timeline:view(block 40px 0px);animation-range:exit 5% exit 95%}
 }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glas:rgba(28,19,13,.92)}}
+
+/* ---------- Effekte (v19), Ablauf in effekte.js ---------- */
+/* Hereindrehende Karten dürfen die Seite nicht verbreitern */
+#app{overflow-x:clip}
+.glut{position:absolute;left:0;top:5vh;width:100vw;height:100vh;z-index:2;transition:opacity .8s}
+#confetti{z-index:46}
+.licht{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.licht i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,220,.5),rgba(255,170,100,.2) 40%,transparent 68%);mix-blend-mode:screen}
+.druckring{position:fixed;z-index:22;width:300px;height:300px;border-radius:50%;pointer-events:none;border:3px solid rgba(255,214,170,.95);box-shadow:0 0 34px rgba(255,120,40,.75),inset 0 0 44px rgba(255,120,40,.5)}
+.stempel{position:fixed;inset:0;z-index:23;pointer-events:none;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 16px 12vh;background:radial-gradient(ellipse 88% 34% at 50% 44%,rgba(14,7,3,.95) 30%,rgba(14,7,3,.75) 58%,rgba(14,7,3,0))}
+.stempel b{font:400 clamp(64px,21vw,104px)/.9 var(--serif);letter-spacing:-.03em;color:#fffaf4;text-shadow:0 0 44px rgba(255,120,40,.95),0 4px 34px rgba(10,4,0,.9),0 0 90px rgba(10,4,0,.8)}
+.stempel p{font-size:15px;font-weight:700;margin-top:14px;padding:7px 16px;border-radius:20px;background:rgba(20,11,6,.82);color:var(--akz)}
+.zaehler{position:fixed;inset:0;z-index:44;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle 300px,rgba(14,7,3,.88) 25%,rgba(14,7,3,.6) 60%,rgba(14,7,3,0))}
+.zaehler b{font:400 min(78vw,360px)/.8 var(--serif);letter-spacing:-.05em;color:#fffaf4;text-shadow:0 0 70px rgba(255,110,30,.95),0 6px 60px rgba(10,4,0,.85)}
+.zaehler.los b{font-size:min(56vw,260px);color:#ffd9b5}
+.moment{position:fixed;inset:0;z-index:45;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 45%,rgba(120,42,8,.93),rgba(14,7,4,.97) 68%)}
+.moment > :not(.strahlen){position:relative}
+.strahlen{position:absolute;left:50%;top:45%;width:190vmax;height:190vmax;background:repeating-conic-gradient(rgba(255,170,90,.2) 0 5deg,transparent 9deg 20deg,rgba(255,170,90,.2) 24deg);-webkit-mask:radial-gradient(circle,#000,transparent 52%);mask:radial-gradient(circle,#000,transparent 52%)}
+.moment h2{font:400 clamp(66px,22vw,112px)/.86 var(--serif);letter-spacing:-.03em;color:#fffaf4;margin:12px 0 16px;text-shadow:0 0 50px rgba(255,130,50,.8)}
+.moment h2 i{display:inline-block;font-style:normal}
+.m-klein{font-size:16px;font-weight:700;color:var(--akz)}
+.m-unten{font-size:16px;font-weight:600;color:#fff2e4;margin-top:8px;max-width:320px;text-wrap:balance}
+.m-zahl{display:flex;align-items:baseline;gap:8px;padding:12px 24px;border-radius:26px;background:rgba(255,238,222,.13);box-shadow:var(--kante)}
+.m-zahl b{font:400 58px/1 var(--serif);color:#fffaf4}
+.m-zahl small{font-size:17px;font-weight:700;color:var(--akz)}
+.wort,.bst{display:inline-block}
+
+/* Seite dreht sich aus der Richtung herein, aus der man wechselt */
+@keyframes herein{from{opacity:0;transform:perspective(900px) translate3d(var(--dx,0),30px,0) rotateY(var(--dr,0deg)) scale(.93);filter:blur(7px)}}
+html.bew #app.auf > *{animation-duration:.72s;animation-delay:calc(var(--n,8)*48ms)}
+/* Fenster: Inhalt fällt nacheinander an seinen Platz, die Seite dahinter tritt zurück */
+.sheet.open{transition:transform .56s cubic-bezier(.22,1.12,.32,1)}
+@keyframes steigen{from{opacity:0;transform:translateY(46px) scale(.95)}}
+html.bew .sheet.frisch > :not(.grab):not(.wlist):not(.menu):not(.wsum),html.bew .sheet.frisch :is(.wlist,.menu,.wsum) > *{animation:steigen .62s var(--kurve) backwards;animation-delay:calc(90ms + var(--n,9)*42ms)}
+.sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(1),.sheet.frisch > :nth-child(2){--n:0} .sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(2),.sheet.frisch > :nth-child(3){--n:1.5}
+.sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(3),.sheet.frisch > :nth-child(4){--n:3} .sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(4),.sheet.frisch > :nth-child(5){--n:4.5}
+.sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(5),.sheet.frisch > :nth-child(6){--n:6} .sheet.frisch :is(.wlist,.menu,.wsum) > :nth-child(6),.sheet.frisch > :nth-child(7){--n:7.5}
+html.bew #app{transition:transform .56s var(--kurve)}
+html.bew body.tief #app{transform:scale(.92)}
+/* Lichtstreif über dem Startknopf */
+.held .primary{position:relative;overflow:hidden}
+.held .primary::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,250,235,.75),transparent);transform:skewX(-18deg);animation:streif 4.2s 1.2s ease-in-out infinite;opacity:0}
+@keyframes streif{0%{left:-40%;opacity:1}26%{left:120%;opacity:1}27%,100%{left:120%;opacity:0}}
+/* Letzte zehn Sekunden Pause: der Knopf pocht */
+@keyframes pochen{50%{transform:scale(1.07);box-shadow:inset 0 1px 0 rgba(255,246,235,.3),0 0 0 7px rgba(255,125,60,.28),0 0 34px rgba(255,110,40,.7)}}
+.fab.timing.bald{animation:pochen 1s ease-in-out infinite}
+/* Fertiger Abschnitt im Training glüht */
+.wseg i{overflow:clip;overflow-clip-margin:10px}
+.wseg i::before{box-shadow:0 0 12px rgba(255,120,50,.75)}
+/* Karten kippen beim Scrollen herein und oben wieder weg */
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 10%){
+  @keyframes auftauchen{from{opacity:0;transform:perspective(720px) translateY(80px) rotateX(-38deg) scale(.86)}45%{opacity:1}}
+  @keyframes absinken{to{opacity:0;transform:perspective(720px) translateY(6px) rotateX(42deg) scale(.84)}}
+  html.bew #app:not(.auf) :is(.slot,.row,.tile,.wk:not(.open),.rules p){animation-range:entry 0% cover 16%,exit 0% exit 100%}
+  html.bew #app:not(.auf) :is(.heat,.chartcard,.split,.streak,.session){animation-range:entry 0% cover 16%}
+}
 </style>
 </head>
 <body>
@@ -750,6 +806,7 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
 <script src="wochenplan.js"></script>
 <script src="videos.js"></script>
 <script src="bewegungen.js"></script>
+<script src="effekte.js"></script>
 <script>
 /* ---------- Daten ---------- */
 const KEY = 'satzbuch.v1';
@@ -1061,17 +1118,20 @@ let metric = null, offen = null, xModus = 'low', planOffen = false;
 const MODUS_NAME = { low: 'Low-Key', kurz: 'Kurz & hart', high: 'High-Key', tempo: 'Schnell' };
 let sheetOpen = false;
 history.replaceState({ view }, '');
+const ORDNUNG = { plan:0, list:1, ex:1.5, stats:2 };
 function go(v, replace){
+  const richtung = Math.sign(ORDNUNG[v.name] - ORDNUNG[view.name]);
   view = v; metric = null;
   history[replace ? 'replaceState' : 'pushState']({ view:v }, '');
-  render(); scrollTo(0,0); auftreten();
+  render(); scrollTo(0,0); auftreten(richtung);
 }
 addEventListener('popstate', e => {
   const st = e.state || { view:{ name:'plan' } };
   if(sheetOpen && !st.sheet) closeSheet(true);
+  const vorher = view.name;
   view = st.view || { name:'plan' };
   if(view.name === 'ex' && !db.ex[view.id]) view = { name:'list' };
-  render();
+  render(); if(vorher !== view.name) auftreten(Math.sign(ORDNUNG[view.name] - ORDNUNG[vorher]));
 });
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if(view.name !== t.dataset.tab) go({ name:t.dataset.tab }, true); else scrollTo({ top:0, behavior:'smooth' }); });
 document.getElementById('fab').onclick = () => {
@@ -1090,10 +1150,11 @@ function bewSetzen(w){
 }
 /* Seite gestaffelt hereinholen: nur beim Öffnen und Tab-Wechsel, nicht bei jedem Neuzeichnen */
 let aufT;
-function auftreten(){
+function auftreten(richtung = 0){
   if(!bewegt()) return;
+  seiteHerein(richtung);
   app.classList.add('auf'); clearTimeout(aufT);
-  aufT = setTimeout(() => app.classList.remove('auf'), 900);
+  aufT = setTimeout(() => app.classList.remove('auf'), 1150);
 }
 /* Kopfleiste und Satz-Knopf reagieren aufs Scrollen */
 let scrollAlt = 0, scrollWartet = false;
@@ -1172,6 +1233,7 @@ async function rauchLaden(){
   rauchLaufen();
 }
 function rauchLaufen(){
+  window.glutLaufen?.();
   document.querySelectorAll('.hinter video').forEach(v => {
     if(bewegt() && !rauchLahm && !document.hidden && !sheetOpen && v.parentElement === rauchAn()) v.play().catch(() => {}); else v.pause();
   });
@@ -1182,7 +1244,7 @@ function rauchPruefen(){
     let n = 0; const t0 = performance.now();
     (function f(t){ n++; if(t - t0 < 2000) return requestAnimationFrame(f);
       const fps = n / (t - t0) * 1000;
-      if(fps > 8 && fps < 42 && !document.hidden){ rauchLahm = true; document.querySelectorAll('.hinter video').forEach(v => { v.pause(); v.classList.remove('da'); }); }
+      if(fps > 8 && fps < 42 && !document.hidden){ rauchLahm = true; window.glutLaufen?.(); document.querySelectorAll('.hinter video').forEach(v => { v.pause(); v.classList.remove('da'); }); }
     })(t0);
   }, 1500);
 }
@@ -1855,13 +1917,21 @@ let log = null;
 function openSheet(html){
   sheet.innerHTML = '<div class="grab"></div>' + html;
   sheet.scrollTop = 0;
-  if(!sheetOpen){ sheetOpen = true; history.pushState({ view, sheet:true }, ''); }
+  if(!sheetOpen){ sheetOpen = true; history.pushState({ view, sheet:true }, ''); ton('auf'); frisch(); }
+  app.style.transformOrigin = `50% ${(scrollY + innerHeight * .42).toFixed(0)}px`; document.body.classList.add('tief');
   requestAnimationFrame(() => { sheet.classList.add('open'); scrim.classList.add('open'); });
   uhrZeigen(); rauchLaufen();
 }
+/* Inhalt fällt nacheinander an seinen Platz */
+let frischT;
+function frisch(){
+  if(!bewegt()) return;
+  sheet.classList.remove('frisch'); sheet.offsetHeight; sheet.classList.add('frisch');
+  clearTimeout(frischT); frischT = setTimeout(() => sheet.classList.remove('frisch'), 1250);
+}
 function closeSheet(fromPop){
   if(!sheetOpen) return;
-  sheetOpen = false; sheet.classList.remove('open'); scrim.classList.remove('open');
+  sheetOpen = false; sheet.classList.remove('open', 'frisch'); scrim.classList.remove('open'); document.body.classList.remove('tief'); ton('zu');
   log = null;
   if(!fromPop) history.back();
   updateTimerUI(); uhrZeigen(); rauchLaufen();
@@ -1914,7 +1984,7 @@ function openLog(name = ''){
     el.onfocus = () => el.select(); });
   sheet.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
     const k = b.dataset.s; log[k] = Math.max(0, Math.round((parseNum(document.getElementById(k).value) + parseFloat(b.dataset.d)) * 100) / 100);
-    document.getElementById(k).value = fmt(log[k], 2); navigator.vibrate?.(5); });
+    document.getElementById(k).value = fmt(log[k], 2); navigator.vibrate?.(5); rollen(document.getElementById(k), parseFloat(b.dataset.d)); });
   sheet.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { log.unit = b.dataset.unit; syncLog(); });
   document.getElementById('saveBtn').onclick = saveSet;
   syncLog();
@@ -2025,24 +2095,34 @@ function saveSet(){
   db.sets.push(set); save(); uhrZeigen();
   navigator.vibrate?.(12);
   const n = setsOf(id).filter(s => dayKey(s.t) === today()).length;
-  const auf = pruefeAufstieg(name, id);
+  const soll = (po || ko && { opt:ko })?.opt.s, auf = pruefeAufstieg(name, id), mode = modeOf(id);
+  const rekorde = prIds(id), rekord = rekorde.has(set.id);
+  let moment = null;
   if(auf.length){
-    navigator.vibrate?.([20, 60, 20]);
-    toast("Stufe geschafft 🎉", true, () => { auf.forEach(a => aufstiegZurueck(a.slot.id)); render(); if(sheetOpen && log) syncLog(); });
-    confetti();
+    navigator.vibrate?.([20, 60, 20]); ton('stufe');
+    moment = grosserMoment({ klein:`${name} gemeistert`, gross:'Stufe geschafft', unten:`Ab jetzt: ${auf[0].nx.name}` })
+      .then(() => toast('Nächste Stufe ist drin', true, () => { auf.forEach(a => aufstiegZurueck(a.slot.id)); render(); if(sheetOpen && log) syncLog(); }));
   }
-  else if(prIds(id).has(set.id)){ toast('Neuer Rekord 🎉', true); confetti(); }
-  else if(gestartet) toast('Gespeichert · Trainingsuhr läuft');
-  else toast('Gespeichert');
+  else if(rekord && !setsOf(id).some(x => x !== set && dayKey(x.t) === today() && rekorde.has(x.id))){
+    navigator.vibrate?.([20, 60, 20]); ton('rekord');
+    const kg = set.w > 0;
+    moment = grosserMoment({ klein:name, gross:'Neuer Rekord', zahl:kg ? set.w : set.r, einheit:kg ? `kg × ${set.r}${mode === 'sec' ? ' s' : ''}` : mode === 'sec' ? 'Sekunden' : 'Wdh.', unten:'So stark warst du hier noch nie.' })
+      .then(() => toast('Neuer Rekord 🎉', true));
+  }
+  else {
+    ton('satz'); einschlag(fmtSetPlain(set, mode), soll ? `Satz ${n} von ${Math.max(n, soll)}` : `Satz ${n}`);
+    toast(rekord ? 'Nochmal Rekord 🎉' : gestartet ? 'Gespeichert · Trainingsuhr läuft' : 'Gespeichert', rekord);
+  }
   if(!po) ex.pause = log.pause;
   save();
   startRest(log.pause, name);
   syncLog(); render();
-  const soll = (po || ko && { opt:ko })?.opt.s;
-  if(db.training && soll && saetzeImTraining(name).length === soll) uebungFertig(name);
+  if(db.training && soll && saetzeImTraining(name).length === soll){ if(moment) moment.then(() => uebungFertig(name)); else setTimeout(uebungFertig, bewegt() ? 520 : 0, name); }
 }
 /* Übung fertig: Welle, darunter öffnet sich schon die nächste offene Übung. Die Pause läuft weiter. */
 function uebungFertig(name){
+  if(!db.training) return;
+  ton('weiter');
   const tr = db.training, next = naechsteUebung(), soll = n => optionFor(n)?.opt.s || 1;
   const fertig = tr.ex.filter(n => saetzeImTraining(n).length >= soll(n)).length;
   welle(next ? { klein:`${name} geschafft`, gross:next, unten:`Übung ${Math.min(fertig + 1, tr.ex.length)} von ${tr.ex.length}` } : { klein:`${name} geschafft`, gross:'Alles erledigt', unten:`${tr.ex.length} von ${tr.ex.length} Übungen` }, () => {
@@ -2053,7 +2133,7 @@ function uebungFertig(name){
 
 /* ---------- Pausen-Timer (Countdown, läuft auch bei geschlossenem Fenster weiter) ---------- */
 const REST_KEY = 'satzbuch.pause';
-let rest = null, restTick = null, restDone = null, audio = null, fabState = '';
+let rest = null, restTick = null, restDone = null, fabState = '';
 try{ rest = JSON.parse(localStorage.getItem(REST_KEY)); }catch(e){}
 function pauseSec(p){ const m = String(p || '').match(/\d+/), n = m ? +m[0] : 90; return /min/.test(p) ? n * 60 : n; }
 function fmtClock(s){ return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
@@ -2071,14 +2151,17 @@ function shiftRest(d){
 }
 function stopRest(){ rest = null; saveRest(); clearInterval(restTick); restTick = null; updateTimerUI(); }
 function finishRest(){
+  const eben = Date.now() - rest.end < 2000;
   restDone = { ex: rest.ex, at: Date.now() };
   rest = null; saveRest(); clearInterval(restTick); restTick = null;
-  beep(); navigator.vibrate?.([250, 120, 250, 120, 400]);
+  ton('pause'); navigator.vibrate?.([250, 120, 250, 120, 400]);
   toast('Pause vorbei · nächster Satz', true);
   updateTimerUI(); setTimeout(updateTimerUI, 8100);
+  if(eben) grosseZahl(0);
 }
 function updateTimerUI(){
   if(rest && Date.now() >= rest.end) return finishRest();
+  einzaehlen(rest ? rest.end : 0);
   const left = restLeft();
   const t = document.getElementById('timer');
   if(t){
@@ -2095,34 +2178,17 @@ function updateTimerUI(){
   const state = rest && !sheetOpen ? 'run' : done && !sheetOpen ? 'done' : 'idle';
   if(state === 'run') fab.innerHTML = `${miniRing(left / rest.total)}<span class="num">${fmtClock(left)}</span>`;
   else if(state !== fabState) fab.innerHTML = state === 'done' ? `${I.next}<span>Weiter</span>` : `${I.plus}<span>Satz</span>`;
-  fab.classList.toggle('timing', state === 'run'); fab.classList.toggle('done', state === 'done');
+  fab.classList.toggle('timing', state === 'run'); fab.classList.toggle('done', state === 'done'); fab.classList.toggle('bald', state === 'run' && left <= 10);
   fabState = state;
 }
 function miniRing(f){
   const c = 2 * Math.PI * 9;
   return `<svg viewBox="0 0 24 24" style="transform:rotate(-90deg)"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c * Math.max(0, f)).toFixed(1)} ${c.toFixed(1)}"/></svg>`;
 }
-function unlockAudio(){
-  try{ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if(audio.state === 'suspended') audio.resume(); }catch(e){}
-}
-function beep(){
-  if(!audio) return;
-  try{
-    const t0 = audio.currentTime;
-    [0, .28, .56].forEach((d, i) => {
-      const o = audio.createOscillator(), g = audio.createGain();
-      o.type = 'sine'; o.frequency.value = i === 2 ? 1175 : 880;
-      g.gain.setValueAtTime(0.0001, t0 + d);
-      g.gain.exponentialRampToValueAtTime(0.3, t0 + d + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (i === 2 ? 0.45 : 0.2));
-      o.connect(g).connect(audio.destination); o.start(t0 + d); o.stop(t0 + d + 0.5);
-    });
-  }catch(e){}
-}
 document.addEventListener('visibilitychange', () => { if(!document.hidden) updateTimerUI(); });
 function deleteSet(sid){
   const i = db.sets.findIndex(s => s.id === sid); if(i < 0) return;
-  const [removed] = db.sets.splice(i, 1); aufstiegeNachpruefen(); save(); render(); uhrZeigen();
+  const [removed] = db.sets.splice(i, 1); ton('weg'); aufstiegeNachpruefen(); save(); render(); uhrZeigen();
   if(sheetOpen && log) syncLog();
   toast('Satz gelöscht', false, () => { db.sets.push(removed); save(); render(); uhrZeigen(); if(sheetOpen && log) syncLog(); });
 }
@@ -2157,6 +2223,7 @@ function trainingStarten(wkId, still){
   db.training = { start: Date.now(), wk: w?.id || null, name: w ? w.name : 'Freies Training', ex: w ? planNamen(w) : [] };
   save(); unlockAudio(); navigator.vibrate?.(15);
   const zeigen = () => { uhrLaeuft(); render(); if(!still && db.training) openTraining(); };
+  if(!still) ton('start');
   if(still) zeigen(); else welle({ klein:'Los geht’s', gross:db.training.name, unten:w ? `${db.training.ex.length} Übungen` : '' }, zeigen);
 }
 function zumTraining(names){
@@ -2330,6 +2397,7 @@ function trainingBeenden(auto){
   (db.trainings ||= []).push(rec);
   db.training = null; save(); uhrLaeuft(); render();
   if(auto) return rec;
+  ton('ende');
   welle({ klein:rec.name, gross:'Geschafft', unten:`${rec.saetze} ${rec.saetze === 1 ? 'Satz' : 'Sätze'} in ${fmtDauerKurz((rec.end - rec.start) / 1000)}` }, () => { zeigeAbschluss(rec, sets, spaet); if(prs) confetti(); });
 }
 function zeigeAbschluss(rec, sets, spaet){
@@ -2350,6 +2418,7 @@ function zeigeAbschluss(rec, sets, spaet){
     <button class="primary" id="wOk">Fertig</button>`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
   document.getElementById('wOk').onclick = () => closeSheet();
+  frisch(); zahlenHoch(sheet);
 }
 
 /* ---------- Menüs ---------- */
@@ -2358,6 +2427,7 @@ function openMenu(){
     <div class="menu">
       <button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>
       <button id="bewBtn">Bewegung: ${{ auto:'Automatisch', an:'An', aus:'Aus' }[bewWahl()]}<small>${{ auto:'Folgt der Einstellung deines Geräts', an:'Alle Animationen und die Glutwelle laufen', aus:'Keine Animationen' }[bewWahl()]} · tippen zum Ändern</small></button>
+      <button id="tonBtn">Töne: ${tonAn() ? 'An' : 'Aus'}<small>Hantel, Ringglocke, Einzählen und Jubel · tippen zum Ändern</small></button>
       <button id="exp">Sichern<small>Alle Sätze und deine Planwahl als Datei speichern</small></button>
       <button id="imp">Wiederherstellen<small>Eine gesicherte Datei laden</small></button>
       <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf und alle Sätze. Eigene Übungen bleiben.</small></button>
@@ -2366,6 +2436,7 @@ function openMenu(){
   document.getElementById('closeBtn').onclick = () => closeSheet();
   document.getElementById('uhrBtn').onclick = openUhr;
   document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
+  document.getElementById('tonBtn').onclick = () => { tonSetzen(!tonAn()); ton('satz'); openMenu(); };
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {
@@ -2387,7 +2458,7 @@ function openExMenu(id){
   document.getElementById('delEx').onclick = () => {
     if(!confirm(`„${db.ex[id].name}“ mit allen Sätzen löschen?`)) return;
     db.sets = db.sets.filter(s => s.ex !== id); delete db.ex[id]; save();
-    sheetOpen = false; sheet.classList.remove('open'); scrim.classList.remove('open');
+    sheetOpen = false; sheet.classList.remove('open'); scrim.classList.remove('open'); document.body.classList.remove('tief');
     view = { name:'list' }; history.replaceState({ view }, ''); render();
   };
 }
@@ -2437,20 +2508,10 @@ function toast(msg, pr, undo){
   requestAnimationFrame(() => toastEl.classList.add('show'));
   clearTimeout(toastT); toastT = setTimeout(hide, undo ? 4000 : 1800);
 }
+/* Funkenfontäne, z. B. am Ende eines Trainings mit Rekord */
 function confetti(){
-  if(!bewegt()) return;
-  const c = document.getElementById('confetti'), x = c.getContext('2d'), dpr = devicePixelRatio || 1;
-  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const cols = ['#ff6a2b','#f5efe7','#ffb27a','#e4c9a6'];
-  const ps = Array.from({ length: 70 }, () => ({ x: innerWidth/2, y: 60, vx: (Math.random()-.5)*9, vy: Math.random()*-4 - 1,
-    s: 4 + Math.random()*5, a: Math.random()*6, va: (Math.random()-.5)*.4, c: cols[Math.random()*cols.length|0] }));
-  let f = 0;
-  (function step(){
-    x.clearRect(0, 0, innerWidth, innerHeight);
-    for(const p of ps){ p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
-      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.globalAlpha = Math.max(0, 1 - f/90); x.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); x.restore(); }
-    if(++f < 90) requestAnimationFrame(step); else x.clearRect(0, 0, innerWidth, innerHeight);
-  })();
+  funkenStoss(innerWidth * .5, innerHeight * .34, 80, { kraft:15 });
+  setTimeout(() => { funkenStoss(0, innerHeight, 50, { kraft:20, winkel:-Math.PI * .36, streu:.5 }); funkenStoss(innerWidth, innerHeight, 50, { kraft:20, winkel:-Math.PI * .64, streu:.5 }); }, 260);
 }
 
 /* ---------- Amazfit-Uhr: heutiges Training an die Uhr, Sätze von der Uhr zurück ----------

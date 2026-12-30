@@ -4,18 +4,18 @@
 
 /* ---------- Töne ---------- */
 const TON = { satz:.85, start:.8, weiter:.7, pause:1, zahl:.8, rekord:.85, stufe:.75, ende:.7, tipp:.16, rad:.14, auf:.11, zu:.11, weg:.4 };
-/* Trainer-Ansagen: Thorsten-Voice, Stil „angry“ (CC0), gebaut mit werkzeug/ansagen_bauen.py. Der Text steht auch in der Meldung. */
+/* Trainer-Ansagen: von Adam selbst eingesprochen, gemischt mit werkzeug/ansagen_studio.py. Der Text steht auch in der Meldung. */
 const ANSAGEN = {
-  los1:'Es geht los, du fauler Sack! Fight wie ein Löwe!', los2:'Steh auf! Die Hantel hebt sich nicht von alleine!', los3:'Genug ausgeruht! Nächster Satz, gib Gas!',
-  los4:'Auf mit dir, du Faulpelz! Jetzt wird gekämpft!', los5:'Aufstehen, Löwe! Zeig, was du drauf hast!', los6:'Pause vorbei! Keine Ausreden, beweg dich!'
+  los1:'Es geht los, du fauler Sack! Fight wie ein Löwe!', los2:'Steh auf! Die Hantel hebt sich nicht von selber!', los3:'Genug ausgeruht! Nächster Satz, gib Gas!',
+  los4:'Auf mit dir, du Fettsack! Jetzt wird gekämpft, Mann!', los5:'Aufstehen, Löwe! Zeig, was du drauf hast!', los6:'Pause ist vorbei! Keine Ausreden mehr, beweg deinen Arsch!'
 };
-for(const n of ['3', '2', '1', ...Object.keys(ANSAGEN), 'start', 'rekord', 'stufe', 'ende']) TON['ansage-' + n] = 1;
+for(const n of ['3', '2', '1', ...Object.keys(ANSAGEN), 'start', 'rekord', 'stufe', 'ende']) TON['ansage-' + n] = .93;
 const ansagenAn = () => tonAn() && localStorage.getItem('satzbuch.ansagen') !== 'aus';
 const ansagenSetzen = an => localStorage.setItem('satzbuch.ansagen', an ? 'an' : 'aus');
 const tonAn = () => localStorage.getItem('satzbuch.ton') !== 'aus';
 const tonSetzen = an => localStorage.setItem('satzbuch.ton', an ? 'an' : 'aus');
 const tonRoh = {}, tonDa = {};
-let audio = null, ausgang = null;
+let audio = null, ausgang = null, bett = null, stimme = null;
 /* Musik vom Handy soll weiterlaufen, wenn die App einen Ton spielt */
 try{ if(navigator.audioSession) navigator.audioSession.type = 'ambient'; }catch(e){}
 addEventListener('load', () => setTimeout(() => Object.keys(TON).forEach(n =>
@@ -34,7 +34,11 @@ function unlockAudio(){
   try{
     if(!audio){ audio = new (window.AudioContext || window.webkitAudioContext)();
       /* Begrenzer: Glocke, Jubel und Stimme zusammen sollen nicht übersteuern */
-      ausgang = audio.createDynamicsCompressor(); ausgang.threshold.value = -8; ausgang.ratio.value = 12; ausgang.attack.value = .002; ausgang.release.value = .12; ausgang.connect(audio.destination);
+      ausgang = audio.createDynamicsCompressor(); ausgang.threshold.value = -8; ausgang.ratio.value = 12; ausgang.attack.value = .002; ausgang.release.value = .12;
+      /* Die Stimme läuft daran vorbei, sonst drückt der Begrenzer sie leise. Solange sie spricht, geht alles andere (bett) zurück. */
+      bett = audio.createGain(); stimme = audio.createDynamicsCompressor();
+      stimme.threshold.value = -1; stimme.knee.value = 0; stimme.ratio.value = 20; stimme.attack.value = .001; stimme.release.value = .06;
+      ausgang.connect(bett).connect(stimme).connect(audio.destination);
     }
     if(audio.state !== 'running') audio.resume();
   }catch(e){}
@@ -46,15 +50,22 @@ function ton(n, { vorlauf = 0, hoehe = 1, laut = 1 } = {}){
   try{
     const q = audio.createBufferSource(), g = audio.createGain();
     q.buffer = tonDa[n]; q.playbackRate.value = hoehe; g.gain.value = TON[n] * laut;
-    q.connect(g).connect(ausgang); q.start(audio.currentTime + vorlauf);
+    const redet = n.startsWith('ansage-'), t = audio.currentTime + vorlauf;
+    q.connect(g).connect(redet ? stimme : ausgang); q.start(t);
+    if(redet){ bett.gain.setTargetAtTime(.4, t, .03); bett.gain.setTargetAtTime(1, t + Math.max(.2, q.buffer.duration - .35), .06); }
     return q;
   }catch(e){ return null; }
+}
+/* Töne abbrechen und das Bett wieder auf volle Lautstärke */
+function still(...qs){
+  qs.forEach(q => { try{ q?.stop(); }catch(e){} });
+  if(bett){ bett.gain.cancelScheduledValues(0); bett.gain.setTargetAtTime(1, audio.currentTime, .04); }
 }
 /* Trainer spricht: immer nur ein Satz zur Zeit */
 let ansageLaeuft = null;
 function sag(n, vorlauf = 0){
   if(!ansagenAn()) return null;
-  try{ ansageLaeuft?.stop(); }catch(e){}
+  if(ansageLaeuft) still(ansageLaeuft);
   return ansageLaeuft = ton('ansage-' + n, { vorlauf });
 }
 /* Sprüche nach der Pause: jeder kommt einmal dran, der erste ist Adams Spruch */
@@ -231,7 +242,7 @@ function hochzaehlen(el, a, b, ms, text){
 let zaehlt = null;
 function einzaehlenStopp(){
   if(!zaehlt) return;
-  zaehlt.uhren.forEach(clearTimeout); zaehlt.quellen.forEach(q => { try{ q?.stop(); }catch(e){} }); zaehlt = null;
+  zaehlt.uhren.forEach(clearTimeout); still(...zaehlt.quellen); zaehlt = null;
   document.querySelector('.zaehler')?.remove();
 }
 /* Wird bei jedem Timer-Schritt gerufen. Plant die drei Schläge auf der Audio-Uhr, damit sie gleichmäßig kommen. */
@@ -243,7 +254,7 @@ function einzaehlen(ende){
   for(let n = 3; n > 0; n--){
     const in_ = rest - n * 1000; if(in_ < -120) continue;
     const vorlauf = Math.max(0, in_) / 1000;
-    zaehlt.quellen.push(ton('zahl', { vorlauf, hoehe:n === 1 ? 1.14 : 1, laut:ansagenAn() ? .6 : 1 }), ansagenAn() ? ton('ansage-' + n, { vorlauf }) : null);
+    zaehlt.quellen.push(ton('zahl', { vorlauf, hoehe:n === 1 ? 1.14 : 1, laut:ansagenAn() ? .8 : 1 }), ansagenAn() ? ton('ansage-' + n, { vorlauf }) : null);
     zaehlt.uhren.push(setTimeout(() => { grosseZahl(n); navigator.vibrate?.(30); }, Math.max(0, in_)));
   }
   zaehlt.uhren.push(setTimeout(updateTimerUI, rest + 8));
@@ -256,12 +267,12 @@ function startZaehlen(fertig){
   let los = false;
   const start = () => {
     if(los) return; los = true;
-    uhren.forEach(clearTimeout); quellen.forEach(q => { try{ q?.stop(); }catch(x){} });
+    uhren.forEach(clearTimeout); still(...quellen);
     s.remove(); document.querySelector('.zaehler')?.remove(); fertig();
   };
   for(let n = 3; n > 0; n--){
     const t = 250 + (3 - n) * 1000;
-    quellen.push(ton('zahl', { vorlauf:t / 1000, hoehe:n === 1 ? 1.14 : 1, laut:ansagenAn() ? .6 : 1 }), ansagenAn() ? ton('ansage-' + n, { vorlauf:t / 1000 }) : null);
+    quellen.push(ton('zahl', { vorlauf:t / 1000, hoehe:n === 1 ? 1.14 : 1, laut:ansagenAn() ? .8 : 1 }), ansagenAn() ? ton('ansage-' + n, { vorlauf:t / 1000 }) : null);
     uhren.push(setTimeout(() => { grosseZahl(n); navigator.vibrate?.(30); }, t));
   }
   uhren.push(setTimeout(start, 3250));

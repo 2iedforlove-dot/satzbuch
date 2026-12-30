@@ -707,7 +707,7 @@ body.ws-on #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
 .grab::before{background:rgba(255,238,222,.35)}
 .sheet-head h2{font-size:36px}
 .wrow.jetzt{background:linear-gradient(100deg,rgba(255,125,60,.34),rgba(255,125,60,.1) 75%);box-shadow:inset 0 1px 0 rgba(255,246,235,.25),inset 0 0 0 1px rgba(255,135,72,.45)}
-.toast{border-radius:22px;color:var(--text);padding:13px 20px}
+.toast{border-radius:22px;color:var(--text);padding:13px 20px;white-space:normal;width:max-content;text-align:center;text-wrap:balance;line-height:1.3}
 .toast.pr{background:linear-gradient(180deg,#ff9a61,#ff6428);color:var(--accent-ink)}
 .streak .big,.hero .big{font-size:88px}
 .heat-g i.now{box-shadow:0 0 0 1.5px var(--text)}
@@ -2156,6 +2156,7 @@ function finishRest(){
   const eben = Date.now() - rest.end < 2000;
   restDone = { ex: rest.ex, at: Date.now() };
   rest = null; saveRest(); clearInterval(restTick); restTick = null;
+  einzaehlen(0);   /* zuerst abschließen, sonst hebt es das Leiserdrehen für den Spruch wieder auf */
   const spruch = eben && ansagenAn() ? naechsterSpruch() : '';
   ton('pause', { laut:spruch ? .5 : 1 }); navigator.vibrate?.([250, 120, 250, 120, 400]);
   if(spruch) sag(spruch, .45);
@@ -2444,7 +2445,7 @@ function openMenu(){
   document.getElementById('uhrBtn').onclick = openUhr;
   document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
   document.getElementById('tonBtn').onclick = () => { tonSetzen(!tonAn()); ton('satz'); openMenu(); };
-  document.getElementById('ansBtn').onclick = () => { const an = !ansagenAn(); if(an) tonSetzen(true); ansagenSetzen(an); if(an) sag('los1'); else try{ ansageLaeuft?.stop(); }catch(e){} openMenu(); };
+  document.getElementById('ansBtn').onclick = () => { const an = !ansagenAn(); if(an) tonSetzen(true); ansagenSetzen(an); if(an) sag('los1'); else still(ansageLaeuft); openMenu(); };
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {

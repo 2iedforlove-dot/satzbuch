@@ -2099,12 +2099,12 @@ function saveSet(){
   const rekorde = prIds(id), rekord = rekorde.has(set.id);
   let moment = null;
   if(auf.length){
-    navigator.vibrate?.([20, 60, 20]); ton('stufe');
+    navigator.vibrate?.([20, 60, 20]); ton('stufe', { laut:ansagenAn() ? .7 : 1 }); sag('stufe', .55);
     moment = grosserMoment({ klein:`${name} gemeistert`, gross:'Stufe geschafft', unten:`Ab jetzt: ${auf[0].nx.name}` })
       .then(() => toast('Nächste Stufe ist drin', true, () => { auf.forEach(a => aufstiegZurueck(a.slot.id)); render(); if(sheetOpen && log) syncLog(); }));
   }
   else if(rekord && !setsOf(id).some(x => x !== set && dayKey(x.t) === today() && rekorde.has(x.id))){
-    navigator.vibrate?.([20, 60, 20]); ton('rekord');
+    navigator.vibrate?.([20, 60, 20]); ton('rekord', { laut:ansagenAn() ? .6 : 1 }); sag('rekord', .55);
     const kg = set.w > 0;
     moment = grosserMoment({ klein:name, gross:'Neuer Rekord', zahl:kg ? set.w : set.r, einheit:kg ? `kg × ${set.r}${mode === 'sec' ? ' s' : ''}` : mode === 'sec' ? 'Sekunden' : 'Wdh.', unten:'So stark warst du hier noch nie.' })
       .then(() => toast('Neuer Rekord 🎉', true));
@@ -2154,8 +2154,10 @@ function finishRest(){
   const eben = Date.now() - rest.end < 2000;
   restDone = { ex: rest.ex, at: Date.now() };
   rest = null; saveRest(); clearInterval(restTick); restTick = null;
-  ton('pause'); navigator.vibrate?.([250, 120, 250, 120, 400]);
-  toast('Pause vorbei · nächster Satz', true);
+  const spruch = eben && ansagenAn() ? naechsterSpruch() : '';
+  ton('pause', { laut:spruch ? .5 : 1 }); navigator.vibrate?.([250, 120, 250, 120, 400]);
+  if(spruch) sag(spruch, .45);
+  toast(spruch ? ANSAGEN[spruch] : 'Pause vorbei · nächster Satz', true, null, spruch ? 5400 : 0);
   updateTimerUI(); setTimeout(updateTimerUI, 8100);
   if(eben) grosseZahl(0);
 }
@@ -2223,7 +2225,7 @@ function trainingStarten(wkId, still){
   db.training = { start: Date.now(), wk: w?.id || null, name: w ? w.name : 'Freies Training', ex: w ? planNamen(w) : [] };
   save(); unlockAudio(); navigator.vibrate?.(15);
   const zeigen = () => { uhrLaeuft(); render(); if(!still && db.training) openTraining(); };
-  if(!still) ton('start');
+  if(!still){ ton('start'); sag('start', 1.25); }
   if(still) zeigen(); else welle({ klein:'Los geht’s', gross:db.training.name, unten:w ? `${db.training.ex.length} Übungen` : '' }, zeigen);
 }
 function zumTraining(names){
@@ -2397,7 +2399,7 @@ function trainingBeenden(auto){
   (db.trainings ||= []).push(rec);
   db.training = null; save(); uhrLaeuft(); render();
   if(auto) return rec;
-  ton('ende');
+  ton('ende', { laut:ansagenAn() ? .75 : 1 }); sag('ende', 1.7);
   welle({ klein:rec.name, gross:'Geschafft', unten:`${rec.saetze} ${rec.saetze === 1 ? 'Satz' : 'Sätze'} in ${fmtDauerKurz((rec.end - rec.start) / 1000)}` }, () => { zeigeAbschluss(rec, sets, spaet); if(prs) confetti(); });
 }
 function zeigeAbschluss(rec, sets, spaet){
@@ -2428,6 +2430,7 @@ function openMenu(){
       <button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>
       <button id="bewBtn">Bewegung: ${{ auto:'Automatisch', an:'An', aus:'Aus' }[bewWahl()]}<small>${{ auto:'Folgt der Einstellung deines Geräts', an:'Alle Animationen und die Glutwelle laufen', aus:'Keine Animationen' }[bewWahl()]} · tippen zum Ändern</small></button>
       <button id="tonBtn">Töne: ${tonAn() ? 'An' : 'Aus'}<small>Hantel, Ringglocke, Einzählen und Jubel · tippen zum Ändern</small></button>
+      <button id="ansBtn">Ansagen: ${ansagenAn() ? 'An' : 'Aus'}<small>${tonAn() ? 'Der Trainer zählt ein und treibt dich an · tippen zum Ändern' : 'Dafür müssen die Töne an sein'}</small></button>
       <button id="exp">Sichern<small>Alle Sätze und deine Planwahl als Datei speichern</small></button>
       <button id="imp">Wiederherstellen<small>Eine gesicherte Datei laden</small></button>
       <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf und alle Sätze. Eigene Übungen bleiben.</small></button>
@@ -2437,6 +2440,7 @@ function openMenu(){
   document.getElementById('uhrBtn').onclick = openUhr;
   document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
   document.getElementById('tonBtn').onclick = () => { tonSetzen(!tonAn()); ton('satz'); openMenu(); };
+  document.getElementById('ansBtn').onclick = () => { const an = !ansagenAn(); if(an) tonSetzen(true); ansagenSetzen(an); if(an) sag('los1'); else try{ ansageLaeuft?.stop(); }catch(e){} openMenu(); };
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {
@@ -2500,13 +2504,13 @@ function loadDemo(){
 
 /* ---------- Rückmeldung ---------- */
 const toastEl = document.getElementById('toast'); let toastT;
-function toast(msg, pr, undo){
+function toast(msg, pr, undo, dauer){
   const hide = () => toastEl.classList.remove('show');
   toastEl.className = 'toast' + (pr || undo ? ' pr' : '');
   toastEl.innerHTML = esc(msg) + (undo ? ' <button style="color:var(--accent-ink);font-weight:800;margin-left:10px;text-decoration:underline" id="undo">Zurück</button>' : '');
   if(undo) document.getElementById('undo').onclick = () => { undo(); hide(); };
   requestAnimationFrame(() => toastEl.classList.add('show'));
-  clearTimeout(toastT); toastT = setTimeout(hide, undo ? 4000 : 1800);
+  clearTimeout(toastT); toastT = setTimeout(hide, dauer || (undo ? 4000 : 1800));
 }
 /* Funkenfontäne, z. B. am Ende eines Trainings mit Rekord */
 function confetti(){

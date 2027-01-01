@@ -50,7 +50,7 @@ body.startet :is(#app,.tabbar,.fab,.kopf,.wbar){visibility:hidden}
 .s-warn p{font-size:14px;line-height:1.5;margin:5px 0 0}.s-warn a{font-weight:700}
 .s-warn .schip{margin-top:12px;background:rgba(42,15,2,.1);box-shadow:inset 0 0 0 1.5px rgba(42,15,2,.35);border-radius:16px}.s-warn .schip.on{background:#2a0f02;color:#ffe9dc}
 .s-warn.mild{background:rgba(255,207,181,.16);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,207,181,.32)}
-.s-fuss{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:4px;background:linear-gradient(180deg,rgba(14,8,6,0),rgba(14,8,6,.9) 34%)}
+.s-fuss{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:4px;background:linear-gradient(180deg,rgba(14,8,6,0),rgba(14,8,6,.97) 24%)}
 .s-still{height:46px;font-weight:600;color:rgba(245,239,231,.78)}
 .s-bau{min-height:64vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .s-bau h1{font-size:34px;margin:38px 0 8px}
@@ -87,6 +87,8 @@ body.in-essen .fab:not(.timing):not(.done){display:none}body.in-essen:not(:has(.
 .e-liste{padding:4px 0}.e-liste button{width:100%;min-height:48px;display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;padding:9px 16px;font-size:15px}.e-liste button + button{border-top:1px solid rgba(255,240,225,.07)}.e-liste b{font-weight:600;font-size:13.5px;color:var(--muted)}
 .e-liste i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.3);color:transparent}.e-liste i svg{width:14px;height:14px}.e-liste .on i{background:var(--accent);color:var(--accent-ink);box-shadow:none}.e-liste .on span{text-decoration:line-through;opacity:.55}
 @media (max-width:360px){.s-seite h1{font-size:36px}.p-hallo h1{font-size:42px}}
+/* Niedrige Bildschirme: der erste Screen passt ohne Scrollen, nichts liegt unter dem Knopf */
+@media (max-height:740px){.s-seite.p-hallo{padding:10px 0}.p-hallo h1{font-size:37px;margin-bottom:12px}.p-hallo .s-lead{font-size:15.5px;margin-bottom:16px}.p-hallo .s-klein{font-size:12px;margin-top:9px}.p-hallo .s-feld input{padding:13px 18px}}
 .vid-row.ohne{grid-template-columns:1fr auto;width:100%;text-align:left;padding:12px 14px}
 .dazu{margin-bottom:10px;padding:16px 18px}.dazu h3{font:400 23px/1.15 var(--serif);margin-bottom:6px}.dazu p{font-size:14px;line-height:1.55;color:rgba(245,239,231,.8)}.quelle{margin:0 2px 4px}
 .frei-karte{margin-top:14px}.frei-karte h3{font:400 26px/1.1 var(--serif);margin-bottom:8px}.frei-karte p{font-size:14.5px;line-height:1.5;color:rgba(245,239,231,.78);margin-bottom:14px}.frei-karte .xbtn{margin:0}

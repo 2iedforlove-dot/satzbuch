@@ -132,7 +132,7 @@ function stVerstehen(){ /* Text lesen; was von Hand getippt wurde, gewinnt */
 }
 const stArzt = () => st.v?.warn.arzt && !st.p.abgeklaert;
 const S_HTML = {
-  hallo: p => `<p class="s-eye">Satzbuch</p><h1>Dein Training.<br><em>Von einer KI, die nur das kann.</em></h1>
+  hallo: p => `<p class="s-eye">Satzbuch</p><h1>Dein Training.<br><em>Von einer KI, die nur das&nbsp;kann.</em></h1>
     <p class="s-lead">Sag ihr, was du willst. Sie baut dir daraus einen Trainingsplan und, wenn du magst, einen Essensplan.</p>
     <label class="s-feld"><span>Wie alt bist du?</span><input id="sAlter" type="number" inputmode="numeric" min="10" max="99" placeholder="z. B. 24" value="${p.alter || ''}"></label>
     <p class="s-klein" id="sAlterInfo"></p>

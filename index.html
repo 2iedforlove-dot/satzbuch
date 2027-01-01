@@ -2452,7 +2452,7 @@ function openMenu(){
   openSheet(`<div class="sheet-head"><h2>Einstellungen</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
     <div class="menu">
       <button id="kiBtnM">Profil und KI<small>${db.ki?.profil ? 'Ziele, Plan und was die KI gelernt hat' : 'Persönlichen Trainings- und Essensplan bauen lassen'}</small></button>
-      <button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>
+      ${uhr || !db.ki || db.ki.alt ? `<button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>` : ''}
       <button id="bewBtn">Bewegung: ${{ auto:'Automatisch', an:'An', aus:'Aus' }[bewWahl()]}<small>${{ auto:'Folgt der Einstellung deines Geräts', an:'Alle Animationen und die Glutwelle laufen', aus:'Keine Animationen' }[bewWahl()]} · tippen zum Ändern</small></button>
       <button id="tonBtn">Töne: ${tonAn() ? 'An' : 'Aus'}<small>Hantel, Ringglocke, Einzählen und Jubel · tippen zum Ändern</small></button>
       <button id="ansBtn">Ansagen: ${tonAn() ? { hart:'Hart', mot:'Motivierend', aus:'Aus' }[ansagenArt()] : 'Aus'}<small>${tonAn() ? { hart:'Mit derben Sprüchen', mot:'Zählt ein und spornt an, ohne Beleidigungen', aus:'Kein Trainer' }[ansagenArt()] + ' · tippen zum Ändern' : 'Dafür müssen die Töne an sein'}</small></button>
@@ -2463,7 +2463,7 @@ function openMenu(){
     </div>
     <p class="info" style="text-align:center;margin-top:16px">${uhr ? 'Dein heutiges Training wird mit der Uhr abgeglichen, sonst bleibt alles auf diesem Gerät.' : 'Deine Daten bleiben auf diesem Gerät.'}<br><a href="datenschutz.html">Datenschutz</a></p>`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
-  document.getElementById('uhrBtn').onclick = openUhr;
+  const ub = document.getElementById('uhrBtn'); if(ub) ub.onclick = openUhr;
   document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
   document.getElementById('tonBtn').onclick = () => { tonSetzen(!tonAn()); ton('satz'); openMenu(); };
   document.getElementById('ansBtn').onclick = () => { const neu = !tonAn() ? ansagenArt() === 'aus' ? 'mot' : ansagenArt() : { mot:'hart', hart:'aus', aus:'mot' }[ansagenArt()]; tonSetzen(true); ansagenSetzen(neu); if(neu === 'aus') still(ansageLaeuft); else sag(neu === 'hart' ? 'los1' : 'los5'); openMenu(); };

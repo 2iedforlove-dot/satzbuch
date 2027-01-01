@@ -792,6 +792,7 @@ html.bew body.tief #app{transform:scale(.92)}
   <button class="tab" data-tab="essen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11zM9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3"/></svg>Essen</button>
   <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Übungen</button>
   <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Statistik</button>
+  <button class="tab" data-tab="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H11l-4.5 3.8V16.5H4zM8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>KI</button>
 </div></nav>
 <div class="wbar" id="wbar"></div>
 <div class="scrim" id="scrim"></div>
@@ -817,7 +818,10 @@ html.bew body.tief #app{transform:scale(.92)}
 <script src="ki/essen.js"></script>
 <script src="ki/tipps.js"></script>
 <script src="ki/ki.js"></script>
+<script src="ki/technik.js"></script>
+<script src="ki/frag.js"></script>
 <script src="start.js"></script>
+<script src="coach.js"></script>
 <script>
 /* ---------- Daten ---------- */
 const KEY = 'satzbuch.v1';
@@ -1131,7 +1135,7 @@ let metric = null, offen = null, xModus = 'low', planOffen = false;
 const MODUS_NAME = { low: 'Low-Key', kurz: 'Kurz & hart', high: 'High-Key', tempo: 'Schnell' };
 let sheetOpen = false;
 history.replaceState({ view }, '');
-const ORDNUNG = { plan:0, essen:.5, list:1, ex:1.5, stats:2 };
+const ORDNUNG = { plan:0, essen:.5, list:1, ex:1.5, stats:2, ki:3 };
 function go(v, replace){
   const richtung = Math.sign(ORDNUNG[v.name] - ORDNUNG[view.name]);
   view = v; metric = null;
@@ -1303,10 +1307,11 @@ function welle(text, tausch, tempo = 1){
 const app = document.getElementById('app');
 function render(){
   const n = view.name;
-  if(n === 'ex') renderEx(view.id); else if(n === 'list') renderList(); else if(n === 'stats') renderStats(); else if(n === 'essen' && hatEssen()) renderEssen(); else renderPlan();
+  if(n === 'ex') renderEx(view.id); else if(n === 'list') renderList(); else if(n === 'stats') renderStats(); else if(n === 'essen' && hatEssen()) renderEssen(); else if(n === 'ki') renderKi(); else renderPlan();
   document.body.classList.toggle('in-essen', n === 'essen');
+  document.body.classList.toggle('in-ki', n === 'ki');
   const tab = n === 'ex' ? 'list' : n;
-  document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik', essen:'Essen' }[n] || 'Plan';
+  document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik', essen:'Essen', ki:'KI' }[n] || 'Plan';
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
   const mb = document.getElementById('menuBtn'); if(mb) mb.onclick = openMenu;
   hintergrund(); uhrPlanBald();
@@ -1695,6 +1700,8 @@ function openEigen(name = '', danach){
 
 function katZiel(k){
   const po = optionFor(k.name);
+  /* Plan-Übungen tragen ihre Zahlen nur im alten Plan: sonst wie die KI rechnen */
+  if(!po && !k.s && window.KI_UEB.nach[k.name]) k = { ...k, ...kiR.ziel(window.KI_UEB.nach[k.name], db.ki?.profil ? kiProfil(db.ki.profil) : LEERPROFIL()) };
   return po ? zielText(po.opt) : `${k.s} × ${k.von}–${k.bis} ${k.einheit === 'sec' ? 's' : 'Wdh.'}${k.seite ? ' pro Seite' : ''}`;
 }
 function openKatalog(name){
@@ -1708,9 +1715,9 @@ function openKatalog(name){
   const drin = imTraining(k.name);
   openSheet(`
     <div class="sheet-head"><div style="min-width:0"><h2>${esc(k.name)}</h2><p>${esc(MUSKEL_NAME(k.m))} · ${esc(k.geraet || '')}</p></div><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
-    <p class="info ziel">${k.plan ? 'Ziel im Plan' : 'Richtwert'}: ${katZiel(k)}</p>
+    <p class="info ziel">${optionFor(k.name) ? 'Ziel im Plan' : 'Richtwert'}: ${katZiel(k)}</p>
     ${k.tipp ? `<p class="info">${esc(k.tipp)}</p>` : ''}
-    <div style="margin-top:12px">${demoRow(k.name)}${videoRow(k.name)}</div>
+    <div style="margin-top:12px">${demoRow(k.name)}${videoRow(k.name)}${technikRow(k.name)}</div>
     <button class="primary" id="kLog" style="margin-top:14px">Satz eintragen</button>
     <div class="kbtns">
       ${db.training ? `<button class="smallbtn ghost" id="kTr">${drin ? `${I.check} Im Training` : `${I.plus} Ins laufende Training`}</button>` : ''}
@@ -1875,6 +1882,7 @@ function renderEx(id){
     ${po ? `<p class="planlink"><span class="wk-tag" style="width:30px;height:30px;font-size:13px;border-radius:9px">${po.w.id}</span><span>Im Plan: <b>${po.w.name}</b> · Ziel ${zielText(po.opt)}${ready ? ` · <span class="up">${ready}</span>` : ''}</span></p>` : ''}
     ${po ? (s => s ? `<div style="margin:-16px 0 16px">${progHtml(s, s.optionen.find(o => o.name === ex.name), false)}</div>` : '')(slotFor(ex.name)) : ''}
     ${hat3d(ex.name) || videoOf(ex.name) ? `<div style="margin:-6px 0 16px">${hat3d(ex.name) ? `<div id="exF3d" data-name="${esc(ex.name)}"></div>` : ''}${videoRow(ex.name)}</div>` : ''}
+    ${technikRow(ex.name) ? `<div style="margin:-6px 0 16px">${technikRow(ex.name)}</div>` : ''}
     ${ses.length > 1 ? `
       ${metrics.length > 1 ? `<div class="seg">${metrics.map(m => `<button data-m="${m[0]}" class="${m[0]===metric?'on':''}">${m[1]}</button>`).join('')}</div>` : ''}
       <section class="card chart"><div class="readout" id="readout"></div><div id="chart"></div></section>` : ''}
@@ -2084,7 +2092,7 @@ function syncLog(){
   document.getElementById('progBox').innerHTML = pSlot ? progHtml(pSlot, pSlot.optionen.find(x => x.name.toLowerCase() === cur)) : '';
   /* Video nur neu setzen, wenn die Übung wechselt – sonst würde ein laufendes Video abbrechen */
   const vb = document.getElementById('vidBox'), nm = log.name.trim(), vNow = videoOf(nm) || hat3d(nm) ? nm : '';
-  if(vb.dataset.cur !== vNow){ vb.dataset.cur = vNow; vb.innerHTML = vNow ? demoRow(vNow) + videoRow(vNow) : ''; }
+  if(vb.dataset.cur !== vNow){ vb.dataset.cur = vNow; vb.innerHTML = vNow ? demoRow(vNow) + videoRow(vNow) + technikRow(vNow) : ''; }
   renderTodayList(id);
 }
 function renderTodayList(id){

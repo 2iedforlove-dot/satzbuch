@@ -71,9 +71,10 @@ html.bew .s-kugel i{animation:kugel 2.4s ease-in-out infinite}html.bew .s-kugel 
 
 /* Essen */
 .tab[data-tab="essen"]{display:none}body.mit-essen .tab[data-tab="essen"]{display:grid}
-body.mit-essen .tabbar-in{grid-template-columns:repeat(4,1fr)}body.mit-essen .tabbar-in::before{width:25%}
-body .tabbar-in:has([data-tab="list"].on){--t:1}body .tabbar-in:has([data-tab="stats"].on){--t:2}
-body.mit-essen .tabbar-in:has([data-tab="essen"].on){--t:1}body.mit-essen .tabbar-in:has([data-tab="list"].on){--t:2}body.mit-essen .tabbar-in:has([data-tab="stats"].on){--t:3}
+body .tabbar-in{grid-template-columns:repeat(4,1fr)}body .tabbar-in::before{width:25%}
+body.mit-essen .tabbar-in{grid-template-columns:repeat(5,1fr)}body.mit-essen .tabbar-in::before{width:20%}
+html body .tabbar-in:has(.tab[data-tab="list"].on){--t:1}html body .tabbar-in:has(.tab[data-tab="stats"].on){--t:2}html body .tabbar-in:has(.tab[data-tab="ki"].on){--t:3}
+html body.mit-essen .tabbar-in:has(.tab[data-tab="essen"].on){--t:1}html body.mit-essen .tabbar-in:has(.tab[data-tab="list"].on){--t:2}html body.mit-essen .tabbar-in:has(.tab[data-tab="stats"].on){--t:3}html body.mit-essen .tabbar-in:has(.tab[data-tab="ki"].on){--t:4}
 body.in-essen .fab:not(.timing):not(.done){display:none}body.in-essen:not(:has(.fab.timing)):not(:has(.fab.done)) .tabbar{right:max(16px,calc(50% - 244px))}
 .e-tage{margin-bottom:12px}.e-tage button{background:var(--glas);box-shadow:var(--kante);position:relative}
 .e-tage .heut::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
@@ -109,3 +110,19 @@ body.in-essen .fab:not(.timing):not(.done){display:none}body.in-essen:not(:has(.
 #eSlot{margin:12px 0}
 .e-aus{display:block;width:100%;font-size:13.5px;margin-top:6px}
 .e-ass:focus-visible,.e-rat .xbtn:focus-visible{outline:2px solid #ffb48c;outline-offset:2px}
+
+/* KI-Reiter und Technik-Check */
+body.in-ki .fab:not(.timing):not(.done){display:none}body.in-ki:not(:has(.fab.timing)):not(:has(.fab.done)) .tabbar{right:max(16px,calc(50% - 244px))}
+.k-check{width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;padding:17px 18px;margin-bottom:14px}
+.k-check b{display:block;font:400 23px/1.1 var(--serif)}.k-check small{display:block;font-size:13px;line-height:1.4;color:rgba(245,239,231,.72);margin-top:4px}.k-check svg{width:22px;height:22px;color:#ffb48c}
+.k-chat{display:grid;gap:10px}.k-ki{justify-self:start;max-width:92%;padding:13px 16px;margin:0}.k-ki p{font-size:15px;line-height:1.5}.k-ki p + p{margin-top:8px}.k-ki .xbtn{margin:10px 8px 0 0;width:auto;padding:0 16px}
+.k-ich{justify-self:end;max-width:85%;scroll-margin-top:90px}.k-ich p{background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;line-height:1.45;padding:10px 15px;border-radius:20px 20px 6px 20px;overflow-wrap:anywhere}
+.k-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.k-chips .pchip{min-height:40px;padding:0 14px}
+.k-eingabe{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:14px}.k-eingabe .field{min-width:0}.k-eingabe .iconbtn{width:52px;height:52px;color:var(--accent)}.k-eingabe .iconbtn svg{width:22px;height:22px}
+.k-gross{font-size:15.5px;color:var(--text);line-height:1.5}
+.k-liste{margin:12px 2px 16px 20px;font-size:14px;line-height:1.7;color:var(--muted)}
+.k-datei{display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:10px}.k-datei:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.k-balken{height:8px;border-radius:4px;background:rgba(255,238,222,.14);overflow:hidden;margin:18px 0 6px}.k-balken i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.k-punkt{padding:15px 17px;margin-bottom:10px}.k-punkt h3{font:400 22px/1.15 var(--serif)}.k-punkt.schlecht h3{color:#ffb48c}.k-punkt p{font-size:14.5px;line-height:1.5;margin-top:7px}.k-punkt .k-wo{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.k-punkt img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:14px;margin-top:12px;background:#000}
+.k-gut{padding:8px 16px;margin-bottom:10px}.k-gut p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}.k-gut svg{width:16px;height:16px;color:#8fd694}

@@ -77,7 +77,7 @@
     PUSH: { name:'Brust, Schultern, Trizeps', kurz:'Push', m: [...PUSH, 'bauch', 'beweglich'], last:'p' },
     PULL: { name:'Rücken & Bizeps', kurz:'Pull', m: [...PULL, 'unterer', 'bauch', 'beweglich'], last:'z' },
   };
-  const SPLITS = { 1:[['GK']], 2:[['GK', 'GK'], ['OK', 'UK']], 3:[['GK', 'GK', 'GK'], ['OK', 'UK', 'GK'], ['PUSH', 'UK', 'PULL']], 4:[['OK', 'UK', 'OK', 'UK']], 5:[['OK', 'UK', 'PUSH', 'PULL', 'UK']], 6:[['PUSH', 'PULL', 'UK', 'PUSH', 'PULL', 'UK']] };
+  const SPLITS = { 1:[['GK']], 2:[['GK', 'GK']], 3:[['GK', 'GK', 'GK'], ['OK', 'UK', 'GK']], 4:[['OK', 'UK', 'OK', 'UK']], 5:[['OK', 'UK', 'PUSH', 'PULL', 'UK']], 6:[['PUSH', 'PULL', 'UK', 'PUSH', 'PULL', 'UK']] };
   function perm(l){ if(l.length < 2) return [l]; const r = [], da = new Set(); l.forEach((x, i) => { if(da.has(x)) return; da.add(x); for(const y of perm([...l.slice(0, i), ...l.slice(i + 1)])) r.push([x, ...y]); }); return r; }
   const maxTage = p => p.erfahrung === 1 ? 4 : p.alter < 18 || p.alter >= 60 ? 5 : 6;
   /* Welcher Tag bekommt welche Einheit: gleiche Muskeln nicht an zwei Tagen hintereinander, Beine nicht am Tag vor Beinsport */
@@ -137,19 +137,41 @@
   /* Welche Muskelgruppen an welchem Tag, aus den Anteilen */
   const RANG = { tempo:0, explosiv:1, quads:3, ruecken:3, brust:3, beinbeuger:4, po:4, schultern:4, trizeps:6, bizeps:6, adduktoren:6, hueftbeuger:6, waden:7, unterarme:7, nacken:7, bauch:8, unterer:8, beweglich:9 };
   const SAETZE_MAX = { 1: 12, 2: 18, 3: 22 };
+  const PFLICHT = { GK:[['quads'], ['po', 'beinbeuger'], ['ruecken'], ['brust', 'schultern']], OK:[['ruecken'], ['brust', 'schultern']], UK:[['quads'], ['po', 'beinbeuger']], PUSH:[['brust', 'schultern']], PULL:[['ruecken']] };
   function geruest(p, ant){
     const wo = wochenplan(p), n = plaetze(p), rest = {}, ges = {};
     for(const m of MUSKELN) rest[m] = ant[m] * n * wo.length;
+    const z = p._z ||= zielGewichte(p);
+    if(z.muskel >= .4 && n * wo.length >= 14) for(const [m, min] of [['brust', 3], ['ruecken', 3], ['quads', 3], ['beinbeuger', 2], ['po', 1]]) if(ant[m] > 0) rest[m] = Math.max(rest[m], min);
     const cap = Math.ceil(SAETZE_MAX[p.erfahrung] / 3);
     for(const t of wo){
       const darf = TYP[t.typ].m.filter(m => ant[m] > 0), da = {}; t.m = [];
       const nimm = m => { t.m.push(m); da[m] = (da[m] || 0) + 1; rest[m] -= 1; ges[m] = (ges[m] || 0) + 1; };
       const beste = l => l.filter(m => darf.includes(m) && (da[m] || 0) < Math.min(t.typ === 'GK' ? 2 : 3, moeglich(p, m).length) && (ges[m] || 0) < cap)
         .sort((a, b) => (rest[b] - (da[b] || 0) * .55) - (rest[a] - (da[a] || 0) * .55))[0];
-      /* Jede Ganzkörper-Einheit: einmal drücken, einmal ziehen, einmal Beine (wenn möglich) */
-      if(t.typ === 'GK' && n >= 3) for(const l of [['quads', 'po', 'beinbeuger'], ['ruecken'], ['brust', 'schultern']]){ const m = beste(l); if(m) nimm(m); }
+      /* Wer schnell werden will, bekommt zuerst seinen Sprint oder Sprung */
+      if(z.tempo >= .3){ const m = beste(['tempo', 'explosiv']); if(m) nimm(m); }
+      /* ACSM/WHO: jede große Muskelgruppe mindestens zweimal pro Woche, egal welches Ziel */
+      if(z.beweglich < .5) for(const l of PFLICHT[t.typ]){ if(t.m.length >= n) break; const m = l[0] === 'brust' ? beste(['brust']) || beste(l) : beste(l); if(m) nimm(m); }
       while(t.m.length < n){ const m = beste(darf); if(!m) break; nimm(m); }
       t.m.sort((a, b) => RANG[a] - RANG[b]);
+    }
+    /* Beim Muskelaufbau braucht jede große Gruppe drei Plätze pro Woche (rund 10 Sätze): Nebenübungen machen Platz */
+    if(z.muskel >= .4 && n * wo.length >= 14){
+      const GROSS = ['quads', 'po', 'beinbeuger', 'ruecken', 'brust', 'tempo', 'explosiv'];
+      const zahl = (t, g) => t.m.filter(m => g.includes(m)).length, woche = g => wo.reduce((a, t) => a + zahl(t, g), 0);
+      for(const g of [['brust'], ['ruecken'], ['quads'], ['beinbeuger', 'po']]){
+        while(woche(g) < 3){
+          let getauscht = false;
+          for(const t of [...wo].sort((a, b) => zahl(a, g) - zahl(b, g))){
+            const m = g.filter(x => TYP[t.typ].m.includes(x) && ant[x] > 0 && zahl(t, [x]) < Math.min(2, moeglich(p, x).length)).sort((a, b) => woche([a]) - woche([b]))[0];
+            let i = t.m.length - 1; while(i >= 0 && GROSS.includes(t.m[i])) i--;
+            if(!m || i < 0) continue;
+            t.m[i] = m; t.m.sort((a, b) => RANG[a] - RANG[b]); getauscht = true; break;
+          }
+          if(!getauscht) break;
+        }
+      }
     }
     return wo.filter(t => t.m.length);
   }
@@ -245,7 +267,10 @@
   /* Zeit einhalten: erst Sätze kürzen (hinten zuerst), dann Übungen streichen. Danach Sätze je Muskel deckeln. */
   function einpassen(plan, p){
     const max = p.minuten * 60 * 1.03;
+    const muskel = (p._z ||= zielGewichte(p)).muskel >= .4;
     for(const t of plan){
+      /* Beim Muskelaufbau fällt zuerst eine Nebenübung weg, damit die großen Gruppen ihre Sätze behalten */
+      if(muskel) while(t.ueb.length > 4 && tagSek(t, p) > max){ let i = t.ueb.length - 1; while(i >= 0 && ['quads', 'po', 'beinbeuger', 'ruecken', 'brust', 'tempo', 'explosiv'].includes(t.ueb[i].e.m)) i--; if(i < 0) break; t.ueb.splice(i, 1); }
       for(const min of [3, 2]) for(let i = t.ueb.length - 1; i >= 0 && tagSek(t, p) > max; i--) while(t.ueb[i].z.s > min && tagSek(t, p) > max) t.ueb[i].z.s--;
       while(t.ueb.length > 2 && tagSek(t, p) > max) t.ueb.splice(streichen(t), 1);
     }
@@ -257,6 +282,7 @@
   /* Gestrichen wird zuerst, was doppelt ist, sonst die letzte kleine Übung */
   function streichen(t){
     for(let i = t.ueb.length - 1; i > 0; i--) if(t.ueb.some((x, j) => j < i && x.e.m === t.ueb[i].e.m)) return i;
+    for(let i = t.ueb.length - 1; i > 0; i--) if(!['quads', 'po', 'beinbeuger', 'ruecken', 'brust', 'tempo', 'explosiv'].includes(t.ueb[i].e.m)) return i;
     return t.ueb.length - 1;
   }
 
@@ -292,5 +318,18 @@
   const KRANK = /diabet|insulin|niere|leber(wert|krank|zirr)|z[oö]liakie|morbus|colitis|gicht|stoffwechsel|schilddr/;
   const warnzeichen = t => { const k = klein(t); return { arzt: ARZT.test(k) && !/(kein|keine|nie|ohne) (herz|brustschm|schwindel|thrombos|atemnot)/.test(k), essen: ESSEN.test(k), krank: KRANK.test(k) }; };
 
-  window.KI_REGELN = { ZIELE, MUSKELN, STELLEN, SPORT, BEINSPORT, GERAETE, TYP, WICHTIG, bmi, erlaubt, moeglich, zielGewichte, anteile, anteileRoh, begrenze, verbessern, summe, wochenplan, geruest, punkte, guete, fuellen, regelWahl, einpassen, pruefe, ziel, pauseVon, pauseText, tagSek, maxTage, lernen, merken, gross, warnzeichen, SAETZE_MAX };
+  /* Was außerhalb vom Plan dazugehört (WHO 2020). Wird angezeigt, nicht mitgezählt. */
+  const AUSDAUERSPORT = new Set(['laufen', 'fussball', 'radfahren', 'schwimmen', 'basketball', 'handball', 'tennis', 'tanzen', 'kampfsport', 'ski']);
+  function nebenbei(p){
+    const r = [], weh = b => (p.beschwerden || []).includes(b);
+    const wie = weh('knie') || weh('huefte') || weh('sprunggelenk') ? 'Radfahren oder Schwimmen' : p.alter >= 60 || bmi(p) >= 32 || p.erfahrung === 1 ? 'zügig gehen oder Rad fahren' : 'locker laufen, Rad fahren oder zügig gehen';
+    const sport = new Set((p.sport || []).filter(s => AUSDAUERSPORT.has(s.art)).flatMap(s => s.tage || [])).size, fehlt = 150 - sport * 60;
+    if(p.alter < 18) r.push({ art:'ausdauer', titel:'Bewegung im Alltag', text:'Die WHO empfiehlt in deinem Alter rund 60 Minuten Bewegung am Tag. Sport, Schulweg zu Fuß oder mit dem Rad zählen mit.' });
+    else if(fehlt > 0) r.push({ art:'ausdauer', titel:'Ausdauer dazu', text:`Die WHO empfiehlt Erwachsenen mindestens 150 Minuten Ausdauer pro Woche, bei der du noch reden kannst.${sport ? ` Dein Sport deckt einen Teil ab, es fehlen etwa ${fehlt} Minuten.` : ''} Zum Beispiel ${wie}.${p.erfahrung === 1 ? ' Fang mit 2 × 20 Minuten an und steigere dich.' : ''}` });
+    else r.push({ art:'ausdauer', titel:'Ausdauer', text:'Mit deinem Sport kommst du auf die 150 Minuten Ausdauer pro Woche, die die WHO empfiehlt.' });
+    if(zielGewichte(p).beweglich >= .5) r.push({ art:'kraft', titel:'Kraft nicht vergessen', text:'Dein Plan legt den Schwerpunkt auf Beweglichkeit. Die WHO empfiehlt Erwachsenen zusätzlich an 2 Tagen pro Woche Kraftübungen für alle großen Muskeln.' });
+    if(p.alter >= 65) r.push({ art:'gleichgewicht', titel:'Gleichgewicht, 3× pro Woche', text:'Je Bein 3 × 30 Sekunden auf einem Bein stehen, eine Hand nah an der Wand. Die WHO empfiehlt Gleichgewichtstraining ab 65, es beugt Stürzen vor.' });
+    return r;
+  }
+  window.KI_REGELN = { nebenbei,  ZIELE, MUSKELN, STELLEN, SPORT, BEINSPORT, GERAETE, TYP, WICHTIG, bmi, erlaubt, moeglich, zielGewichte, anteile, anteileRoh, begrenze, verbessern, summe, wochenplan, geruest, punkte, guete, fuellen, regelWahl, einpassen, pruefe, ziel, pauseVon, pauseText, tagSek, maxTage, lernen, merken, gross, warnzeichen, SAETZE_MAX };
 })();

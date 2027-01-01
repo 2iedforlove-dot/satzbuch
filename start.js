@@ -241,12 +241,16 @@ function kiHinweise(){
   if(p.ziele.abnehmen && !q.ziele.abnehmen) r.push('Abnehmen ist nicht Teil des Plans. Er macht dich fitter und stärker.');
   return r;
 }
+/* Ausdauer und Gleichgewicht gehören laut WHO dazu, stehen aber nicht als Übungen im Plan */
+const dazuKarten = () => kiR.nebenbei(kiProfil(db.ki.profil)).map(x => `<section class="card dazu"><h3>${x.titel}</h3><p>${x.text}</p></section>`).join('');
+const kiDazu = () => `<h2 class="section"><span>Dazu, neben dem Plan</span></h2>${dazuKarten()}<p class="s-klein quelle">Nach den Empfehlungen der WHO (2020) und des American College of Sports Medicine (2026).</p>`;
 function stErgebnis(){
   const k = db.ki, el = document.querySelector('#start .s-seite');
   el.className = 's-seite s-fertig';
   el.innerHTML = `<p class="s-eye">${k.plan.mit === 'ki' ? 'Von deiner KI gebaut' : 'Nach festen Regeln gebaut'}</p><h1>Dein Plan <em>steht.</em></h1>
     ${window.WORKOUTS.map(w => `<section class="card s-tag"><div><span>${TAGE_LANG[gymDay(w.id)]}</span><small>${w.dauer.replace('~', 'etwa ')}</small></div><h3>${w.name}</h3><p>${w.slots.map(s => esc(s.std)).join(', ')}</p></section>`).join('')}
     ${k.essen ? `<section class="card s-tag"><div><span>Essen</span><small>Montag</small></div><h3>${esc(k.essen.tage[0].abend?.n || '')}</h3><p>${['frueh', 'mittag', 'snack'].map(m => k.essen.tage[0][m]?.n).filter(Boolean).map(esc).join(', ')}</p></section>` : ''}
+    ${dazuKarten()}
     ${kiHinweise().map(t => `<p class="s-klein">${t}</p>`).join('')}
     <p class="s-klein">Passt dir eine Übung nicht, tipp daneben auf ⇄. Die KI merkt sich, was du magst, was zu leicht und was zu schwer war.</p>`;
   const f = document.getElementById('sFuss'); f.innerHTML = '<button class="primary" id="sFertig">Los geht’s</button>';

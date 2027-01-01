@@ -88,5 +88,6 @@ body.in-essen .fab:not(.timing):not(.done){display:none}body.in-essen:not(:has(.
 .e-liste i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.3);color:transparent}.e-liste i svg{width:14px;height:14px}.e-liste .on i{background:var(--accent);color:var(--accent-ink);box-shadow:none}.e-liste .on span{text-decoration:line-through;opacity:.55}
 @media (max-width:360px){.s-seite h1{font-size:36px}.p-hallo h1{font-size:42px}}
 .vid-row.ohne{grid-template-columns:1fr auto;width:100%;text-align:left;padding:12px 14px}
+.dazu{margin-bottom:10px;padding:16px 18px}.dazu h3{font:400 23px/1.15 var(--serif);margin-bottom:6px}.dazu p{font-size:14px;line-height:1.55;color:rgba(245,239,231,.8)}.quelle{margin:0 2px 4px}
 .frei-karte{margin-top:14px}.frei-karte h3{font:400 26px/1.1 var(--serif);margin-bottom:8px}.frei-karte p{font-size:14.5px;line-height:1.5;color:rgba(245,239,231,.78);margin-bottom:14px}.frei-karte .xbtn{margin:0}
 #eNeu{display:block;width:100%}

@@ -1,5 +1,5 @@
 // Bei jeder Änderung an der App VERSION hochzählen, sonst bleibt am Handy die alte Fassung im Speicher.
-const VERSION = 'satzbuch-v26';
+const VERSION = 'satzbuch-v27';
 const FILES = ['./', 'index.html', 'plan.js', 'extras.js', 'varianten.js', 'katalog.js', 'wochenplan.js', 'videos.js', 'bewegungen.js', 'effekte.js', 'start.js', 'start.css', 'ki/merkmale.js', 'ki/regeln.js', 'ki/gerichte.js', 'ki/essen.js', 'ki/ki.js', 'ki/modell.bin', 'datenschutz.html', 'figur3d.js', 'vendor/three.module.min.js',
   'fonts/InstrumentSerif-Regular.woff2', 'fonts/InstrumentSerif-Italic.woff2', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'welle.mp4', 'bg-plan.jpg', 'bg-list.jpg', 'bg-stats.jpg', 'bg-plan.mp4', 'bg-list.mp4', 'bg-stats.mp4',
   'ton/ansage-1.mp3', 'ton/ansage-2.mp3', 'ton/ansage-3.mp3', 'ton/ansage-ende.mp3', 'ton/ansage-los1.mp3', 'ton/ansage-los2.mp3', 'ton/ansage-los3.mp3', 'ton/ansage-los4.mp3', 'ton/ansage-los5.mp3', 'ton/ansage-los6.mp3', 'ton/ansage-rekord.mp3', 'ton/ansage-start.mp3', 'ton/ansage-stufe.mp3',

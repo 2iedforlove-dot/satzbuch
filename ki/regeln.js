@@ -31,14 +31,16 @@
   const hat = (e, set) => !!e.braucht && e.braucht.every(t => Array.isArray(t) ? t.some(x => set.has(x)) : set.has(t));
   const gset = p => p._g ||= new Set([...(p.geraete || []), ...((p.geraete || []).includes('studio') ? U.STUDIO : []), 'moebel']);
 
+  /* Ab 60, bei starkem Übergewicht oder als Neuling ab 50: gelenkschonend, ohne Sprünge und Sprints */
+  const sanft = p => p.alter >= 60 || bmi(p) >= 32 || (p.alter >= 50 && p.erfahrung === 1);
+
   /* Die harte Grenze: Was hier durchfällt, kommt in keinen Plan und in keinen Tauschvorschlag */
   function erlaubt(e, p){
     if(!hat(e, gset(p))) return false;
     if(e.niveau > p.erfahrung) return false;
     if((p.beschwerden || []).some(b => e.belastet.includes(b))) return false;
     if((p.nichtMag || []).includes(e.name)) return false;
-    const sanft = p.alter >= 60 || bmi(p) >= 32 || (p.alter >= 50 && p.erfahrung === 1);
-    if(sanft && (e.sprung || e.m === 'tempo' && e.bereich !== 'technik')) return false;
+    if(sanft(p) && (e.sprung || e.m === 'tempo' && e.bereich !== 'technik')) return false;
     if(p.alter < 18 && e.niveau === 3 && /Umsetzen|Hochzug|Reißen|Zercher|Good Mornings|Jefferson|Depth|JM-|Negativ-Bank/.test(e.name)) return false;
     return true;
   }
@@ -331,5 +333,5 @@
     if(p.alter >= 65) r.push({ art:'gleichgewicht', titel:'Gleichgewicht, 3× pro Woche', text:'Je Bein 3 × 30 Sekunden auf einem Bein stehen, eine Hand nah an der Wand. Die WHO empfiehlt Gleichgewichtstraining ab 65, es beugt Stürzen vor.' });
     return r;
   }
-  window.KI_REGELN = { nebenbei,  ZIELE, MUSKELN, STELLEN, SPORT, BEINSPORT, GERAETE, TYP, WICHTIG, bmi, erlaubt, moeglich, zielGewichte, anteile, anteileRoh, begrenze, verbessern, summe, wochenplan, geruest, punkte, guete, fuellen, regelWahl, einpassen, pruefe, ziel, pauseVon, pauseText, tagSek, maxTage, lernen, merken, gross, warnzeichen, SAETZE_MAX };
+  window.KI_REGELN = { nebenbei,  ZIELE, MUSKELN, STELLEN, SPORT, BEINSPORT, GERAETE, TYP, WICHTIG, bmi, sanft, erlaubt, moeglich, zielGewichte, anteile, anteileRoh, begrenze, verbessern, summe, wochenplan, geruest, punkte, guete, fuellen, regelWahl, einpassen, pruefe, ziel, pauseVon, pauseText, tagSek, maxTage, lernen, merken, gross, warnzeichen, SAETZE_MAX };
 })();

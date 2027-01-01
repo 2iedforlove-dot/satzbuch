@@ -38,6 +38,11 @@ function kiGrund(e, p){
   const t = g.slice(0, 2).join(', '); return t[0].toUpperCase() + t.slice(1);
 }
 const AUFW = { OK:'5 min locker bewegen, Arme kreisen, dann 2 leichte Sätze der ersten Übung.', UK:'5 min gehen oder Rad, 10 Kniebeugen ohne Gewicht, dann 2 leichte Sätze der ersten Übung.', GK:'5 min locker bewegen, 10 Kniebeugen, Arme kreisen, dann 2 leichte Sätze der ersten Übung.' };
+/* Wer Knie, Hüfte oder Sprunggelenk schonen muss (oder keine Sprünge bekommt), wärmt nicht mit Kniebeugen oder Springen auf */
+const AUFW_HART = /Kniebeugen ohne|10 Kniebeugen|Seilspring|Sprünge|hampeln|traben|Skipping/;
+const AUFW_SANFT = '5 min locker gehen oder Rad fahren, Arme kreisen, dann 2 leichte Sätze der ersten Übung.';
+const kiSchonen = p => !!p && (['knie', 'huefte', 'sprunggelenk'].some(b => (p.beschwerden || []).includes(b)) || kiR.sanft(p));
+const kiAufwaermen = (text, p) => kiSchonen(p) && AUFW_HART.test(text) ? AUFW_SANFT : text;
 /* Aus dem gespeicherten Plan (nur Namen und Ziele) die Form von plan.js bauen */
 function kiWorkouts(plan, p){
   return plan.tage.map((t, i) => {
@@ -50,7 +55,7 @@ function kiWorkouts(plan, p){
       for(const o of opt){ const x = kiU.nach[kiU.LEITER[o.name]]; if(x && opt.some(y => y.name === x.name)) auf[o.name] ||= x.name; }
       const d = BEREICH_T[e.bereich]; return { id:`k${plan.id}t${i}s${j}`, titel: MUSK(e.m) + (d ? ' · ' + d : ''), gruppe: MUSKEL_GROB(e.m), pause: kiR.pauseText(kiR.pauseVon(e, p)), std:e.name, auf, optionen:opt, grund: kiGrund(e, p), ki:true };
     }).filter(Boolean);
-    const T = kiR.TYP[t.typ]; return { id:'K' + (i + 1), ki:true, name:T.name, kurz:T.kurz, dauer:`~${Math.max(10, Math.round(t.minuten / 5) * 5)} min`, hinweis: p.erfahrung === 1 ? 'Nimm ein Gewicht, bei dem am Ende noch 2–3 Wiederholungen gingen.' : 'Letzter Satz jeder Übung bis 1–2 Wiederholungen vor Schluss.', aufwaermen: AUFW[t.typ] || AUFW[/b/.test(T.last) ? 'UK' : 'OK'], slots };
+    const T = kiR.TYP[t.typ]; return { id:'K' + (i + 1), ki:true, name:T.name, kurz:T.kurz, dauer:`~${Math.max(10, Math.round(t.minuten / 5) * 5)} min`, hinweis: p.erfahrung === 1 ? 'Nimm ein Gewicht, bei dem am Ende noch 2–3 Wiederholungen gingen.' : 'Letzter Satz jeder Übung bis 1–2 Wiederholungen vor Schluss.', aufwaermen: kiAufwaermen(AUFW[t.typ] || AUFW[/b/.test(T.last) ? 'UK' : 'OK'], p), slots };
   });
 }
 function planAnwenden(){
@@ -62,7 +67,8 @@ function planAnwenden(){
     if(pl) pl.tage.forEach((t, i) => window.GYM_TAGE['K' + (i + 1)] = t.tag);
     for(const s of p?.sport || []) for(const d of s.tage || []) (window.WOCHE[d] ||= []).push({ art:'sport', name:SPORT_T[s.art], kurz:SPORT_T[s.art].length > 8 ? SPORT_T[s.art].slice(0, 6) + '.' : SPORT_T[s.art], zeit:'dein Sport' });
     /* Zusatz-Einheiten nur, wenn jede Übung davon für dieses Profil erlaubt ist */
-    window.EXTRAS = p ? KI_ALT.X.filter(w => w.slots.every(s => !s.wie && (x => x && kiR.erlaubt(x, p))(kiU.nach[s.std]))) : [];
+    window.EXTRAS = p ? KI_ALT.X.filter(w => w.slots.every(s => !s.wie && (x => x && kiR.erlaubt(x, p))(kiU.nach[s.std])))
+      .map(w => ({ ...w, aufwaermen: kiAufwaermen(w.aufwaermen, p) })) : [];
   }
   eigeneLaden();
 }
@@ -233,9 +239,9 @@ async function stBauen(){
 /* Sagt offen, was im Plan fehlt und warum */
 function kiHinweise(){
   const p = db.ki.profil, q = kiProfil(p), alle = window.WORKOUTS.flatMap(w => w.slots.map(s => kiU.nach[s.std])), r = [];
-  if(p.ziele.tempo && !alle.some(e => e.m === 'tempo' || e.m === 'explosiv')){
+  if(p.ziele.tempo && !alle.some(e => e.m === 'tempo' || e.sprung)){
     const weh = ['knie', 'sprunggelenk', 'huefte'].filter(b => p.beschwerden.includes(b)).map(b => STELLE_T[b]);
-    r.push(weh.length ? `Sprints und Sprünge fehlen absichtlich, weil sie ${weh.join(' und ')} stark belasten. Der Plan stärkt dafür die Muskeln, die du zum Schnellsein brauchst.` : p.platz ? 'Sprints haben in deiner Zeit keinen Platz gefunden. Mehr Minuten oder ein weiterer Tag helfen.' : 'Sprints fehlen, weil du keinen Platz dafür angegeben hast. Der Plan stärkt dafür die Muskeln, die du zum Schnellsein brauchst.');
+    r.push(weh.length ? `Sprints und Sprünge fehlen absichtlich, weil sie ${weh.join(' und ')} stark belasten. Der Plan stärkt dafür die Muskeln, die du zum Schnellsein brauchst.` : kiR.sanft(q) ? 'Sprints und Sprünge fehlen absichtlich, der Plan schont deine Gelenke. Er stärkt dafür die Muskeln, die du zum Schnellsein brauchst.' : p.platz ? 'Sprints haben in deiner Zeit keinen Platz gefunden. Mehr Minuten oder ein weiterer Tag helfen.' : 'Sprints fehlen, weil du keinen Platz dafür angegeben hast. Der Plan stärkt dafür die Muskeln, die du zum Schnellsein brauchst.');
   }
   const tage = window.WORKOUTS.length; if(p.tage.length > tage) r.push(`Du hast ${p.tage.length} Tage gewählt, der Plan nutzt ${tage}. Die freien Tage brauchst du zur Erholung.`);
   if(p.ziele.abnehmen && !q.ziele.abnehmen) r.push('Abnehmen ist nicht Teil des Plans. Er macht dich fitter und stärker.');

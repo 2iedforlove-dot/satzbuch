@@ -1,5 +1,5 @@
 /* Prüft die fertige KI in JavaScript, so wie sie am Handy läuft.
-   node pruefe_ki.js saetze [dev|test] · plaene <Anzahl> <Startwert> · essen <Anzahl> <Startwert> */
+   node pruefe_ki.js saetze [dev|test] · plaene <Anzahl> <Startwert> · essen <Anzahl> <Startwert> · tipps <Anzahl> <Startwert> */
 const fs = require('fs'), path = require('path');
 const { zufall, eins, einige, profil } = require('./profile.js');
 const R = window.KI_REGELN, S = window.KI_ESSEN, KI = window.KI, [was, a1, a2] = process.argv.slice(2);
@@ -21,6 +21,28 @@ if(was === 'plaene'){
     const a = R.guete(k.tage, k.p), c = R.guete(g.tage, g.p); qk += a; qr += c; if(Math.abs(a - c) < .005) gleich++; else if(a > c) besser++;
   }
   zeit.sort((a, b) => a - b); console.log(`${N} Profile (Startwert ${a2}): ${v} mit Verstoß, ${rueck} Rückfälle auf Regeln, Güte KI ${(qk / N).toFixed(3)} gegen Regeln ${(qr / N).toFixed(3)}, KI besser ${(100 * besser / N).toFixed(0)} %, gleich ${(100 * gleich / N).toFixed(0)} %, schlechter ${(100 * (N - besser - gleich) / N).toFixed(0)} %, Zeit Mitte ${zeit[N >> 1].toFixed(1)} ms, längste ${zeit[N - 1].toFixed(0)} ms`);
+}
+if(was === 'tipps'){
+  /* Zufällige Profile, Tageszeiten, Einträge und Trainingslagen: Allergien, Alter, Druck, Zahlen und Lebensmittel im Text */
+  const T = window.KI_TIPPS, r = zufall(+a2), N = +a1, F = {}; let v = 0, mit = 0, gesperrt = 0, anders = 0;
+  const TEXTE = ['', '', '', 'will stärker werden', 'ich habe Diabetes', 'bin schwanger', 'will abnehmen', 'meine Niere macht Probleme'];
+  for(let i = 0; i < N; i++){
+    const p = profil(r); p.text = eins(r, TEXTE);
+    p.essen = { diaet: eins(r, Object.keys(S.DIAET)), allergien: r() < .6 ? einige(r, Object.keys(S.ALLERGENE), 1 + Math.floor(r() * 4)) : [], zeit: eins(r, [20, 30, 45, 60]), budget: eins(r, ['klein', 'normal']), ofen: r() > .2, vorkochen: r() > .3, nichtMag: r() < .3 ? einige(r, ['zwiebel', 'champ', 'brokkoli', 'ei', 'thun', 'tofu'], 2) : [] };
+    const q = JSON.parse(JSON.stringify(p)); q.ziele ||= {}; if(p.alter < 18 && q.ziele.abnehmen){ delete q.ziele.abnehmen; q.ziele.gesund = 1; }
+    const w = KI.essen(q), tag = w.tage[Math.floor(r() * 7)], plan = Object.fromEntries(S.MAHL.filter(m => tag[m]).map(m => [m, tag[m].g]));
+    const eintraege = einige(r, T.SLOTS, r() < .3 ? 0 : 1 + Math.floor(r() * 4)).map(m => r() < .6 && plan[m] ? { m, n: plan[m].name, teile: T.teileVon(plan[m]), plan: true } : { m, n: 'Eigenes', teile: einige(r, Object.keys(T.GRUPPEN), Math.floor(r() * 4)) });
+    const heute = r() < .6, ctx = { p, q, eintraege, plan, stunde: Math.floor(r() * 24), tag: Math.floor(r() * 31), training: { heute, erledigt: heute && r() < .4, minuten: heute ? q.minuten : 0, ausdauer: r() < .3 } };
+    const e = T.tipps(ctx), f = T.pruefe(e, ctx), wi = T.wichtig(q);
+    const wt = wi.ziele.map(z => z.text).concat(wi.dazu).join(' ');
+    if(!wi.ziele.length) f.push('Wichtigkeit leer'); if(/kcal|kalorie|zu viel/i.test(wt)) f.push('Zahl in Wichtigkeit'); if(q.alter < 18 && /abnehm|Gewicht/i.test(wt + wi.ziele.map(z => z.name))) f.push('Gewicht unter 18');
+    if(T.ohneTipps(p)){ gesperrt++; if(e.liste.length) f.push('Tipps trotz Krankheit'); }
+    else { if(!e.liste.length) f.push('keine Tipps'); const n = e.liste.find(t => t.art === 'naechstes'); if(n){ if(n.gericht){ mit++; if(plan[n.m]?.name !== n.gericht) anders++; if(eintraege.some(x => x.n === n.gericht)) f.push('schon gegessen vorgeschlagen'); } if(eintraege.some(x => x.m === n.m)) f.push('Mahlzeit schon da'); } }
+    if(f.length){ v++; for(const x of f){ const k = x.split(':')[0]; F[k] = (F[k] || 0) + 1; if(F[k] === 1) console.log(x, JSON.stringify({ p, stunde: ctx.stunde, eintraege, training: ctx.training })); } }
+  }
+  console.log(`${N} Lagen (Startwert ${a2}): ${v} mit Verstoß ${JSON.stringify(F)}, ${mit} mit Gericht-Vorschlag (davon ${anders} nicht aus dem Tagesplan), ${gesperrt} ohne Tipps wegen Krankheit`);
+  const probe = [['Schnitzel mit Pommes', 'eiweiss,kh'], ['Salat mit Thunfisch', 'eiweiss,gemuese'], ['Apfel', 'obst'], ['Spaghetti Bolognese', 'eiweiss,kh'], ['Müsli mit Joghurt und Banane', 'eiweiss,kh,obst'], ['Preiselbeeren', 'obst'], ['Eis', ''], ['Reis mit Huhn und Brokkoli', 'eiweiss,kh,gemuese'], ['Käsebrot', 'eiweiss,kh'], ['Cola', ''], ['ein Ei', 'eiweiss'], ['Leberkässemmel', 'eiweiss,kh']];
+  const falsch = probe.filter(([t, s]) => T.erkenne(t).join() !== s); console.log(`Texterkennung ${probe.length - falsch.length}/${probe.length}`, falsch.map(([t]) => t + ' → ' + T.erkenne(t)).join('; '));
 }
 if(was === 'essen'){
   const r = zufall(+a2), N = +a1; let qk = 0, qr = 0, v = 0, besser = 0, leer = 0; const abw = [], hk = [], F = {};

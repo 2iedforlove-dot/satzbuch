@@ -815,6 +815,7 @@ html.bew body.tief #app{transform:scale(.92)}
 <script src="ki/regeln.js"></script>
 <script src="ki/gerichte.js"></script>
 <script src="ki/essen.js"></script>
+<script src="ki/tipps.js"></script>
 <script src="ki/ki.js"></script>
 <script src="start.js"></script>
 <script>
@@ -2459,7 +2460,7 @@ function openMenu(){
       <button id="ytBtn">YouTube-Videos: ${ytOk() ? 'Erlaubt' : 'Aus'}<small>${ytOk() ? 'Vorschaubilder und Videos kommen von YouTube · tippen zum Ausschalten' : 'Erst beim Erlauben wird etwas von YouTube geladen'}</small></button>
       <button id="exp">Sichern<small>Alle Sätze und deine Planwahl als Datei speichern</small></button>
       <button id="imp">Wiederherstellen<small>Eine gesicherte Datei laden</small></button>
-      <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf und alle Sätze. Eigene Übungen bleiben.</small></button>
+      <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf, alle Sätze und was du gegessen hast. Eigene Übungen bleiben.</small></button>
     </div>
     <p class="info" style="text-align:center;margin-top:16px">${uhr ? 'Dein heutiges Training wird mit der Uhr abgeglichen, sonst bleibt alles auf diesem Gerät.' : 'Deine Daten bleiben auf diesem Gerät.'}<br><a href="datenschutz.html">Datenschutz</a></p>`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
@@ -2472,7 +2473,7 @@ function openMenu(){
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {
-    if(confirm('Wirklich alle Übungen und Sätze löschen? Das lässt sich nicht rückgängig machen.')){ db = { ex:{}, sets:[], plan: db.plan, eigene: db.eigene, ...(db.ki ? { ki: db.ki } : {}) }; save(); closeSheet(); render(); }
+    if(confirm('Wirklich alle Übungen und Sätze löschen? Das lässt sich nicht rückgängig machen.')){ if(db.ki) delete db.ki.log; db = { ex:{}, sets:[], plan: db.plan, eigene: db.eigene, ...(db.ki ? { ki: db.ki } : {}) }; save(); closeSheet(); render(); }
   };
 }
 function openExMenu(id){

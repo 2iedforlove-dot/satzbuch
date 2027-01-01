@@ -230,7 +230,7 @@ async function stBauen(){
   const q = kiProfil(p), frei = kiU.liste.filter(e => kiR.erlaubt(e, q)).length;
   await Promise.all([window.KI.laden('ki/modell.bin'), (async () => { sag_('Die KI liest dein Profil', [...Object.keys(p.ziele).map(z => ZIEL_T[z][0]), ...p.schwer.map(m => MUSK_T[m])].join(', ')); await warte(1100); })()]);
   sag_(`${frei} von ${kiU.liste.length} Übungen passen`, p.beschwerden.length ? `Ohne Belastung für ${p.beschwerden.map(b => STELLE_T[b]).join(', ')}` : 'Gerät, Können und Alter geprüft'); await warte(1200);
-  const war = db.ki || {}; db.ki = { alt: war.alt ?? !st.neu, modus:'ki', profil:p, hab:{} }; if(war.profil?.lern) p.lern = war.profil.lern; if(war.profil?.nichtMag) p.nichtMag = war.profil.nichtMag; if(war.profil?.essen?.lern) p.essen.lern = war.profil.essen.lern;
+  const war = db.ki || {}; db.ki = { alt: war.alt ?? !st.neu, modus:'ki', profil:p, hab:{}, log:war.log, logAus:war.logAus }; if(war.profil?.lern) p.lern = war.profil.lern; if(war.profil?.nichtMag) p.nichtMag = war.profil.nichtMag; if(war.profil?.essen?.lern) p.essen.lern = war.profil.essen.lern;
   const pl = kiPlanBauen();
   if(!pl){ db.ki = { ...war, modus: war.modus || (war.alt === false || st.neu ? 'frei' : 'alt') }; save(); planAnwenden(); sag_('Dafür finde ich keinen sicheren Plan', 'Mit diesen Geräten und Beschwerden bleiben zu wenige Übungen. Geh zurück und ändere etwas.'); document.getElementById('sFuss').innerHTML = '<button class="primary" id="sZurueck">Zurück</button>'; document.getElementById('sZurueck').onclick = () => { st.schritt = 4; stZeigen(-1); }; return; }
   if(p.mitEssen){ sag_('Jetzt das Essen', `${window.GERICHTE.liste.filter(g => kiE.erlaubtEssen(g, q)).length} von ${window.GERICHTE.liste.length} Gerichten passen`); essenBauen(); await warte(1100); } else save();
@@ -279,19 +279,106 @@ function essenBauen(){
   essenSichern(window.KI.essen(p), true);
 }
 const menge = (id, g) => { const z = window.GERICHTE.zutaten[id], r = g >= 100 ? Math.round(g / 10) * 10 : g >= 20 ? Math.round(g / 5) * 5 : Math.max(1, Math.round(g)), n = z.stueck ? Math.round(g / z.stueck * 2) / 2 : 0; return `${r} g${n >= .5 && z.stueck >= 50 ? ` <i>(${String(n).replace('.5', '½').replace(/^0½/, '½')} Stk.)</i>` : ''}`; };
+/* Zutaten und Zubereitung, auf der Karte und im Fenster gleich */
+const essRezept = (g, f) => `<ul>${g.z.map(([id, n]) => `<li><span>${esc(window.GERICHTE.zutaten[id].name)}</span><b>${menge(id, n * f)}</b></li>`).join('')}</ul><p>${esc(g.text)}</p>${g.allergene.length ? `<p class="s-klein">Enthält: ${g.allergene.map(a => kiE.ALLERGENE[a] || a).join(', ')}</p>` : ''}`;
+
+/* ---------- Mitschreiben und Tipps ----------
+   db.ki.log = { 'JJJJ-MM-TT': [{ id, m, n, teile, plan }] }, 28 Tage. Keine Zahlen, keine Serien, nichts zum Nachholen.
+   Wer beim Essen gefährdet ist (ohneZahlen), bekommt beides nicht. */
+const kiT = window.KI_TIPPS;
+const logGeht = () => !db.ki.profil.essen?.ohneZahlen;
+const logAn = () => logGeht() && !db.ki.logAus;
+const logTag = k => db.ki.log?.[k] || [];
+const slotJetzt = () => kiT.naechster([], new Date().getHours()) || 'abend';
+function logDazu(x){
+  const log = db.ki.log ||= {}, grenze = dayKey(addDays(new Date(), -28));
+  (log[today()] ||= []).push({ id:uid(), ...x }); for(const k in log) if(k < grenze) delete log[k]; save();
+}
+function logWeg(k, id){ const l = logTag(k).filter(x => x.id !== id); if(l.length) db.ki.log[k] = l; else if(db.ki.log) delete db.ki.log[k]; save(); }
+const schonDa = (m, name) => logTag(today()).find(x => x.plan && x.m === m && x.n === name);
+function gegessen(g, m){
+  const x = schonDa(m, g.name);
+  if(x) logWeg(today(), x.id); else logDazu({ m, n:g.name, teile:kiT.teileVon(g), plan:true });
+  navigator.vibrate?.(8); return !x;
+}
+/* Was heute an Training ansteht oder schon erledigt ist */
+function essTraining(q){
+  const p = db.ki.profil, dow = new Date().getDay(), sport = (p.sport || []).filter(s => (s.tage || []).includes(dow)), geplant = workoutOn(dow) || extraHeute() || db.training;
+  const gemacht = !db.training && db.sets.some(s => dayKey(s.t) === today());
+  return { heute: !!(geplant || sport.length || gemacht), erledigt: gemacht, minuten: Math.max(geplant ? p.minuten || 45 : 0, sport.length ? 60 : 0),
+    ausdauer: sport.some(s => ['laufen', 'radfahren', 'schwimmen', 'fussball'].includes(s.art)) || kiR.zielGewichte(q).ausdauer >= .3 };
+}
+function essTipps(woche, heute){
+  const p = db.ki.profil, q = kiProfil(p), t = woche.tage[heute];
+  return kiT.tipps({ p, q, eintraege:logTag(today()), plan:Object.fromEntries(kiE.MAHL.filter(m => t[m]).map(m => [m, t[m].g])), stunde:new Date().getHours(), tag:new Date().getDate(), training:essTraining(q) });
+}
+const tippKarte = r => `<section class="card e-tipp"><p class="e-art">Als Nächstes</p>
+  ${r.hinweis ? `<p>${r.hinweis}</p>` : r.liste.map(t => `<div class="e-rat ${t.art}"><h3>${esc(t.titel)}</h3><p>${t.grund}</p>${t.gericht ? `<button class="xbtn" data-erez="${esc(t.gericht)}" data-em="${t.m}">Rezept ansehen</button>` : ''}</div>`).join('')}</section>`;
+function gegessenListe(k, titel){
+  const l = logTag(k); if(!l.length) return '';
+  return `<h2 class="section"><span>${titel}</span></h2><div class="card e-log">${[...l].sort((a, b) => kiT.SLOTS.indexOf(a.m) - kiT.SLOTS.indexOf(b.m)).map(x => `<div><p><small>${MAHL_T[x.m]}</small>${esc(x.n)}${!x.plan && x.teile?.length ? `<i>${x.teile.map(a => kiT.GRUPPEN[a]).join(', ')}</i>` : ''}</p><button class="iconbtn" data-eweg="${x.id}" data-ek="${k}" aria-label="${esc(x.n)} entfernen">${I.x}</button></div>`).join('')}</div>`;
+}
+function wieWichtig(){
+  if(kiT.ohneTipps(db.ki.profil)) return '';
+  const w = kiT.wichtig(kiProfil(db.ki.profil)), auf = essOffen === 'wichtig';
+  return `<section class="card e-karte e-wichtig ${auf ? 'auf' : ''}"><button class="e-kopf" data-eo="wichtig" aria-expanded="${auf}"><div><p class="e-art">Ehrlich gesagt</p><h3>Wie viel zählt Essen für dich?</h3><p class="meta">${w.ziele.map(z => `${z.name}: ${z.wie}`).join(' · ')}</p></div><span class="chev">${I.chev}</span></button>
+    ${auf ? `<div class="e-body">${w.ziele.map(z => `<h4>${z.name}: ${z.wie}</h4><p>${z.text}</p>`).join('')}${w.dazu.map(t => `<p class="s-klein">${t}</p>`).join('')}<p class="s-klein">Nach DGE, WHO und den Sportfachgesellschaften ISSN und ACSM. Keine medizinische Beratung.</p></div>` : ''}</section>`;
+}
+function openRezept(name, m){
+  const g = gerichtNach[name]; if(!g) return;
+  const t = db.ki.essen.tage[(new Date().getDay() + 6) % 7], f = t[m]?.f || t.abend?.f || 1;
+  openSheet(`<div class="sheet-head"><div><h2>${esc(g.name)}</h2><p>${MAHL_T[m]} · ${g.min} min</p></div><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
+    <div class="e-body rez">${essRezept(g, f)}</div>${logAn() ? '<button class="primary" id="eAss">Habe ich gegessen</button>' : ''}`);
+  document.getElementById('closeBtn').onclick = () => closeSheet();
+  const b = document.getElementById('eAss'); if(b) b.onclick = () => { if(!schonDa(m, g.name)) gegessen(g, m); nachZu(() => toast('Eingetragen')); };
+}
+function openEintrag(){
+  let m = slotJetzt(), text = '', teile = [], vonHand = false;
+  const ex = { eiweiss:'Fleisch, Fisch, Ei, Milch, Bohnen, Tofu', kh:'Brot, Nudeln, Reis, Erdäpfel, Müsli', gemuese:'auch Salat', obst:'auch Beeren' };
+  openSheet(`<div class="sheet-head"><h2>Was hast du gegessen?</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
+    <input class="field" id="eText" maxlength="60" placeholder="z. B. Schnitzel mit Erdäpfeln" autocomplete="off" enterkeyhint="done" aria-label="Was hast du gegessen?">
+    <div class="seg" id="eSlot">${kiT.SLOTS.map(s => `<button data-es="${s}">${MAHL_T[s]}</button>`).join('')}</div>
+    <p class="chips-t">Was war dabei?</p>
+    <div class="e-teile">${Object.entries(kiT.GRUPPEN).map(([k, t]) => `<button class="s-zeile" data-eg="${k}"><b>${t}</b><small>${ex[k]}</small></button>`).join('')}</div>
+    <button class="primary" id="eRein">Eintragen</button>`);
+  const feld = document.getElementById('eText'), rein = document.getElementById('eRein');
+  const zeigen = () => {
+    sheet.querySelectorAll('[data-es]').forEach(b => { b.classList.toggle('on', b.dataset.es === m); b.setAttribute('aria-pressed', b.dataset.es === m); });
+    sheet.querySelectorAll('[data-eg]').forEach(b => { b.classList.toggle('on', teile.includes(b.dataset.eg)); b.setAttribute('aria-pressed', teile.includes(b.dataset.eg)); });
+    rein.disabled = !text.trim() && !teile.length;
+  };
+  const fertig = () => { if(rein.disabled) return; logDazu({ m, n: text.trim() || teile.map(a => kiT.GRUPPEN[a]).join(', '), teile }); nachZu(() => toast('Eingetragen')); };
+  feld.oninput = () => { text = feld.value; if(!vonHand) teile = kiT.erkenne(text); zeigen(); };
+  feld.onkeydown = e => { if(e.key === 'Enter') fertig(); };
+  sheet.querySelectorAll('[data-es]').forEach(b => b.onclick = () => { m = b.dataset.es; zeigen(); });
+  sheet.querySelectorAll('[data-eg]').forEach(b => b.onclick = () => { const k = b.dataset.eg; vonHand = true; teile = teile.includes(k) ? teile.filter(a => a !== k) : [...teile, k]; zeigen(); });
+  rein.onclick = fertig; document.getElementById('closeBtn').onclick = () => closeSheet(); zeigen();
+}
 function renderEssen(){
   if(!hatEssen()) return go({ name:'plan' }, true);
   if(db.ki.essen.montag !== dayKey(mondayOf(new Date()))) essenBauen();
   const w = essenVoll(), heute = (new Date().getDay() + 6) % 7; if(essTag === null) essTag = heute;
-  const t = w.tage[essTag], b = w.bedarf, p = db.ki.profil;
+  const t = w.tage[essTag], b = w.bedarf, p = db.ki.profil, istHeute = essTag === heute, schreibt = istHeute && logAn();
+  const datum = dayKey(addDays(keyToDate(db.ki.essen.montag), essTag));
   app.innerHTML = `${header('Diese Woche', 'Essen')}
     <div class="s-wt e-tage">${[1,2,3,4,5,6,0].map((d, i) => `<button data-et="${i}" class="${i === essTag ? 'on' : ''} ${i === heute ? 'heut' : ''}" aria-pressed="${i === essTag}" aria-label="${TAGE_LANG[d]}">${TAGE[d]}</button>`).join('')}</div>
+    ${schreibt ? tippKarte(essTipps(w, heute)) : ''}
     ${b.zahlen && t.kcal ? `<section class="card e-sum"><div><b>${fmt(t.kcal, 0)}</b><span>kcal</span></div><div><b>${t.e}</b><span>g Eiweiß</span></div><p>${{ abnehmen:'Etwas weniger, als du verbrauchst. So nimmst du langsam ab.', aufbau:'Etwas mehr, als du verbrauchst, damit Muskeln wachsen.', halten:'Etwa so viel, wie du verbrauchst.', untergewicht:'Etwas mehr, als du verbrauchst.' }[b.art]} Werte sind Schätzungen.</p></section>` : ''}
-    ${kiE.MAHL.map(m => { const x = t[m]; if(!x) return ''; const auf = essOffen === m; return `<section class="card e-karte ${auf ? 'auf' : ''}"><button class="e-kopf" data-eo="${m}" aria-expanded="${auf}"><div><p class="e-art">${MAHL_T[m]}${x.rest ? ' · Rest von gestern' : ''}</p><h3>${esc(x.g.name)}</h3><p class="meta">${x.rest ? 'nur aufwärmen' : x.g.min + ' min'}${x.g.ofen && !x.rest ? ' · Backofen' : ''}${b.zahlen ? ` · ${Math.round(x.g.kcal * x.f / 10) * 10} kcal` : ''}</p></div><span class="chev">${I.chev}</span></button>
-      ${auf ? `<div class="e-body"><ul>${x.g.z.map(([id, g]) => `<li><span>${esc(window.GERICHTE.zutaten[id].name)}</span><b>${menge(id, g * x.f)}</b></li>`).join('')}</ul><p>${esc(x.g.text)}</p>${x.g.allergene.length ? `<p class="s-klein">Enthält: ${x.g.allergene.map(a => kiE.ALLERGENE[a] || a).join(', ')}</p>` : ''}
+    ${kiE.MAHL.map(m => { const x = t[m]; if(!x) return ''; const auf = essOffen === m; const ass = schreibt && !!schonDa(m, x.g.name); return `<section class="card e-karte ${auf ? 'auf' : ''}"><button class="e-kopf" data-eo="${m}" aria-expanded="${auf}"><div><p class="e-art">${MAHL_T[m]}${x.rest ? ' · Rest von gestern' : ''}</p><h3>${esc(x.g.name)}</h3><p class="meta">${x.rest ? 'nur aufwärmen' : x.g.min + ' min'}${x.g.ofen && !x.rest ? ' · Backofen' : ''}${b.zahlen ? ` · ${Math.round(x.g.kcal * x.f / 10) * 10} kcal` : ''}</p></div><span class="chev">${I.chev}</span></button>
+      ${schreibt ? `<button class="e-ass ${ass ? 'on' : ''}" data-eass="${m}" aria-pressed="${ass}">${I.check}<span>${ass ? 'Gegessen' : 'Habe ich gegessen'}</span></button>` : ''}
+      ${auf ? `<div class="e-body">${essRezept(x.g, x.f)}
         <div class="e-knoepfe"><button class="xbtn" data-etausch="${m}">${I.swap} Tauschen</button><button class="xbtn" data-emag="${m}">${(p.essen.lern?.['g:' + x.g.name] || 0) > .5 ? I.check + ' Gemerkt' : 'Mag ich'}</button><button class="xbtn" data-enie="${m}">Nie wieder</button></div></div>` : ''}</section>`; }).join('')}
+    ${schreibt ? '<button class="glasbtn breit" id="eAnderes">Etwas anderes gegessen</button>' : ''}
+    ${logAn() && essTag <= heute ? gegessenListe(datum, istHeute ? 'Heute gegessen' : 'Gegessen') : ''}
+    ${logAn() ? wieWichtig() : ''}
     <button class="primary e-einkauf" id="eKauf">Einkaufsliste</button><button class="glasbtn breit" id="eNeu">Andere Woche vorschlagen</button>
-    <p class="info">Mengen für eine Person, Fleisch und Getreide roh gewogen. ${p.alter < 18 ? 'Iss nach Hunger und nimm ruhig nach. ' : ''}Nährwerte: USDA FoodData Central. Keine medizinische Beratung.${p.essen.allergien.length ? ' Bei Allergien immer das Etikett lesen.' : ''}</p>`;
+    <p class="info">Mengen für eine Person, Fleisch und Getreide roh gewogen. ${p.alter < 18 ? 'Iss nach Hunger und nimm ruhig nach. ' : ''}Nährwerte: USDA FoodData Central. Keine medizinische Beratung.${p.essen.allergien.length ? ' Bei Allergien immer das Etikett lesen.' : ''}</p>
+    ${logGeht() ? `<button class="s-still e-aus" id="eAus">${db.ki.logAus ? 'Mitschreiben und Tipps einschalten' : 'Mitschreiben und Tipps ausschalten'}</button>` : ''}`;
+  app.querySelectorAll('[data-eass]').forEach(x => x.onclick = () => { const m = x.dataset.eass; if(gegessen(t[m].g, m)) toast('Eingetragen'); renderEssen(); });
+  app.querySelectorAll('[data-eweg]').forEach(x => x.onclick = () => { logWeg(x.dataset.ek, x.dataset.eweg); renderEssen(); });
+  app.querySelectorAll('[data-erez]').forEach(x => x.onclick = () => openRezept(x.dataset.erez, x.dataset.em));
+  const an = document.getElementById('eAnderes'); if(an) an.onclick = openEintrag;
+  const aus = document.getElementById('eAus'); if(aus) aus.onclick = () => { db.ki.logAus = !db.ki.logAus; save(); renderEssen(); };
   app.querySelectorAll('[data-et]').forEach(x => x.onclick = () => { essTag = +x.dataset.et; essOffen = ''; renderEssen(); });
   app.querySelectorAll('[data-eo]').forEach(x => x.onclick = () => { essOffen = essOffen === x.dataset.eo ? '' : x.dataset.eo; renderEssen(); const k = app.querySelector('.e-karte.auf .e-body'); if(k && bewegt()) k.animate([{ opacity:0, transform:'translateY(-12px)' }, { opacity:1, transform:'none' }], { duration:320, easing:KURVE }); });
   const tausch = (m, nie) => {
@@ -322,14 +409,14 @@ function openProfil(){
       <button id="pNeu">${p ? 'Ziele und Angaben ändern' : 'KI-Plan erstellen'}<small>${p ? 'Danach baut die KI einen neuen Plan' : 'Ziele sagen, Plan für Training und Essen bekommen'}${k.alt || !db.ki ? '. Dein jetziger Plan und deine Sätze bleiben erhalten' : ''}</small></button>
       ${p && k.plan ? '<button id="pWieder">Neue Übungen vorschlagen<small>Gleiche Ziele, mit allem, was die KI seither gelernt hat</small></button>' : ''}
       ${p && k.plan && (k.alt || m === 'alt') ? `<button id="pWechsel">${m === 'ki' ? 'Zurück zum alten Plan' : 'Zum KI-Plan wechseln'}<small>Beide bleiben gespeichert</small></button>` : ''}
-      ${p ? '<button id="pWeg" class="danger">Profil löschen<small>Entfernt Angaben, KI-Plan und Essensplan. Deine Sätze bleiben.</small></button>' : ''}
+      ${p ? '<button id="pWeg" class="danger">Profil löschen<small>Entfernt Angaben, KI-Plan, Essensplan und was du gegessen hast. Deine Sätze bleiben.</small></button>' : ''}
     </div>
     <p class="info">Die KI besteht aus vier kleinen neuronalen Netzen${kopf ? ` mit ${fmt(kopf.gewichte, 0)} Gewichten` : ''}, eigens für Satzbuch trainiert. Sie läuft auf deinem Gerät, feste Sicherheitsregeln prüfen jeden Plan. Sie ersetzt keinen Arzt und keinen Trainer vor Ort.</p>`);
   const el = id => document.getElementById(id); el('closeBtn').onclick = () => closeSheet();
   el('pNeu').onclick = () => nachZu(() => openStart(false));
   if(el('pWieder')) el('pWieder').onclick = async () => { await window.KI.laden('ki/modell.bin'); const war = new Set(k.plan.tage.flatMap(t => t.ueb.map(u => u.n))), l = p.lern, s = JSON.stringify(l || {}); for(const n of war) kiR.merken(p, kiU.nach[n], -.35); const ok = kiPlanBauen(); p.lern = JSON.parse(s); save(); offen = null; nachZu(() => { go({ name:'plan' }, true); toast(ok ? 'Neuer Plan steht' : 'Kein anderer Plan möglich'); }); };
   if(el('pWechsel')) el('pWechsel').onclick = () => { k.modus = m === 'ki' ? 'alt' : 'ki'; planCfg().extra = null; save(); planAnwenden(); offen = null; nachZu(() => { go({ name:'plan' }, true); toast(k.modus === 'ki' ? 'KI-Plan ist aktiv' : 'Dein alter Plan ist aktiv'); }); };
-  if(el('pWeg')) el('pWeg').onclick = () => { if(!confirm('Profil, KI-Plan und Essensplan löschen? Deine eingetragenen Sätze bleiben.')) return; db.ki = k.alt ? undefined : { modus:'frei' }; if(!db.ki) delete db.ki; save(); planAnwenden(); essenTab(); offen = null; nachZu(() => { go({ name:'plan' }, true); toast('Profil gelöscht'); }); };
+  if(el('pWeg')) el('pWeg').onclick = () => { if(!confirm('Profil, KI-Plan, Essensplan und Essenseinträge löschen? Deine eingetragenen Sätze bleiben.')) return; db.ki = k.alt ? undefined : { modus:'frei' }; if(!db.ki) delete db.ki; save(); planAnwenden(); essenTab(); offen = null; nachZu(() => { go({ name:'plan' }, true); toast('Profil gelöscht'); }); };
 }
 
 /* ---------- YouTube erst nach Zustimmung ---------- */

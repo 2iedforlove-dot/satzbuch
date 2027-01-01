@@ -780,6 +780,7 @@ html.bew body.tief #app{transform:scale(.92)}
   html.bew #app:not(.auf) :is(.heat,.chartcard,.split,.streak,.session){animation-range:entry 0% cover 16%}
 }
 </style>
+<link rel="stylesheet" href="start.css">
 </head>
 <body>
 <div class="hinter" id="hinter" aria-hidden="true"><div data-h="plan" class="an"></div><div data-h="list"></div><div data-h="stats"></div></div>
@@ -788,6 +789,7 @@ html.bew body.tief #app{transform:scale(.92)}
 <button class="fab" id="fab" aria-label="Satz eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Satz</span></button>
 <nav class="tabbar"><div class="tabbar-in">
   <button class="tab" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
+  <button class="tab" data-tab="essen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11zM9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3"/></svg>Essen</button>
   <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Übungen</button>
   <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Statistik</button>
 </div></nav>
@@ -809,6 +811,12 @@ html.bew body.tief #app{transform:scale(.92)}
 <script src="videos.js"></script>
 <script src="bewegungen.js"></script>
 <script src="effekte.js"></script>
+<script src="ki/merkmale.js"></script>
+<script src="ki/regeln.js"></script>
+<script src="ki/gerichte.js"></script>
+<script src="ki/essen.js"></script>
+<script src="ki/ki.js"></script>
+<script src="start.js"></script>
 <script>
 /* ---------- Daten ---------- */
 const KEY = 'satzbuch.v1';
@@ -993,6 +1001,7 @@ function pruefeAufstieg(name, id){
   const heute = setsOf(id).filter(s => dayKey(s.t) === today()), neu = [];
   for(const slot of allSlots()){
     const o = chosen(slot); if(o.name !== name) continue;
+    if(slot.ki && amZiel(o, heute) === o.s) kiGelernt(name, .1);
     const nx = nextOf(slot, o.name), p = planCfg();
     if(!nx || p.auf?.[slot.id] || !zielErreicht(o, heute)) continue;
     (p.auf ||= {})[slot.id] = { von: o.name, nach: nx.name, tag: today() };
@@ -1065,6 +1074,7 @@ const I = {
 const videoOf = name => (window.VIDEOS || {})[name];
 function videoRow(name, label = 'So geht’s'){
   const v = videoOf(name); if(!v) return '';
+  if(!ytOk()) return `<button class="vid-row ohne" data-ytfrage="${esc(name)}"><span class="vid-t"><b>${label}</b><small>Video auf YouTube${v.dauer ? ' · ' + fmtClock(v.dauer) : ''}</small></span><span class="vid-pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>`;
   return `<button class="vid-row" data-vrow="${v.id}" aria-label="Video abspielen: ${esc(name)}">
     <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy">
     <span class="vid-t"><b>${label}</b><small>${v.dauer ? fmtClock(v.dauer) + ' · ' : ''}${esc(v.kanal || 'YouTube')}</small></span>
@@ -1120,7 +1130,7 @@ let metric = null, offen = null, xModus = 'low', planOffen = false;
 const MODUS_NAME = { low: 'Low-Key', kurz: 'Kurz & hart', high: 'High-Key', tempo: 'Schnell' };
 let sheetOpen = false;
 history.replaceState({ view }, '');
-const ORDNUNG = { plan:0, list:1, ex:1.5, stats:2 };
+const ORDNUNG = { plan:0, essen:.5, list:1, ex:1.5, stats:2 };
 function go(v, replace){
   const richtung = Math.sign(ORDNUNG[v.name] - ORDNUNG[view.name]);
   view = v; metric = null;
@@ -1216,7 +1226,7 @@ function aufklappen(k){
 let rauchLahm = false, rauchGeprueft = false;
 const rauchAn = () => document.querySelector('.hinter > .an');
 function hintergrund(){
-  const k = { list:'list', ex:'list', stats:'stats' }[view.name] || 'plan';
+  const k = { list:'list', ex:'list', stats:'stats', essen:'stats' }[view.name] || 'plan';
   document.querySelectorAll('.hinter > div').forEach(d => d.classList.toggle('an', d.dataset.h === k));
   rauchLaden();
 }
@@ -1292,9 +1302,10 @@ function welle(text, tausch, tempo = 1){
 const app = document.getElementById('app');
 function render(){
   const n = view.name;
-  if(n === 'ex') renderEx(view.id); else if(n === 'list') renderList(); else if(n === 'stats') renderStats(); else renderPlan();
+  if(n === 'ex') renderEx(view.id); else if(n === 'list') renderList(); else if(n === 'stats') renderStats(); else if(n === 'essen' && hatEssen()) renderEssen(); else renderPlan();
+  document.body.classList.toggle('in-essen', n === 'essen');
   const tab = n === 'ex' ? 'list' : n;
-  document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik' }[n] || 'Plan';
+  document.getElementById('kopfT').textContent = n === 'ex' ? db.ex[view.id]?.name || '' : { list:'Übungen', stats:'Statistik', essen:'Essen' }[n] || 'Plan';
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
   const mb = document.getElementById('menuBtn'); if(mb) mb.onclick = openMenu;
   hintergrund(); uhrPlanBald();
@@ -1303,7 +1314,8 @@ const header = (eyebrow, title) => `<header class="top"><div><p class="eyebrow">
 
 /* ---------- Plan ---------- */
 function renderPlan(){
-  if(window.SKILL_WOCHE !== window.wocheNr()){ window.skillBauen(); eigeneLaden(); }
+  const km = kiModus(), alt = km === 'alt';
+  if(alt && window.SKILL_WOCHE !== window.wocheNr()){ window.skillBauen(); eigeneLaden(); }
   const now = new Date(), dow = now.getDay(), mon = mondayOf(now);
   const trainedDays = new Set(db.sets.map(s => dayKey(s.t)));
   const strip = [1,2,3,4,5,6,0].map((d,i) => {
@@ -1320,13 +1332,15 @@ function renderPlan(){
   const lines = sport.map(s => `<p class="tline"><span class="tdot ${s.art}"></span><span><b>${s.name}</b> · ${s.zeit}</span></p>`);
   const xw = extraHeute(), tr = db.training, held = tw || xw;
   if(tw && xw) lines.push(`<p class="tline"><span class="tdot x"></span><span><b>Extra: ${xw.name}</b> · ${xw.dauer}</span></p>`);
-  let title = tr ? tr.name : held ? held.name : sport.length ? 'Training im Verein' : 'Ruhetag';
+  let title = tr ? tr.name : held ? held.name : km === 'frei' ? 'Dein Training' : sport.length ? (alt ? 'Training im Verein' : sport[0].name) : 'Ruhetag';
   let extra = '';
   if(!tw){
     for(let i = 1; i <= 7; i++){ const d = (dow + i) % 7, w = workoutOn(d);
       if(w){ extra = `<p class="tline"><span class="tdot"></span><span>Nächstes Gym: <b>${i === 1 ? 'morgen' : TAGE_LANG[d]}</b> · ${w.name}</span></p>`; break; } }
-    if(!sport.length && !xw) lines.push(`<p class="tline"><span class="tdot"></span><span>Erholung gehört zum Training. Lust auf mehr? Unten gibt es Extra-Einheiten.</span></p>`);
+    if(km === 'frei') lines.push('<p class="tline"><span class="tdot"></span><span>Trag deine Sätze ein, die App merkt sich alles und zeigt dir deinen Fortschritt.</span></p>');
+    else if(!sport.length && !xw) lines.push(`<p class="tline"><span class="tdot"></span><span>Erholung gehört zum Training. ${EXTRAS.length ? 'Lust auf mehr? Unten gibt es Extra-Einheiten.' : ''}</span></p>`);
   }
+  if(EXTRAS.length && !EXTRAS.some(w => w.modus === xModus)) xModus = EXTRAS[0].modus;
   if(offen === null) offen = (tw || workoutOn([1,2,3,4,5,6,7].map(i => (dow + i) % 7).find(d => workoutOn(d))))?.id;
 
   app.innerHTML = `
@@ -1334,33 +1348,35 @@ function renderPlan(){
     <section class="held">
       ${tr ? '<p class="tline"><span class="wdot"></span><span><b>Training läuft</b></span></p>' : ''}
       <h1>${esc(title).replace(' · ', '<br>')}</h1>
-      ${tr ? `<p class="tc-meta"><b data-uhr class="num">${fmtDauer(trainingSek(tr))}</b> · ${trainingSaetze(tr).length === 1 ? '1 Satz' : trainingSaetze(tr).length + ' Sätze'}</p>` : held ? `<p class="tc-meta">${planNamen(held).length} Übungen · ${held.dauer.replace('~', 'etwa ')}${tw && sport.length ? ' · nachmittags' : ''}</p>` : ''}
+      ${tr ? `<p class="tc-meta"><b data-uhr class="num">${fmtDauer(trainingSek(tr))}</b> · ${trainingSaetze(tr).length === 1 ? '1 Satz' : trainingSaetze(tr).length + ' Sätze'}</p>` : held ? `<p class="tc-meta">${planNamen(held).length} Übungen · ${held.dauer.replace('~', 'etwa ')}${alt && tw && sport.length ? ' · nachmittags' : ''}</p>` : ''}
       ${lines.join('')}${extra}
       <div class="held-b">${tr ? `<button class="primary" data-wopen>Training öffnen</button>`
         : held ? `<button class="primary" data-wstart="${held.id}">Training starten</button><button class="glasbtn" data-open="${held.id}">Übungen</button>`
         : `<button class="glasbtn breit" data-wstart="">Freies Training starten</button>`}</div>
     </section>
-    <div class="wstrip">${strip}</div>
-    <h2 class="section"><span>Trainings</span><button class="pwahl ${planOffen ? 'auf' : ''}" id="pwahl" aria-expanded="${planOffen}">${{ mix:'Abwechslung', skill:'Skill-Fokus' }[wpAktiv()] || 'Eigene Mischung'} · ${{ mix:'Gemischt', cali:'Calisthenics', gym:'Gym' }[currentStil()] || 'Eigene Wahl'}${I.chev}</button></h2>
-    ${planOffen ? `<div class="pbox"><div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${km === 'frei' ? '' : `<div class="wstrip">${strip}</div>`}
+    ${km === 'ki' ? `<h2 class="section"><span>Dein KI-Plan</span><button class="pwahl" id="kiBtn">Anpassen${I.chev}</button></h2>` : km === 'frei' ? `<section class="card frei-karte"><h3>Kein Plan? Lass dir einen bauen.</h3><p>Sag der KI deine Ziele. Sie macht daraus deinen Trainingsplan und, wenn du willst, einen Essensplan.</p><button class="xbtn voll" id="kiBtn">KI-Plan erstellen</button></section>` : `<h2 class="section"><span>Trainings</span><button class="pwahl ${planOffen ? 'auf' : ''}" id="pwahl" aria-expanded="${planOffen}">${{ mix:'Abwechslung', skill:'Skill-Fokus' }[wpAktiv()] || 'Eigene Mischung'} · ${{ mix:'Gemischt', cali:'Calisthenics', gym:'Gym' }[currentStil()] || 'Eigene Wahl'}${I.chev}</button></h2>`}
+    ${alt && planOffen ? `<div class="pbox"><div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${{ mix:'Mittwoch Skill (Planche und Front Lever im Wochenwechsel), Freitag Oberkörper, Beintag mit Sprint und Sprung. Die Übungen wechseln jede Woche.', skill:'Zwei Skill-Tage (Planche, Front Lever) und ein Beintag, jede Woche dieselben Übungen.' }[wpAktiv()] || 'Eigene Mischung: unten pro Tag den Plan wählen.'}</p>
     <div class="seg stil">${[['mix','Gemischt'],['cali','Calisthenics'],['gym','Gym']].map(([k,l]) => `<button data-stil="${k}" class="${currentStil() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="info" style="margin:0 2px 12px">${{ mix:'Skills mit Körpergewicht, Kraft mit Geräten.', cali:'Alles mit Körpergewicht, in Stufen.', gym:'Alles an Geräten, trainiert dieselben Muskeln.' }[currentStil()] || 'Eigene Auswahl. Tipp auf ⇄ neben einer Übung zum Wechseln.'}</p></div>` : ''}
     ${WORKOUTS.map(w => workoutHtml(aktiv(w))).join('')}
-    <h2 class="section"><span>Extra-Einheiten</span><span>wenn du Zeit hast</span></h2>
-    <div class="seg xseg">${[['low','Low-Key'],['kurz','Kurz & hart'],['high','High-Key'],['tempo','Schnell']].map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <p class="info" style="margin:0 2px 12px">${{ low: 'Kurz und leicht. Passt auch an Tagen mit Tennis oder Leichtathletik und stört die Erholung nicht.', kurz: 'Eine Muskelgruppe in 15–20 Minuten: wenige Übungen, kurze Pausen, der letzte Satz geht bis zum Versagen.', high: 'Lange, harte Einheiten. Nur mit einem leichten Tag danach. Gespiegelte Plätze folgen deiner Stufe aus dem Wochenplan.', tempo: 'Für mehr Tempo: kurze, volle Läufe mit langen Pausen. Nur ausgeruht, nie müde durchziehen.' }[xModus]}</p>
-    ${(window.EXTRAS || []).filter(w => w.modus === xModus).map(workoutHtml).join('')}
+    ${EXTRAS.length ? `<h2 class="section"><span>Extra-Einheiten</span><span>wenn du Zeit hast</span></h2>
+    <div class="seg xseg">${[['low','Low-Key'],['kurz','Kurz & hart'],['high','High-Key'],['tempo','Schnell']].filter(([k]) => EXTRAS.some(w => w.modus === k)).map(([k,l]) => `<button data-xm="${k}" class="${xModus === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <p class="info" style="margin:0 2px 12px">${{ low: `Kurz und leicht. Passt auch an Tagen mit ${alt ? 'Tennis oder Leichtathletik' : 'anderem Sport'} und stört die Erholung nicht.`, kurz: 'Eine Muskelgruppe in 15–20 Minuten: wenige Übungen, kurze Pausen, der letzte Satz geht bis zum Versagen.', high: 'Lange, harte Einheiten. Nur mit einem leichten Tag danach. Gespiegelte Plätze folgen deiner Stufe aus dem Wochenplan.', tempo: 'Für mehr Tempo: kurze, volle Läufe mit langen Pausen. Nur ausgeruht, nie müde durchziehen.' }[xModus]}</p>
+    ${(window.EXTRAS || []).filter(w => w.modus === xModus).map(workoutHtml).join('')}` : ''}
     <h2 class="section"><span>So steigerst du dich</span></h2>
     <section class="card rules">
-      <p><b>Stufe geschafft → nächste Stufe.</b> Schaffst du in allen Sätzen das obere Ziel (z. B. 4 × 10 Pseudo-Planche-Liegestütze), steht beim nächsten Training automatisch die nächste Stufe im Plan. Die Grenzen folgen gängigen Calisthenics-Plänen: 3 × 8 bis 3 × 12 Wiederholungen oder 10 bis 30 s Halten.</p>
+      <p><b>Stufe geschafft → nächste Stufe.</b> Schaffst du in allen Sätzen das obere Ziel (z. B. ${alt ? '4 × 10 Pseudo-Planche-Liegestütze' : '3 × 12 Liegestütze'}), steht beim nächsten Training automatisch die nächste Stufe im Plan. Die Grenzen folgen gängigen Calisthenics-Plänen: 3 × 8 bis 3 × 12 Wiederholungen oder 10 bis 30 s Halten.</p>
       <p><b>Gewichte: erst Wiederholungen, dann Kilo.</b> Arbeite dich bis ans obere Ende hoch, dann schlägt die App beim nächsten Mal +2,5 kg vor (Kurzhanteln +2 kg, große Beinübungen +5 kg) und du fängst wieder unten an.</p>
       <p><b>Neue Stufe zu schwer?</b> Über ⇄ zurückwechseln. Schaffst du die untere Grenze nicht, ist die alte Stufe noch die richtige.</p>
+      ${alt ? '' : '<p><b>Schmerz ist ein Stopp.</b> Muskelbrennen gehört dazu, stechender Schmerz nicht. Dann hör mit der Übung auf und tausch sie über ⇄.</p>'}
       <p><b>Saubere Form vor längeren Halten.</b> Ein Halt zählt nur mit gestreckten Armen und geradem Körper.</p>
-      <p><b>Leichtathletik geht vor.</b> Fühlen sich die Beine vor einem Wettkampf schwer an, lass Tag C ausfallen oder mach nur die Hälfte der Sätze.</p>
+      ${alt ? '<p><b>Leichtathletik geht vor.</b> Fühlen sich die Beine vor einem Wettkampf schwer an, lass Tag C ausfallen oder mach nur die Hälfte der Sätze.</p>' : ''}
     </section>`;
 
-  document.getElementById('pwahl').onclick = () => { planOffen = !planOffen; renderPlan();
+  const kb = document.getElementById('kiBtn'); if(kb) kb.onclick = km === 'ki' ? openProfil : () => openStart(false);
+  const pw = document.getElementById('pwahl'); if(pw) pw.onclick = () => { planOffen = !planOffen; renderPlan();
     const pb = app.querySelector('.pbox'); if(pb && bewegt()) pb.animate([{ opacity:0, transform:'translateY(-10px)' }, { opacity:1, transform:'none' }], { duration:300, easing:KURVE }); };
   app.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
     const id = b.dataset.toggle, vorher = b.closest('.wk').getBoundingClientRect().top;
@@ -1430,13 +1446,13 @@ function workoutHtml(w){
   const pflicht = w.slots.filter(s => !s.optional);
   const done = pflicht.filter(s => setsToday(chosen(s).name).length).length;
   const xOn = w.modus && extraHeute() === w;
-  const when = w.modus ? MODUS_NAME[w.modus] + (xOn ? ' · <span class="up">heute dabei</span>' : '') : TAGE_LANG[d] + ((WOCHE[d] || []).length ? ' nachmittags' : '');
+  const when = w.modus ? MODUS_NAME[w.modus] + (xOn ? ' · <span class="up">heute dabei</span>' : '') : TAGE_LANG[d] + (!w.ki && (WOCHE[d] || []).length ? ' nachmittags' : '');
   const cChoice = basis === 'C' ? `
     <div class="seg"><button data-ctag="6" class="${d === 6 ? 'on' : ''}">Sa nachmittags</button><button data-ctag="0" class="${d === 0 ? 'on' : ''}">Sonntag</button></div>
     <p class="wk-note">${d === 6 ? 'Harte Tage bündeln: Leichtathletik und Beine am selben Tag, dann ist <b>Sonntag ganz frei</b>.' : 'Dann bleibt Samstagnachmittag frei, aber es gibt <b>keinen ganzen Ruhetag</b>. Montag ist Tennis.'}</p>` : '';
   return `<section class="card wk ${isOpen ? 'open' : ''}" id="wk-${w.id}">
     <button class="wk-head" data-toggle="${w.id}">
-      <span class="wk-tag ${w.modus || ''}">${basis}${w.basis ? '<i class="vdot"></i>' : ''}</span>
+      <span class="wk-tag ${w.modus || ''}">${w.ki ? WORKOUTS.indexOf(w) + 1 : basis}${w.basis ? '<i class="vdot"></i>' : ''}</span>
       <div><h3>${w.name}</h3><p class="meta">${when} · ${w.dauer}${done ? ` · <span class="up">${done}/${pflicht.length} heute</span>` : ''}</p></div>
       <span class="chev">${I.chev}</span>
     </button>
@@ -1459,7 +1475,7 @@ function slotHtml(slot, i){
     <button class="slot-main" data-log="${esc(o.name)}">
       <span class="slot-n ${ok ? 'ok' : ''}">${ok ? I.check : i + 1}</span>
       <div style="min-width:0"><p class="slot-t">${slot.titel}${slot.optional ? ' · optional' : ''}<span class="tag ${o.art}">${o.art === 'gym' ? 'Gym' : 'Cali'}</span></p><p class="slot-name">${esc(o.name)}</p>
-        <p class="slot-ziel">${zielText(o)} · Pause ${ms.pause}${slot.wie ? ` · <span class="wie">${slot.id[0] === 'X' ? 'deine Stufe' : 'Stufe wie ' + slot.wie}</span>` : ''}${slot.rot ? ' · <span class="wie">wechselt</span>' : ''}</p>${ready ? `<span class="ready">${esc(ready)}</span>` : hint}</div>
+        <p class="slot-ziel">${zielText(o)} · Pause ${ms.pause}${slot.wie ? ` · <span class="wie">${slot.id[0] === 'X' ? 'deine Stufe' : 'Stufe wie ' + slot.wie}</span>` : ''}${slot.rot ? ' · <span class="wie">wechselt</span>' : ''}</p>${slot.grund && o.name === slot.std ? `<p class="slot-grund">${esc(slot.grund)}</p>` : ''}${ready ? `<span class="ready">${esc(ready)}</span>` : hint}</div>
       <span class="slot-cnt num">${n ? `${n}/${o.s}` : ''}</span>
     </button>
     <button class="swap" data-swap="${slot.id}" aria-label="Übung wechseln">${I.swap}</button>
@@ -1485,12 +1501,15 @@ function openSwap(slotId){
     return list.length ? `<h3 class="optgroup"><span class="tag ${art}">${art === 'gym' ? 'Gym' : 'Cali'}</span>${title}</h3><p class="info" style="margin:0 2px 10px">${sub}</p>${list.map(([o, i]) => card(o, i)).join('')}` : '';
   };
   openSheet(`<div class="sheet-head"><div><h2>${slot.titel}</h2><p>${slot.rot ? 'Wechselt jede Woche · deine Wahl gilt für diese Woche' : 'Wähl, was du heute machst'}</p></div><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
+    ${slot.ki ? `<h3 class="optgroup">Wie war ${esc(cur.name)}?</h3><div class="ki-rueck"><button class="xbtn" data-kf="leicht">Zu leicht</button><button class="xbtn" data-kf="schwer">Zu schwer</button><button class="xbtn" data-kf="nie">Mag ich nicht</button></div>` : ''}
     ${group('cali', 'Calisthenics', 'Mit Körpergewicht, von leicht nach schwer. Nimm die Stufe, bei der du das Ziel knapp schaffst.')}
-    ${group('gym', 'Im Gym mit Geräten', 'Trainiert dieselben Muskeln mit Gewicht. Baut Kraft für den Skill auf, auch wenn der Halt noch nicht klappt.')}`);
+    ${group('gym', 'Im Gym mit Geräten', slot.ki ? 'Trainiert dieselben Muskeln mit Gewicht.' : 'Trainiert dieselben Muskeln mit Gewicht. Baut Kraft für den Skill auf, auch wenn der Halt noch nicht klappt.')}`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
   sheet.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
-    waehle(slot, slot.optionen[+b.dataset.pick].name); closeSheet(); render();
+    const neu = slot.optionen[+b.dataset.pick].name; if(slot.ki && neu !== cur.name){ kiGelernt(cur.name, -.2); kiGelernt(neu, .3); }
+    waehle(slot, neu); closeSheet(); render();
   });
+  sheet.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => kiFeedback(slot.id, b.dataset.kf));
 }
 
 /* ---------- Übungsliste ---------- */
@@ -2432,24 +2451,28 @@ function zeigeAbschluss(rec, sets, spaet){
 function openMenu(){
   openSheet(`<div class="sheet-head"><h2>Einstellungen</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
     <div class="menu">
+      <button id="kiBtnM">Profil und KI<small>${db.ki?.profil ? 'Ziele, Plan und was die KI gelernt hat' : 'Persönlichen Trainings- und Essensplan bauen lassen'}</small></button>
       <button id="uhrBtn">Amazfit-Uhr<small>${uhr ? 'Gekoppelt · Code ' + uhrCodeZeigen(uhr.code) : 'Training an die Uhr schicken, Sätze von der Uhr übernehmen'}</small></button>
       <button id="bewBtn">Bewegung: ${{ auto:'Automatisch', an:'An', aus:'Aus' }[bewWahl()]}<small>${{ auto:'Folgt der Einstellung deines Geräts', an:'Alle Animationen und die Glutwelle laufen', aus:'Keine Animationen' }[bewWahl()]} · tippen zum Ändern</small></button>
       <button id="tonBtn">Töne: ${tonAn() ? 'An' : 'Aus'}<small>Hantel, Ringglocke, Einzählen und Jubel · tippen zum Ändern</small></button>
-      <button id="ansBtn">Ansagen: ${ansagenAn() ? 'An' : 'Aus'}<small>${tonAn() ? 'Der Trainer zählt ein und treibt dich an · tippen zum Ändern' : 'Dafür müssen die Töne an sein'}</small></button>
+      <button id="ansBtn">Ansagen: ${tonAn() ? { hart:'Hart', mot:'Motivierend', aus:'Aus' }[ansagenArt()] : 'Aus'}<small>${tonAn() ? { hart:'Mit derben Sprüchen', mot:'Zählt ein und spornt an, ohne Beleidigungen', aus:'Kein Trainer' }[ansagenArt()] + ' · tippen zum Ändern' : 'Dafür müssen die Töne an sein'}</small></button>
+      <button id="ytBtn">YouTube-Videos: ${ytOk() ? 'Erlaubt' : 'Aus'}<small>${ytOk() ? 'Vorschaubilder und Videos kommen von YouTube · tippen zum Ausschalten' : 'Erst beim Erlauben wird etwas von YouTube geladen'}</small></button>
       <button id="exp">Sichern<small>Alle Sätze und deine Planwahl als Datei speichern</small></button>
       <button id="imp">Wiederherstellen<small>Eine gesicherte Datei laden</small></button>
       <button id="wipe" class="danger">Alles löschen<small>Entfernt deinen Verlauf und alle Sätze. Eigene Übungen bleiben.</small></button>
     </div>
-    <p class="info" style="text-align:center;margin-top:16px">${uhr ? 'Dein heutiges Training wird mit der Uhr abgeglichen, sonst bleibt alles auf diesem Gerät.' : 'Deine Daten bleiben auf diesem Gerät.'}</p>`);
+    <p class="info" style="text-align:center;margin-top:16px">${uhr ? 'Dein heutiges Training wird mit der Uhr abgeglichen, sonst bleibt alles auf diesem Gerät.' : 'Deine Daten bleiben auf diesem Gerät.'}<br><a href="datenschutz.html">Datenschutz</a></p>`);
   document.getElementById('closeBtn').onclick = () => closeSheet();
   document.getElementById('uhrBtn').onclick = openUhr;
   document.getElementById('bewBtn').onclick = () => { bewSetzen({ auto:'an', an:'aus', aus:'auto' }[bewWahl()]); openMenu(); };
   document.getElementById('tonBtn').onclick = () => { tonSetzen(!tonAn()); ton('satz'); openMenu(); };
-  document.getElementById('ansBtn').onclick = () => { const an = !ansagenAn(); if(an) tonSetzen(true); ansagenSetzen(an); if(an) sag('los1'); else still(ansageLaeuft); openMenu(); };
+  document.getElementById('ansBtn').onclick = () => { const neu = !tonAn() ? ansagenArt() === 'aus' ? 'mot' : ansagenArt() : { mot:'hart', hart:'aus', aus:'mot' }[ansagenArt()]; tonSetzen(true); ansagenSetzen(neu); if(neu === 'aus') still(ansageLaeuft); else sag(neu === 'hart' ? 'los1' : 'los5'); openMenu(); };
+  document.getElementById('ytBtn').onclick = () => { localStorage.setItem('satzbuch.youtube', ytOk() ? 'nein' : 'ja'); openMenu(); };
+  document.getElementById('kiBtnM').onclick = openProfil;
   document.getElementById('exp').onclick = exportData;
   document.getElementById('imp').onclick = () => document.getElementById('importFile').click();
   document.getElementById('wipe').onclick = () => {
-    if(confirm('Wirklich alle Übungen und Sätze löschen? Das lässt sich nicht rückgängig machen.')){ db = { ex:{}, sets:[], plan: db.plan, eigene: db.eigene }; save(); closeSheet(); render(); }
+    if(confirm('Wirklich alle Übungen und Sätze löschen? Das lässt sich nicht rückgängig machen.')){ db = { ex:{}, sets:[], plan: db.plan, eigene: db.eigene, ...(db.ki ? { ki: db.ki } : {}) }; save(); closeSheet(); render(); }
   };
 }
 function openExMenu(id){
@@ -2482,7 +2505,7 @@ document.getElementById('importFile').onchange = async e => {
     const d = JSON.parse(await f.text());
     if(!d || typeof d.ex !== 'object' || !Array.isArray(d.sets)) throw 0;
     if(!confirm(`${Object.keys(d.ex).length} Übungen und ${d.sets.length} Sätze laden? Die aktuellen Daten werden ersetzt.`)) return;
-    db = d; save(); eigeneLaden(); closeSheet(); render(); toast('Wiederhergestellt');
+    db = d; save(); planAnwenden(); essenTab(); offen = null; closeSheet(); render(); toast('Wiederhergestellt');
   }catch(_){ toast('Datei passt nicht'); }
 };
 
@@ -2669,8 +2692,9 @@ function trainingAufraeumen(){
   render(); if(rec) setTimeout(() => toast(`Training von ${relDay(dayKey(rec.start))} automatisch beendet`), 400);
 }
 /* Einmal auf den neuen Wochenplan umstellen; danach gilt, was man selbst wählt */
+const neuHier = kiNeuer();
 if(!planCfg().wp) wpSetzen('mix');
-eigeneLaden();
+planAnwenden(); essenTab();
 trainingAufraeumen();
 document.addEventListener('visibilitychange', () => { if(!document.hidden){ trainingAufraeumen(); uhrZeigen(); } });
 render(); auftreten();
@@ -2680,11 +2704,12 @@ if(rest){ if(rest.end > Date.now()) restTick = setInterval(updateTimerUI, 250); 
 updateTimerUI();
 uhrHolen();
 setTimeout(welleLaden, 600);
+if(neuHier) openStart(true); else if(kiModus() === 'ki') setTimeout(() => window.KI.laden(), 1500);
 /* Neue Fassung: beim Öffnen und bei jeder Rückkehr nachsehen, dann einmal neu laden. Nicht mitten im Eintragen, in der Pause oder beim Start. */
 if('serviceWorker' in navigator && location.protocol !== 'file:'){
   const sw = navigator.serviceWorker; let neu = false;
   const hatte = !!sw.controller;
-  const laden = () => { if(neu && !sheetOpen && !rest && !document.querySelector('.startzaehler,.moment,.welle.an')){ neu = false; location.reload(); } };
+  const laden = () => { if(neu && !sheetOpen && !rest && !document.querySelector('.startzaehler,.moment,.welle.an,#start')){ neu = false; location.reload(); } };
   sw.addEventListener('controllerchange', () => { if(hatte){ neu = true; laden(); } });
   sw.register('sw.js', { updateViaCache:'none' }).then(r => {
     document.addEventListener('visibilitychange', () => { if(document.hidden) return; laden(); r.update().catch(() => {}); });

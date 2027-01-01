@@ -10,8 +10,11 @@ const ANSAGEN = {
   los4:'Auf mit dir, du Fettsack! Jetzt wird gekämpft, Mann!', los5:'Aufstehen, Löwe! Zeig, was du drauf hast!', los6:'Pause ist vorbei! Keine Ausreden mehr, beweg deinen Arsch!'
 };
 for(const n of ['3', '2', '1', ...Object.keys(ANSAGEN), 'start', 'rekord', 'stufe', 'ende']) TON['ansage-' + n] = .93;
-const ansagenAn = () => tonAn() && localStorage.getItem('satzbuch.ansagen') !== 'aus';
-const ansagenSetzen = an => localStorage.setItem('satzbuch.ansagen', an ? 'an' : 'aus');
+/* Art der Ansagen: hart (alle Sprüche), mot (nur die ohne Beleidigung), aus. Neue Nutzer starten mit mot, 'an' stammt aus älteren Fassungen. */
+const MILD = ['3', '2', '1', 'los2', 'los3', 'los5', 'start', 'stufe', 'rekord'];
+const ansagenArt = () => { const w = localStorage.getItem('satzbuch.ansagen'); return w === 'an' ? 'hart' : w || (db.ki && !db.ki.alt ? 'mot' : 'hart'); };
+const ansagenAn = () => tonAn() && ansagenArt() !== 'aus';
+const ansagenSetzen = art => { localStorage.setItem('satzbuch.ansagen', art); spruchStapel = []; };
 const tonAn = () => localStorage.getItem('satzbuch.ton') !== 'aus';
 const tonSetzen = an => localStorage.setItem('satzbuch.ton', an ? 'an' : 'aus');
 const tonRoh = {}, tonDa = {};
@@ -64,13 +67,14 @@ function still(...qs){
 /* Trainer spricht: immer nur ein Satz zur Zeit */
 let ansageLaeuft = null;
 function sag(n, vorlauf = 0){
-  if(!ansagenAn()) return null;
+  if(!ansagenAn() || (ansagenArt() === 'mot' && !MILD.includes(n))) return null;
   if(ansageLaeuft) still(ansageLaeuft);
   return ansageLaeuft = ton('ansage-' + n, { vorlauf });
 }
 /* Sprüche nach der Pause: jeder kommt einmal dran, der erste ist Adams Spruch */
 let spruchStapel = [];
 function naechsterSpruch(){
+  if(ansagenArt() === 'mot'){ if(!spruchStapel.length) spruchStapel = ['los5', 'los3', 'los2']; return spruchStapel.shift(); }
   if(!spruchStapel.length){ const r = Object.keys(ANSAGEN).slice(1); for(let i = r.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [r[i], r[j]] = [r[j], r[i]]; } spruchStapel = ['los1', ...r]; }
   return spruchStapel.shift();
 }

@@ -819,6 +819,9 @@ html.bew body.tief #app{transform:scale(.92)}
 <script src="ki/tipps.js"></script>
 <script src="ki/ki.js"></script>
 <script src="ki/technik.js"></script>
+<script src="ki/lebensmittel.js"></script>
+<script src="ki/wissen.js"></script>
+<script src="ki/versteher.js"></script>
 <script src="ki/frag.js"></script>
 <script src="start.js"></script>
 <script src="coach.js"></script>
@@ -1360,6 +1363,7 @@ function renderPlan(){
         : held ? `<button class="primary" data-wstart="${held.id}">Training starten</button><button class="glasbtn" data-open="${held.id}">Übungen</button>`
         : `<button class="glasbtn breit" data-wstart="">Freies Training starten</button>`}</div>
     </section>
+    <button class="card k-check" id="planCheck"><span><b>Technik prüfen</b><small>Film dich, die KI schaut auf deine Ausführung</small></span>${I.next}</button>
     ${km === 'frei' ? '' : `<div class="wstrip">${strip}</div>`}
     ${km === 'ki' ? `<h2 class="section"><span>Dein KI-Plan</span><button class="pwahl" id="kiBtn">Anpassen${I.chev}</button></h2>` : km === 'frei' ? `<section class="card frei-karte"><h3>Kein Plan? Lass dir einen bauen.</h3><p>Sag der KI deine Ziele. Sie macht daraus deinen Trainingsplan und, wenn du willst, einen Essensplan.</p><button class="xbtn voll" id="kiBtn">KI-Plan erstellen</button></section>` : `<h2 class="section"><span>Trainings</span><button class="pwahl ${planOffen ? 'auf' : ''}" id="pwahl" aria-expanded="${planOffen}">${{ mix:'Abwechslung', skill:'Skill-Fokus' }[wpAktiv()] || 'Eigene Mischung'} · ${{ mix:'Gemischt', cali:'Calisthenics', gym:'Gym' }[currentStil()] || 'Eigene Wahl'}${I.chev}</button></h2>`}
     ${alt && planOffen ? `<div class="pbox"><div class="seg wpseg">${[['mix','Abwechslung'],['skill','Skill-Fokus']].map(([k,l]) => `<button data-wp="${k}" class="${wpAktiv() === k ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -1381,6 +1385,7 @@ function renderPlan(){
       ${alt ? '<p><b>Leichtathletik geht vor.</b> Fühlen sich die Beine vor einem Wettkampf schwer an, lass Tag C ausfallen oder mach nur die Hälfte der Sätze.</p>' : ''}
     </section>`;
 
+  document.getElementById('planCheck').onclick = () => openTechnik();
   const kb = document.getElementById('kiBtn'); if(kb) kb.onclick = km === 'ki' ? openProfil : () => openStart(false);
   const pw = document.getElementById('pwahl'); if(pw) pw.onclick = () => { planOffen = !planOffen; renderPlan();
     const pb = app.querySelector('.pbox'); if(pb && bewegt()) pb.animate([{ opacity:0, transform:'translateY(-10px)' }, { opacity:1, transform:'none' }], { duration:300, easing:KURVE }); };

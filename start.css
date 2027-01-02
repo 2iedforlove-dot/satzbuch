@@ -126,3 +126,4 @@ body.in-ki .fab:not(.timing):not(.done){display:none}body.in-ki:not(:has(.fab.ti
 .k-punkt{padding:15px 17px;margin-bottom:10px}.k-punkt h3{font:400 22px/1.15 var(--serif)}.k-punkt.schlecht h3{color:#ffb48c}.k-punkt p{font-size:14.5px;line-height:1.5;margin-top:7px}.k-punkt .k-wo{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
 .k-punkt img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:14px;margin-top:12px;background:#000}
 .k-gut{padding:8px 16px;margin-bottom:10px}.k-gut p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}.k-gut svg{width:16px;height:16px;color:#8fd694}
+.k-quelle{display:block;font-size:12px;color:rgba(245,239,231,.6);margin-top:8px}

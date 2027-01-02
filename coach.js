@@ -33,7 +33,7 @@ function zumEnde(){
 }
 function blase(m, i){
   if(m.ich) return `<div class="k-ich"><p>${esc(m.text)}</p></div>`;
-  return `<div class="k-ki card">${m.absaetze.map(t => `<p>${esc(t)}</p>`).join('')}${(m.knoepfe || []).map((k, j) => `<button class="xbtn" data-knopf="${i}.${j}">${esc(k.text)}</button>`).join('')}</div>`;
+  return `<div class="k-ki card">${m.absaetze.map(t => `<p>${esc(t)}</p>`).join('')}${m.quelle ? `<small class="k-quelle">Quelle: ${esc(m.quelle)}</small>` : ''}${(m.knoepfe || []).map((k, j) => `<button class="xbtn" data-knopf="${i}.${j}">${esc(k.text)}</button>`).join('')}</div>`;
 }
 function renderKi(){
   const letzte = verlauf.at(-1), chips = letzte ? letzte.chips : kiF.CHIPS, tippt = document.getElementById('kText')?.value || '';

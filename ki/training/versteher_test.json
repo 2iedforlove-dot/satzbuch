@@ -1,0 +1,446 @@
+[
+["servus!", "hallo"],
+["griaß di, bist du da?", "hallo"],
+["heyyy guten morgen", "hallo"],
+
+["dankeschön, das hat mir echt geholfen", "danke"],
+["passt merci", "danke"],
+["ur lieb thx", "danke"],
+
+["was hast du eigentlich so drauf?", "koennen"],
+["bei was kannst ma helfen", "koennen"],
+["Bin neu da. Welche Sachen darf ich dich fragen?", "koennen"],
+
+["bist du a echter mensch oder ein programm", "wer"],
+["wer steckt da dahinter", "wer"],
+["Nur so aus Neugier, wie kommst du eigentlich auf deine Antworten?", "wer"],
+
+["hab nur eier, reis und a paprika daheim, was mach ich draus", "rezept"],
+["topfen + haferflocken + banane... idee??", "rezept"],
+["Im Kühlschrank liegen Faschiertes und Zucchini, Nudeln hätt ich auch. Was kann man damit kochen?", "rezept"],
+
+["ich hab so hunger, was soll ich essen", "was_essen"],
+["keine ahnung was ich heut mittag essen soll", "was_essen"],
+["gib ma an vorschlag fürs abendessen", "was_essen"],
+
+["ist hüttenkäse eigentlich gut für mich?", "lebensmittel"],
+["was is besser reis oder erdäpfel", "lebensmittel"],
+["wos steckt in ana avocado drin", "lebensmittel"],
+
+["Macht es wirklich so einen großen Unterschied was ich esse, wenn ich eh brav trainiere?", "essen_wichtig"],
+["wie wichtig is essen fürn muskelaufbau überhaupt", "essen_wichtig"],
+["reicht training allein oder muss ich auch auf die ernährung schauen", "essen_wichtig"],
+
+["wieviel protein brauch ich am tag bei 65 kilo", "eiweiss"],
+["wo is viel eiweis drin", "eiweiss"],
+["Ich glaub ich krieg zu wenig Protein zam. Welche normalen Sachen haben da am meisten?", "eiweiss"],
+
+["wie krieg ich den speck am bauch weg", "abnehmen"],
+["will bis zum sommer 5 kilo runter", "abnehmen"],
+["wieviele kalorien darf ich wenn ich dünner werden will", "abnehmen"],
+
+["ich bin voll dünn und will mehr draufkriegen", "zunehmen"],
+["wie nehm ich gewicht zu??", "zunehmen"],
+["Egal wie viel ich futter, die Waage geht nicht rauf. Was tun?", "zunehmen"],
+
+["bringt kreatin wirklich was", "kreatin"],
+["creatin wie viel gramm", "kreatin"],
+["muss man bei kreatin a ladephase machen oder ned", "kreatin"],
+
+["brauch ich a proteinshake?", "supplemente"],
+["is pre workout booster schädlich", "supplemente"],
+["Mein Freund schluckt lauter Pulver und Tabletten. Brauch ich das auch?", "supplemente"],
+
+["was passiert wenn man testo spritzt", "doping"],
+["sind sarms gefährlich", "doping"],
+["einer im gym hat ma anabolika angeboten, soll ich?", "doping"],
+
+["wie viel wasser am tag", "trinken"],
+["trink i zu wenig wenn ich nur 1 liter schaff?", "trinken"],
+["was soll ich während dem training am besten im flascherl haben", "trinken"],
+
+["wie viele stunden pennen brauch ich damit die muskeln wachsen", "schlaf"],
+["bin den ganzen tag so müd", "schlaf"],
+["Ich geh meistens erst um 1 ins Bett und steh um 6 auf, ist das schlimm fürs Training?", "schlaf"],
+
+["meine beine tun seit gestern so weh vom training", "muskelkater"],
+["darf ich mit muskelkater nochmal trainieren", "muskelkater"],
+["muskelkata was hilft", "muskelkater"],
+
+["wie wärm ich mich richtig auf", "aufwaermen"],
+["muss ich vorm bankdrücken echt aufwärmsätze machen", "aufwaermen"],
+["reichen 5 min radl bevor ich anfang?", "aufwaermen"],
+
+["wie lang soll ich zwischen den sätzen warten", "satzpause"],
+["pause zw sets?", "satzpause"],
+["Ich hock oft ewig am Handy bevor ich den nächsten Satz mach. Wie viele Minuten wären eigentlich gut?", "satzpause"],
+
+["wie oft pro woche soll ich ins gym", "haeufigkeit"],
+["is jeden tag trainieren zu viel", "haeufigkeit"],
+["reicht 2x die woche?", "haeufigkeit"],
+
+["bin 14, darf ich schon gewichte heben", "jugend"],
+["bleib ich klein wenn ich so früh mit hanteln anfang?", "jugend"],
+["Meine Mama sagt Krafttraining ist schlecht für die Wachstumsfugen, stimmt das?", "jugend"],
+
+["ich häng seit wochen bei 40 kg fest", "steigern"],
+["wann soll ich mehr scheiben drauf tun", "steigern"],
+["nix geht mehr weiter beim kniebeugen, immer das gleiche gewicht", "steigern"],
+
+["hab schnupfen, kann ich trotzdem ins gym?", "krank"],
+["fieber und training geht das", "krank"],
+["Bin seit 3 Tagen verkühlt mit Halsweh. Wann darf ich wieder trainieren?", "krank"],
+
+["was steht heute an", "heute"],
+["welcher trainingstag is heut bei mir", "heute"],
+["zeig ma meine übungen für heute laut plan", "heute"],
+
+["und was sagst zu meinem video, was mach ich falsch", "ergebnis"],
+["hab mich grad beim kreuzheben gefilmt und du hast es ausgewertet. was soll ich jetzt besser machen?", "ergebnis"],
+["was war bei meiner aufnahme nicht gut", "ergebnis"],
+
+["kannst du dir anschaun ob ich die kniebeuge richtig mach wenn ich mich filme", "video"],
+["kann ich dir a video schicken?", "video"],
+["Gibts eine Möglichkeit, dass du per Kamera meine Form checkst?", "video"],
+
+["wie geht kreuzheben richtig", "technik"],
+["wo müssen die ellbogen beim bankdrücken hin", "technik"],
+["erklär ma wie ich an ausfallschritt sauber mach", "technik"],
+
+["was kann ich statt kniebeugen machen", "ersatz"],
+["die beinpresse is immer besetzt, alternative?", "ersatz"],
+["Dips tun mir in der Schulter weh, welche andere Übung trainiert dasselbe?", "ersatz"],
+
+["für was braucht der körper kohlenhydrate überhaupt", "kohlenhydrate"],
+["gute carbs?", "kohlenhydrate"],
+["sind kohlehydrate eh wichtig wenn ich muskeln will", "kohlenhydrate"],
+
+["is fett im essen ungesund", "fett"],
+["welche fette sind die guten", "fett"],
+["Ich lass immer alles Fettige weg, ist das gscheit?", "fett"],
+
+["was sind ballaststoffe", "ballaststoffe"],
+["ich kann so schlecht aufs klo, was soll ich essen damit die verdauung geht", "ballaststoffe"],
+["wieviel balaststoffe braucht man", "ballaststoffe"],
+
+["welche vitamine brauch ich eigentlich", "vitamine"],
+["krieg ich eh genug vitamine übers normale essen?", "vitamine"],
+["wofür is vitamin c gut", "vitamine"],
+
+["soll ich im winter vitamin d nehmen", "vitamind"],
+["wie lang muss ich in die sonne wegen vit d", "vitamind"],
+["bin nur drin und seh kaum tageslicht, fehlt mir da was", "vitamind"],
+
+["Der Arzt hat gesagt mein Eisenwert ist niedrig. Was soll ich essen?", "eisen"],
+["wo is eisen drin", "eisen"],
+["eisenmangel und sport??", "eisen"],
+
+["was is gut für starke knochen", "calcium"],
+["wieviel kalzium brauch ich", "calcium"],
+["wo krieg ich calcium her außer aus joghurt und so", "calcium"],
+
+["in der nacht zieht sich mir dauernd die wade zam", "kraempfe"],
+["hilft magnesium gegen krampf", "kraempfe"],
+["beim fußball krieg ich immer wadenkrämpfe", "kraempfe"],
+
+["kann man ohne fleisch und milch auch muskeln aufbauen", "vegan"],
+["bin vegetarier, muss ich als sportler auf was aufpassen", "vegan"],
+["brauch ich b12 tabletten wenn ich vegan leb", "vegan"],
+
+["ist es schlimm wenn ich nicht frühstück", "fruehstueck"],
+["in da früh bring i nix runter", "fruehstueck"],
+["Ich lass das Frühstück immer aus und geh direkt in die Schule, passt das?", "fruehstueck"],
+
+["was soll ich vorm gym essen", "vor_training"],
+["wie lang vor dem training soll die letzte mahlzeit sein", "vor_training"],
+["in einer stunde geh ich trainieren, no schnell was snacken?", "vor_training"],
+
+["was ess ich nachm training am besten", "nach_training"],
+["muss ich gleich nach dem sport a shake trinken oder hat das zeit mit dem essen", "nach_training"],
+["grad fertig mitm training, was jetzt futtern", "nach_training"],
+
+["was kann ich mir als jause für die schule mitnehmen", "jause"],
+["ideen für die große pause?", "jause"],
+["Ich kauf mir jeden Tag beim Billa a Leberkassemmel in der Pause, was wär besser zum Mitnehmen?", "jause"],
+
+["darf ich schoki essen wenn ich trainier", "suesses"],
+["sind gummibärli eh so schlimm", "suesses"],
+["ich ess jeden abend a halbe tafel milka, is das ein problem?", "suesses"],
+
+["is a döner nach der schule ok", "fastfood"],
+["mäci wie oft darf man", "fastfood"],
+["Wir gehen heute zum Burger King, was nimmt man da am besten wenn man auf die Figur schaut?", "fastfood"],
+
+["wieviel kaffee darf ich mit 16", "kaffee"],
+["is koffein vorm training gut", "kaffee"],
+["trink jeden tag 2 häferl kaffee, schlecht?", "kaffee"],
+
+["ist cola wirklich so ungesund", "softdrinks"],
+["zählt apfelsaft als gesund", "softdrinks"],
+["ich trink nur eistee und almdudler, schlimm?", "softdrinks"],
+
+["soll ich jeden tag milch trinken für die muskeln", "milch"],
+["sind milchprodukte ungesund", "milch"],
+["macht milch pickel?", "milch"],
+
+["wie viele eier am tag sind ok", "eier"],
+["darf ich 5 eier essen oder is das zu viel fürs cholesterin", "eier"],
+["eier jeden tag schlecht??", "eier"],
+
+["wieviel obst und gemüse soll man am tag essen", "obst_gemuese"],
+["reicht a apfel am tag", "obst_gemuese"],
+["was heißt 5 am tag genau", "obst_gemuese"],
+
+["is vollkornbrot echt besser als semmeln", "vollkorn"],
+["vollkorn nudeln oder normale?", "vollkorn"],
+["macht weißes mehl was aus oder soll ich lieber das dunkle nehmen", "vollkorn"],
+
+["sind nüsse gut oder machen die dick", "nuesse"],
+["wieviel walnüsse am tag", "nuesse"],
+["erdnüsse, mandeln, cashews... taugt das als snack für sportler?", "nuesse"],
+
+["sind linsen gut für muskeln", "huelsenfruechte"],
+["von bohnen bläht es mich so, soll ich die trotzdem essen", "huelsenfruechte"],
+["was bringen kichererbsen", "huelsenfruechte"],
+
+["wie oft in der woche fleisch is ok", "fleisch"],
+["is extrawurst ungesund", "fleisch"],
+["Bei uns gibts fast jeden Tag Schnitzel oder Würstel. Ist das zu viel?", "fleisch"],
+
+["wie oft soll man fisch essen", "fisch"],
+["is thunfisch aus der dose jeden tag ok", "fisch"],
+["ich mag keinen fisch, verpass ich da was?", "fisch"],
+
+["wie viel salz am tag", "salz"],
+["ist zu salzig essen ungesund", "salz"],
+["Ich salz immer extra nach, meine Oma schimpft. Ist das wirklich schlecht?", "salz"],
+
+["wieviel zucker am tag is zu viel", "zucker"],
+["is fruchtzucker auch schlecht", "zucker"],
+["wie viel würfelzucker darf man so maximal am tag", "zucker"],
+
+["ich hab am abend immer so an gusto auf süßes", "heisshunger"],
+["was tun gegen fressattacken", "heisshunger"],
+["Nach der Schule könnt ich den ganzen Schrank leer essen, vor allem Süßes. Wie stopp ich das?", "heisshunger"],
+
+["darf man nach 18 uhr noch was essen", "abends"],
+["machen nudeln am abend dick", "abends"],
+["ich ess oft erst um 22 uhr, is das schlecht", "abends"],
+
+["brauch ich isostar beim training", "isodrinks"],
+["sind iso drinks besser als wasser", "isodrinks"],
+["powerade ja oder nein", "isodrinks"],
+
+["beim laufen krieg ich immer seitenstechen", "magen"],
+["mir is beim beintraining schlecht geworden", "magen"],
+["nachm essen is ma oft übel und der bauch drückt", "magen"],
+
+["kann ich vor der schule mit leerem magen trainieren", "nuechtern"],
+["nüchtern trainieren gut zum fett verbrennen?", "nuechtern"],
+["wenn i in da früh ohne was im bauch ins gym geh, verlier ich dann muskeln", "nuechtern"],
+
+["3 große oder 6 kleine mahlzeiten was is besser", "mahlzeiten"],
+["wie oft am tag soll ich essen", "mahlzeiten"],
+["muss ich alle 3 stunden was essen für muskelaufbau", "mahlzeiten"],
+
+["hab kaum taschengeld, wie ess ich trotzdem gscheit", "guenstig"],
+["billige proteinreiche sachen beim hofer?", "guenstig"],
+["gesunde ernährung is so teuer, gehts auch mit wenig geld", "guenstig"],
+
+["ist cola zero besser", "light"],
+["sind süßstoffe schädlich", "light"],
+["bringen light joghurts was oder is das a schmäh", "light"],
+
+["ist tiefkühlgemüse genauso gut wie frisches", "tiefkuehl"],
+["dosen mais ok?", "tiefkuehl"],
+["Wir haben fast nur Gemüse aus der Gefriertruhe, sind da noch Vitamine drin?", "tiefkuehl"],
+
+["sind smoothies gesund", "smoothie"],
+["kann ich obst einfach im mixer trinken statt essen", "smoothie"],
+["is a gekaufter smoothie vom spar eh gut", "smoothie"],
+
+["brauch ich chia samen und goji beeren", "superfood"],
+["bringt a detox kur was", "superfood"],
+["muss man den körper mal entschlacken?", "superfood"],
+
+["was heißt eigentlich gesund essen", "gesund_essen"],
+["wie schaut a ausgewogener teller aus", "gesund_essen"],
+["Ich will mich endlich gscheit ernähren, wo fang ich an, was gehört da alles dazu?", "gesund_essen"],
+
+["ich hasse gemüse, was soll ich tun", "gemuese_mag_nicht"],
+["mir schmeckt kein obst", "gemuese_mag_nicht"],
+["brokkoli und co krieg ich einfach ned runter, gibts an trick", "gemuese_mag_nicht"],
+
+["ess ich am pausentag weniger?", "ruhetag_essen"],
+["brauch ich an tagen ohne training auch so viel protein und essen", "ruhetag_essen"],
+["heut is kein gym, soll ich dann anders essen als sonst", "ruhetag_essen"],
+
+["wann sieht man endlich was vom training", "muskel_dauer"],
+["wie viele monate bis ich a bissl bizeps hab", "muskel_dauer"],
+["trainier seit 3 wochen und im spiegel is nix, normal?", "muskel_dauer"],
+
+["wie viele wdh pro satz", "wiederholungen"],
+["lieber 5 mal schwer oder 15 mal leicht", "wiederholungen"],
+["8 oder 12 reps für masse?", "wiederholungen"],
+
+["soll ich jeden satz bis gar nix mehr geht machen", "versagen"],
+["bis zum muskelversagen ja/nein", "versagen"],
+["Wie viele Wiederholungen soll ich noch im Tank haben, oder ballert man immer bis zum Ende?", "versagen"],
+
+["verlier ich muskeln wenn ich auch joggen geh", "cardio_kraft"],
+["cardio nach dem krafttraining oder lieber an an extra tag", "cardio_kraft"],
+["ich spiel 3x fußball und will pumpen, beißt sich das?", "cardio_kraft"],
+
+["soll ich vor dem training stretchen", "dehnen"],
+["wie lang hält man a dehnung", "dehnen"],
+["bringt dehnen was gegen verletzungen oder is das wurscht", "dehnen"],
+
+["was mach ich nach dem training zum runterkommen", "cooldown"],
+["braucht man a cool down?", "cooldown"],
+["kann ich nach dem letzten satz einfach heimgehen oder soll i noch auslaufen", "cooldown"],
+
+["wie krieg ich a sixpack", "bauch"],
+["jeden tag sit ups gut?", "bauch"],
+["welche übungen für die bauchmuskeln", "bauch"],
+
+["wann is besser trainieren, in da früh oder am abend", "tageszeit"],
+["ist spät abends ins gym schlecht", "tageszeit"],
+["Ich kann nur vor der Arbeit um 6. Baut man da weniger auf als nachmittags?", "tageszeit"],
+
+["soll ich auch mal a lockere woche machen", "deload"],
+["was is a deload", "deload"],
+["trainier seit 3 monaten ohne pause, brauch ich mal a woche mit weniger gewicht?", "deload"],
+
+["lieber sauber oder schwer", "technik_zuerst"],
+["darf die form a bissl schlechter sein wenn dafür mehr kg gehen", "technik_zuerst"],
+["Als Anfänger erst die Bewegung lernen oder gleich ordentlich draufpacken?", "technik_zuerst"],
+
+["ich drück allein auf der bank, was wenn ich die stange ned mehr hochkrieg", "sicherheit"],
+["brauch ich an spotter", "sicherheit"],
+["wie verletz ich mich nicht beim heben", "sicherheit"],
+
+["schau ich aus wie ein kerl wenn ich als mädl gewichte stemm", "frauen"],
+["krafttraining für mädchen sinnvoll?", "frauen"],
+["ich will nicht so breit werden wie die bodybuilderinnen", "frauen"],
+
+["kann ich trainieren wenn ich meine tage hab", "periode"],
+["regelschmerzen und gym?", "periode"],
+["Während meiner Periode bin ich voll schwach, soll ich da aussetzen?", "periode"],
+
+["es hat 35 grad, soll ich trotzdem trainieren", "hitze"],
+["sport bei der hitze gefährlich?", "hitze"],
+["im sommer is unser gym wie a sauna, auf was muss ich schauen", "hitze"],
+
+["ich hab null bock aufs training", "motivation"],
+["wie bleib ich dran", "motivation"],
+["Ich fang immer motiviert an und nach zwei Wochen lass ichs wieder. Was hilft?", "motivation"],
+
+["wie werd ich schneller beim laufen auf 100m", "sprint"],
+["bin beim fußball immer der langsamste, was tun", "sprint"],
+["antritt verbessern übungen", "sprint"],
+
+["wie kann ich höher hupfen", "sprungkraft"],
+["will endlich an den basketballkorb kommen", "sprungkraft"],
+["mehr sprunghöhe fürs volleyball", "sprungkraft"],
+
+["ich schnauf schon nach 2 stiegen, wie krieg ich bessere kondi", "ausdauer"],
+["will 5 km durchlaufen können", "ausdauer"],
+["kondition aufbauen wie", "ausdauer"],
+
+["ich schaff keinen einzigen klimmzug", "klimmzug"],
+["wie komm ich zu meinem ersten pull up", "klimmzug"],
+["häng an der stange wie a sack und kann mich ned raufziehen, was üben?", "klimmzug"],
+
+["ich schaff nur 8 liegestütz, wie werden es mehr", "liegestuetz"],
+["pushups steigern??", "liegestuetz"],
+["Wir haben in Turnen bald den Liegestütztest, wie schaff ich da 30?", "liegestuetz"],
+
+["ich bin steif wie a brett, komm ned mal zu die zehen", "beweglich"],
+["wie werd ich gelenkiger", "beweglich"],
+["spagat lernen geht das noch", "beweglich"],
+
+["geh morgen das erste mal ins fitnessstudio und bin voll nervös", "gym_anfang"],
+["hab angst dass mich alle anschaun im gym weil ich nix kann", "gym_anfang"],
+["anfänger, erster besuch im studio, was erwartet mich", "gym_anfang"],
+
+["geräte oder hanteln was is besser", "maschinen"],
+["bringen maschinen genauso viel wie freie gewichte", "maschinen"],
+["soll ich als anfänger an der multipresse bleiben oder die langhantel nehmen", "maschinen"],
+
+["kann ich auch zuhaus ohne alles trainieren", "daheim"],
+["workout fürs zimmer ohne hanteln", "daheim"],
+["Gym kann ich mir nicht leisten. Geht auch was nur mit dem eigenen Körpergewicht in der Wohnung?", "daheim"],
+
+["wann ein und ausatmen beim drücken", "atmen"],
+["ich halt immer die luft an beim heben, is das falsch", "atmen"],
+["atmung bei kniebeugen", "atmen"],
+
+["woher weiß ich ob ich besser werd", "fortschritt"],
+["soll ich mich jeden tag wiegen und fotos machen um zu sehen ob sich was tut", "fortschritt"],
+["wie kann ich tracken ob das training was bringt", "fortschritt"],
+
+["mit welcher übung fang ich an", "reihenfolge"],
+["zuerst bizeps oder rücken?", "reihenfolge"],
+["Ist es egal in welcher Abfolge ich die Sachen im Plan mach?", "reihenfolge"],
+
+["wie viel speicher braucht das spiel", "nichts"],
+["kannst ma die mathe hausübung machen", "nichts"],
+["wie wird das wetter morgen in graz", "nichts"],
+["lust auf a runde valorant?", "nichts"],
+["sing mir was vor", "nichts"],
+["sie hat mich auf snapchat blockiert was soll ich schreiben", "nichts"],
+["asdfghjkl", "nichts"],
+["jjjjjj", "nichts"],
+["was is 17 mal 23", "nichts"],
+["schreib mir an aufsatz über die französische revolution", "nichts"],
+["wie spät is es", "nichts"],
+["erzähl an witz", "nichts"],
+["wer hat gestern gewonnen, rapid oder sturm", "nichts"],
+["mein handy akku is so schnell leer", "nichts"],
+["wie lade ich ein update runter", "nichts"],
+["was heißt apple auf französisch", "nichts"],
+["wie trainiere ich meinen hund dass er sitz macht", "nichts"],
+["wie viele kalorien hat mein minecraft charakter lol", "nichts"],
+["welche masse hat der jupiter", "nichts"],
+["wie berechnet man die kraft wenn masse und beschleunigung gegeben sind", "nichts"],
+["mein pc braucht mehr gewicht auf der grafik... welche karte soll ich kaufen", "nichts"],
+["wie bau ich in fortnite schneller", "nichts"],
+["bester song fürs autofahren", "nichts"],
+["ich bin verliebt und weiß nicht was ich machen soll", "nichts"],
+["meine eltern streiten dauernd", "nichts"],
+["wann fangen die semesterferien an", "nichts"],
+["wie funktioniert ein verbrennungsmotor", "nichts"],
+["erklär mir den satz des pythagoras", "nichts"],
+["kannst du mir 20 euro leihen", "nichts"],
+["was soll ich heute anziehen", "nichts"],
+["welcher film läuft grad im kino", "nichts"],
+["ja eh", "nichts"],
+["hmmm", "nichts"],
+["lol ok", "nichts"],
+["ich hab meine katze eisen genannt, cool oder", "nichts"],
+["wie sattel ich a pferd", "nichts"],
+["wie krieg ich fettflecken aus dem leiberl", "nichts"],
+["wo kann ich mein fahrrad reparieren lassen", "nichts"],
+["programmier mir a website", "nichts"],
+["pause oder weiter, was meinst du zur serie auf netflix", "nichts"],
+["wie heißt die hauptstadt von australien", "nichts"],
+["mein lehrer is so unfair", "nichts"],
+["übersetz mir das auf englisch: ich komme später", "nichts"],
+["wie viel kostet a ps5", "nichts"],
+["kann ich mit 15 schon moped fahren", "nichts"],
+["wie dehnt sich metall bei wärme aus, brauch das für physik", "nichts"],
+["welches salz entsteht wenn säure und base reagieren, chemie test morgen", "nichts"],
+["zockst du auch", "nichts"],
+["wie werd ich reich", "nichts"],
+["was hältst du von der wahl", "nichts"],
+["mir is fad", "nichts"],
+["wie krieg ich mehr follower auf tiktok", "nichts"],
+["wann kommt der 38er bus", "nichts"],
+["hilf mir bei der bewerbung fürs ferialpraktikum", "nichts"],
+["wie lange muss man nudelholz trocknen bevor mans lackiert", "nichts"],
+["was reimt sich auf hantel... für a geburtstagsgedicht", "nichts"],
+["wie steigere ich meine noten in deutsch", "nichts"],
+["qwertz 123 test test", "nichts"],
+["welche gitarre für anfänger", "nichts"],
+["mein wlan spinnt schon wieder", "nichts"]
+]

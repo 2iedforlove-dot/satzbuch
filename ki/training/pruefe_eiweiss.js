@@ -1,0 +1,22 @@
+/* Prüft ki/eiweiss.js. node ki/training/pruefe_eiweiss.js */
+global.window = global; require('../eiweiss.js');
+const E = window.KI_EIWEISS;
+let falsch = 0; const soll = (was, ist, w) => { if(ist !== w){ falsch++; console.log(`   ${was}: ${ist} statt ${w}`); } };
+soll('16 m, 70 kg', E.ziel({ alter: 16, gewicht: 70, geschlecht: 'm' }, true), 65);
+soll('16 w, 60 kg', E.ziel({ alter: 16, gewicht: 60, geschlecht: 'w' }, true), 50);
+soll('30 Muskeln, 80 kg', E.ziel({ alter: 30, gewicht: 80 }, true), 130);
+soll('30 ohne Muskelziel', E.ziel({ alter: 30, gewicht: 80 }, false), 65);
+soll('BMI-Deckel', E.ziel({ alter: 30, gewicht: 140, groesse: 180 }, true), 140);
+soll('ohne Alter', E.ziel({ gewicht: 70 }, true), null);
+soll('ohne Gewicht', E.ziel({ alter: 30 }, true), null);
+soll('gefährdet', E.ziel({ alter: 30, gewicht: 80, ohneZahlen: true }, true), null);
+soll('Kalorien unter 18', E.kalorienZeigen({ alter: 17 }), false);
+soll('Kalorien ohne Alter', E.kalorienZeigen({}), false);
+soll('Kalorien Erwachsene', E.kalorienZeigen({ alter: 18 }), true);
+soll('Kalorien gefährdet', E.kalorienZeigen({ alter: 40, ohneZahlen: true }), false);
+const s = E.stand([{ e: 30, kcal: 400 }, { e: 22.4 }, {}], 65);
+soll('Summe', s.da, 52); soll('offen', s.offen, 13); soll('ohne Angabe', s.ohne, 1);
+soll('nie negativ', E.stand([{ e: 200 }], 65).offen, 0);
+soll('kein zu viel', /zu viel|über/i.test(E.satz(E.stand([{ e: 500 }], 65))), false);
+console.log(falsch ? `${falsch} Fehler` : 'Eiweiß: alles richtig');
+process.exit(falsch ? 1 : 0);

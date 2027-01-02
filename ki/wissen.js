@@ -175,5 +175,11 @@
   T('reihenfolge', { q: 'ACSM', re: /reihenfolge|welche uebung .{0,10}zuerst|(gross|klein)\w* .{0,10}muskel.{0,10}zuerst|womit .{0,15}anfangen|am anfang oder .{0,10}ende/,
     a: ['Zuerst aufwärmen, dann die großen, schweren Übungen wie Kniebeuge, Drücken oder Rudern, danach die kleinen wie Curls.', 'Was dir am wichtigsten ist, kommt am Anfang, da bist du frisch. Bauch gern am Ende.'] });
 
+  T('elite', { q: '', re: /\belite\b|ganz nach oben|profi werden|besser als (alle|die anderen)|push mich|mach mich fertig|sei (ehrlich|hart|streng)|sag mir die wahrheit|ja ?sager|an die spitze/,
+    a: ['Ehrlich: Nach oben kommt man in Jahren, nicht in Wochen. Keine Einheit auslassen, jede Woche ein kleines Plus bei Gewicht oder Wiederholungen, saubere Technik, genug Schlaf.', 'Stell den Trainer im Menü auf „Hart“. Dann wird es mit jeder guten Woche strenger, und du hörst es, wenn du nachlässt.', 'Schmerzen und Krankheit werden aber nicht weggedrückt.'] });
+
+  T('essen_foto', { q: '', essen: true, knoepfe: [{ art: 'essfoto', text: 'Essen eintragen' }], re: /(foto|bild|fotografier|scann)\w*.{0,30}(essen|mahlzeit|teller|gericht|jause)|(essen|mahlzeit|teller|gericht|jause)\w*.{0,30}(foto|bild\b|fotografier|erkenn|scann)|essen (eintragen|mitschreiben|tracken)/,
+    a: ['Mach ein Foto von deinem Essen, dann schlage ich dir vor, was es ist. Du tippst das Richtige an und sagst die Portion, und ich ziehe das Eiweiß von deinem Richtwert ab.', 'Es bleibt eine Schätzung: Die Menge sieht man auf einem Foto schlecht. Das Foto verlässt dein Handy nicht.'] });
+
   window.KI_WISSEN = { themen: W, ess: ESS };
 })();

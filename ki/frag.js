@@ -26,7 +26,7 @@
     koennen: [/was kannst du|wobei (kannst|hilfst) du|wie kannst du (mir )?helfen|^hilfe$/, ['was kannst du', 'wobei kannst du mir helfen']],
     wer: [/chat ?gpt|claude\b|bist du (eine? )?(ki|mensch|echt)|wie funktionierst|wer bist du|youtube gelernt|lernst du/, ['wer bist du', 'wie funktionierst du', 'lernst du aus youtube videos']],
     rezept: [/was (kann|koennte|soll) ich( \w+){0,2} (aus|mit)\b|\brezepte?\b|(daheim|zuhause|zu hause|im kuehlschrank)|(koche|mache) ich (aus|mit)\b/, ['was kann ich aus eiern und reis kochen', 'ich habe nudeln daheim', 'rezept mit huhn']],
-    was_essen: [/was (soll|kann|darf) ich( \w+){0,3} essen|was essen\b|hunger|essen (nach|vor) dem (training|sport)|(nach|vor) dem (training|sport) essen|snack|abendessen|fruehstueck|was koche/, ['was soll ich essen', 'was soll ich nach dem training essen', 'ich habe hunger', 'was ist ein guter snack']],
+    was_essen: [/was (soll?|kann|darf) ich( \w+){0,3} es?sen|was essen\b|hunger|essen (nach|vor) dem (training|sport)|(nach|vor) dem (training|sport) essen|snack|abendessen|fruehstueck|was koche/, ['was soll ich essen', 'was soll ich nach dem training essen', 'ich habe hunger', 'was ist ein guter snack']],
     essen_wichtig: [/(wie )?(wichtig|egal|noetig)\b.*(essen|ernaehrung)|(essen|ernaehrung).*(wichtig|egal)|ernaehrungsplan noetig|muss ich auf (das |mein )?essen/, ['wie wichtig ist ernaehrung', 'muss ich auf mein essen achten', 'ist essen egal fuer mein ziel']],
     eiweiss: [/eiweiss|protein(?! ?(pulver|shake|riegel))/, ['wie viel eiweiss brauche ich', 'wo ist viel protein drin']],
     abnehmen: [/abnehm|abspeck|fett (weg|verlier|verbrenn)|diaet|kalorien|kcal|duenner|schlanker|bauchfett|bauch .{0,12}weg|definier/, ['ich will abnehmen', 'wie viele kalorien soll ich essen', 'wie bekomme ich den bauch weg']],
@@ -126,6 +126,28 @@
       });
   }
 
+  /* Große Liste (ki/welt.js): der längste Name, der als Wort in der Frage steht. Ohne Allergenangaben. */
+  let weltNamen = null;
+  /* Beiwörter aus den Suchwörtern („chow mein“, „protein drink“) sind allein noch kein Gericht */
+  const BEIWORT = /^(mein|protein|eiweiss|high|ohne|vegetarisch|vegan|paniert|gefuellte?|gebacken|gebraten|gekocht|kalte|rote|weisse|schwarze|fleisch|fisch|drink|fried|soup|salat|suppe|sauce|sosse|dose|hart|weich|essen|heute|snack|gemuese|obst|wurst)$/;
+  /* Was man mit dem kurzen Wort allein meint */
+  const GEMEINT = { doener:'Döner Kebab', pizza:'Pizza Margherita', knoedel:'Semmelknödel', curry:'Chicken Curry mit Reis', sandwich:'Schinkensandwich', schnitzel:'Wiener Schnitzel' };
+  function weltEssen(t){
+    const W = window.KI_WELT?.liste; if(!W) return null;
+    weltNamen ||= W.flatMap(x => [x.n, ...String(x.auch || '').split(/[ ,]+/).filter(n => !BEIWORT.test(putz(n)))].map(n => [putz(n).replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim(), x])).filter(([n]) => n.length > 3)
+      /* Bei gleichem Wort zählt das Gericht, das selbst so heißt, vor einem, das nur darunter gefunden wird */
+      .sort((a, b) => b[0].length - a[0].length || putz(b[1].n).includes(b[0]) - putz(a[1].n).includes(a[0]));
+    const satz = ' ' + t.replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ') + ' ';
+    const [n, x] = weltNamen.find(([n]) => satz.includes(' ' + n + ' ')) || [];
+    return (GEMEINT[n] && W.find(y => y.n === GEMEINT[n])) || x || null;
+  }
+  function ueberWelt(x, p, genau){
+    const e = Math.round(x.e * x.p / 100), al = p?.essen?.allergien || [];
+    return [`${x.n}: eine Portion (etwa ${x.p} g) hat ungefähr ${e} g Eiweiß${x.q ? ', vor allem aus ' + x.q : ''}.${genau ? ` Das sind rund ${Math.round(x.kcal * x.p / 1000) * 10} kcal.` : ''}`,
+      al.length ? 'Ob etwas drin ist, wogegen du allergisch bist, weiß ich bei diesem Essen nicht. Frag nach oder lies das Etikett.' : ''].filter(Boolean);
+  }
+  const NACH_WERT = /wie ?viel\w* (eiweiss|protein|kalorien|kcal)|(hat|haben) .{0,40}(eiweiss|protein|kalorien|kcal)|(eiweiss|protein|kalorien|kcal) (hat|in|von) /;
+
   /* ---------- Frage-Versteher (ki/versteher.js, trainiert mit ki/training/trainiere_versteher.js) ----------
      Wörter, Wortpaare und Buchstabengruppen werden in Körbe gestreut; das Netz mittelt ihre Vektoren und wählt ein Thema. */
   const streu = (s, korb) => { let h = 2166136261; for(let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; return (h >>> 0) % korb; };
@@ -156,7 +178,8 @@
   const WT = window.KI_WISSEN?.themen || {}, ESS = window.KI_WISSEN?.ess || {};
   const FEST = ['doping', 'kreatin', 'supplemente', 'krank', 'abnehmen', 'jugend', 'ergebnis', 'video'];
   const ALLGEMEIN = ['eiweiss', 'was_essen', 'essen_wichtig', 'wer', 'koennen', 'heute', 'ersatz', 'gesund_essen'];
-  function waehle(text, t, lm, name){
+  function waehle(text, t, lm, name, w){
+    if((lm.length || w) && !name && NACH_WERT.test(t) && !/abnehm|am tag|pro tag|brauch|soll ich/.test(t)) return 'lebensmittel';
     const fest = FEST.find(k => THEMEN[k][0].test(t)); if(fest) return fest;
     const n = verstehe(text), alt = thema(text), altFest = !!alt && THEMEN[alt][0].test(t);
     const punkte = { ...(n?.alle || {}) }, nichts = punkte.nichts || 0; delete punkte.nichts;
@@ -171,6 +194,7 @@
       const menge = /am tag|pro (tag|woche)|zu viel/.test(t) && !!WT[th];
       if(!menge && (!th || ALLGEMEIN.includes(th) || (WT[th]?.essen || th === 'trinken') && nachInhalt)) return 'lebensmittel';
     }
+    if(w && !lm.length && !name && (!th || ALLGEMEIN.includes(th))) return 'lebensmittel';
     return th === 'rezept' && !lm.length ? 'was_essen' : th;
   }
   const GEWICHT = { wissen: .55, alt: .45, aehnlich: .15, mind: .45, nichts: .8 };
@@ -233,7 +257,7 @@
     if(warn.arzt) return a(['Damit solltest du zu einer Ärztin oder einem Arzt, bevor du weiter trainierst. Das kann ich nicht beurteilen.', 'Bei Brustschmerzen, Atemnot oder wenn dir schwarz vor Augen wird: sofort aufhören, Rettung 144.'], { thema: 'arzt' });
     ctx = genannt(t, ctx);
     const name = uebung(text, ctx.namen), u = name && ctx.uebung(name);
-    const lm = essbares(text), th = waehle(text, t, lm, name);
+    const lm = essbares(text), w = lm.length ? null : weltEssen(t), th = waehle(text, t, lm, name, w);
     if(SCHMERZ.test(t) && !THEMEN.muskelkater[0].test(t) && !/regelschmerz|periode|menstru|verletzung\w* .{0,12}(vermeid|vorbeug)|(vermeid|vorbeug)\w* .{0,25}verletz/.test(t)){
       const stelle = Object.keys(KOERPER).find(k => KOERPER[k].test(t));
       return a(['Eine Diagnose kann ich nicht stellen. Hör mit der Übung auf, die weh tut, und trainier nicht „durch den Schmerz“.', 'Wird es nicht in ein paar Tagen besser, ist etwas geschwollen oder kannst du es nicht normal bewegen, lass es ärztlich ansehen.', stelle ? 'Wenn du das in deinem Profil als Beschwerde einträgst, plane ich Übungen, die diese Stelle schonen.' : 'Im Profil kannst du Beschwerden eintragen, dann plane ich vorsichtiger.'], { thema: 'schmerz', knoepfe: [{ art: 'profil', text: 'Profil öffnen' }] });
@@ -244,13 +268,20 @@
 
     if(ctx.sensibel && essen.includes(th)) return a(['Beim Essen halte ich mich bei dir bewusst zurück. Iss regelmäßig und nach Hunger.', 'Wenn dich Essen oder dein Gewicht belastet, rede mit jemandem: Eltern, Ärztin oder Arzt, oder anonym Rat auf Draht 147.'], { thema: th });
 
-    if(WT[th]) return wissen(th, ctx, jung);
+    if(WT[th]){
+      const r = wissen(th, ctx, jung), tr = th === 'motivation' || th === 'elite' ? ctx.trainer?.() : null;
+      if(tr) r.absaetze.unshift(tr);
+      if(WT[th].knoepfe) r.knoepfe = WT[th].knoepfe;
+      return r;
+    }
     switch(th){
       case 'hallo': return a('Hallo! Frag mich zu Training, Essen, Erholung oder wie eine Übung geht.', { chips: CHIPS, thema: th });
       case 'danke': return a('Gern. Viel Spaß beim Training!', { thema: th });
       case 'koennen': return a(['Ich beantworte Fragen zu Training, Essen und Erholung, sage dir, was heute dran ist, und erkläre Übungen.', 'Bei vielen Übungen kannst du dich filmen, dann prüfe ich die Ausführung. Das Video bleibt auf deinem Handy.'], { chips: CHIPS, thema: th });
       case 'wer': return a(['Ich bin die KI von Satzbuch: ein paar kleine Netze und feste Regeln, alles auf deinem Handy. Kein ChatGPT.', 'Aus YouTube lerne ich nicht selbst. Was ich weiß, wurde beim Bauen der App eingetragen und mit Fachquellen wie WHO und DGE verglichen.'], { thema: th });
-      case 'lebensmittel': return a(ueberEssen(lm, t, ctx.p, !jung && !!ctx.p), { thema: th });
+      case 'lebensmittel': { const genau = !jung && !!ctx.p, zeilen = [].concat(lm.length || !w ? ueberEssen(lm, t, ctx.p, genau) : ueberWelt(w, ctx.p, genau));
+        if(!genau && /kalorien|kcal/.test(t)) zeilen.push('Kalorien zeige ich nur Erwachsenen.');
+        return a(zeilen, { thema: th }); }
       case 'rezept': {
         const r = rezepte(lm, ctx.p), al = lm.filter(x => allergie(x, ctx.p).length);
         const raus = lm.filter(x => !al.includes(x) && passtNicht(x, ctx.p));
@@ -268,9 +299,9 @@
         if(w) return a([...w.ziele.map(z => `${z.name}: ${z.wie}. ${z.text}`), ...w.dazu], { thema: th });
         return a(['Das hängt vom Ziel ab. Für Muskelaufbau, Abnehmen und lange Ausdauer zählt Essen viel. Für Beweglichkeit, Skills oder Schnelligkeit reicht normales, abwechslungsreiches Essen.', 'Sag mir im Profil dein Ziel, dann wird die Antwort genauer.'], { thema: th });
       }
-      case 'eiweiss': return a(jung || !ctx.p
+      case 'eiweiss': return a([].concat(ctx.eiweiss?.() || [], jung || !ctx.p
         ? [listen('Gib jeder Mahlzeit eine Eiweißquelle, zum Beispiel {Joghurt, Topfen, Eier, Fisch, Fleisch, Bohnen, Linsen, Tofu}. Das reicht meistens gut aus.', ctx.p), 'Abwiegen und Zählen musst du nicht.']
-        : ['Für Muskelaufbau raten Sportfachgesellschaften (ISSN) zu etwa 1,4 bis 2 g Eiweiß je Kilo Körpergewicht am Tag, über mehrere Mahlzeiten verteilt.', 'Die DGE sieht bei weniger als 5 Stunden Sport pro Woche keinen Mehrbedarf. Normales Essen mit einer Eiweißquelle je Mahlzeit bringt dich nah hin.'], { thema: th });
+        : ['Für Muskelaufbau raten Sportfachgesellschaften (ISSN) zu etwa 1,4 bis 2 g Eiweiß je Kilo Körpergewicht am Tag, über mehrere Mahlzeiten verteilt.', 'Die DGE sieht bei weniger als 5 Stunden Sport pro Woche keinen Mehrbedarf. Normales Essen mit einer Eiweißquelle je Mahlzeit bringt dich nah hin.']), { thema: th });
       case 'abnehmen': return a(!alter
         ? ['Dafür müsste ich wissen, wie alt du bist. Unter 18 mache ich keinen Abnehmplan.', 'Was immer hilft: regelmäßig bewegen, satt und abwechslungsreich essen, gut schlafen.']
         : jung

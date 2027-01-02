@@ -286,19 +286,19 @@ const essRezept = (g, f) => `<ul>${g.z.map(([id, n]) => `<li><span>${esc(window.
    db.ki.log = { 'JJJJ-MM-TT': [{ id, m, n, teile, plan }] }, 28 Tage. Keine Zahlen, keine Serien, nichts zum Nachholen.
    Wer beim Essen gefährdet ist (ohneZahlen), bekommt beides nicht. */
 const kiT = window.KI_TIPPS;
-const logGeht = () => !db.ki.profil.essen?.ohneZahlen;
-const logAn = () => logGeht() && !db.ki.logAus;
-const logTag = k => db.ki.log?.[k] || [];
+const logGeht = () => !db.ki?.profil?.essen?.ohneZahlen;
+const logAn = () => logGeht() && !db.ki?.logAus;
+const logTag = k => db.ki?.log?.[k] || [];
 const slotJetzt = () => kiT.naechster([], new Date().getHours()) || 'abend';
 function logDazu(x){
-  const log = db.ki.log ||= {}, grenze = dayKey(addDays(new Date(), -28));
+  const log = (db.ki ||= { modus:'alt', alt:true }).log ||= {}, grenze = dayKey(addDays(new Date(), -28));
   (log[today()] ||= []).push({ id:uid(), ...x }); for(const k in log) if(k < grenze) delete log[k]; save();
 }
 function logWeg(k, id){ const l = logTag(k).filter(x => x.id !== id); if(l.length) db.ki.log[k] = l; else if(db.ki.log) delete db.ki.log[k]; save(); }
 const schonDa = (m, name) => logTag(today()).find(x => x.plan && x.m === m && x.n === name);
 function gegessen(g, m){
-  const x = schonDa(m, g.name);
-  if(x) logWeg(today(), x.id); else logDazu({ m, n:g.name, teile:kiT.teileVon(g), plan:true });
+  const x = schonDa(m, g.name), f = db.ki.essen?.tage[(new Date().getDay() + 6) % 7]?.[m]?.f || 1;
+  if(x) logWeg(today(), x.id); else logDazu({ m, n:g.name, e:Math.round(g.e * f), kcal:Math.round(g.kcal * f), teile:kiT.teileVon(g), plan:true });
   navigator.vibrate?.(8); return !x;
 }
 /* Was heute an Training ansteht oder schon erledigt ist */
@@ -316,7 +316,7 @@ const tippKarte = r => `<section class="card e-tipp"><p class="e-art">Als Nächs
   ${r.hinweis ? `<p>${r.hinweis}</p>` : r.liste.map(t => `<div class="e-rat ${t.art}"><h3>${esc(t.titel)}</h3><p>${t.grund}</p>${t.gericht ? `<button class="xbtn" data-erez="${esc(t.gericht)}" data-em="${t.m}">Rezept ansehen</button>` : ''}</div>`).join('')}</section>`;
 function gegessenListe(k, titel){
   const l = logTag(k); if(!l.length) return '';
-  return `<h2 class="section"><span>${titel}</span></h2><div class="card e-log">${[...l].sort((a, b) => kiT.SLOTS.indexOf(a.m) - kiT.SLOTS.indexOf(b.m)).map(x => `<div><p><small>${MAHL_T[x.m]}</small>${esc(x.n)}${!x.plan && x.teile?.length ? `<i>${x.teile.map(a => kiT.GRUPPEN[a]).join(', ')}</i>` : ''}</p><button class="iconbtn" data-eweg="${x.id}" data-ek="${k}" aria-label="${esc(x.n)} entfernen">${I.x}</button></div>`).join('')}</div>`;
+  return `<h2 class="section"><span>${titel}</span></h2><div class="card e-log">${[...l].sort((a, b) => kiT.SLOTS.indexOf(a.m) - kiT.SLOTS.indexOf(b.m)).map(x => `<div><p><small>${MAHL_T[x.m]}</small>${esc(x.n)}${x.e !== undefined ? `<i>${x.g ? x.g + ' g · ' : ''}${x.e} g Eiweiß</i>` : !x.plan && x.teile?.length ? `<i>${x.teile.map(a => kiT.GRUPPEN[a]).join(', ')}</i>` : ''}</p><button class="iconbtn" data-eweg="${x.id}" data-ek="${k}" aria-label="${esc(x.n)} entfernen">${I.x}</button></div>`).join('')}</div>`;
 }
 function wieWichtig(){
   if(kiT.ohneTipps(db.ki.profil)) return '';
@@ -332,28 +332,6 @@ function openRezept(name, m){
   document.getElementById('closeBtn').onclick = () => closeSheet();
   const b = document.getElementById('eAss'); if(b) b.onclick = () => { if(!schonDa(m, g.name)) gegessen(g, m); nachZu(() => toast('Eingetragen')); };
 }
-function openEintrag(){
-  let m = slotJetzt(), text = '', teile = [], vonHand = false;
-  const ex = { eiweiss:'Fleisch, Fisch, Ei, Milch, Bohnen, Tofu', kh:'Brot, Nudeln, Reis, Erdäpfel, Müsli', gemuese:'auch Salat', obst:'auch Beeren' };
-  openSheet(`<div class="sheet-head"><h2>Was hast du gegessen?</h2><button class="iconbtn" id="closeBtn" aria-label="Schließen">${I.x}</button></div>
-    <input class="field" id="eText" maxlength="60" placeholder="z. B. Schnitzel mit Erdäpfeln" autocomplete="off" enterkeyhint="done" aria-label="Was hast du gegessen?">
-    <div class="seg" id="eSlot">${kiT.SLOTS.map(s => `<button data-es="${s}">${MAHL_T[s]}</button>`).join('')}</div>
-    <p class="chips-t">Was war dabei?</p>
-    <div class="e-teile">${Object.entries(kiT.GRUPPEN).map(([k, t]) => `<button class="s-zeile" data-eg="${k}"><b>${t}</b><small>${ex[k]}</small></button>`).join('')}</div>
-    <button class="primary" id="eRein">Eintragen</button>`);
-  const feld = document.getElementById('eText'), rein = document.getElementById('eRein');
-  const zeigen = () => {
-    sheet.querySelectorAll('[data-es]').forEach(b => { b.classList.toggle('on', b.dataset.es === m); b.setAttribute('aria-pressed', b.dataset.es === m); });
-    sheet.querySelectorAll('[data-eg]').forEach(b => { b.classList.toggle('on', teile.includes(b.dataset.eg)); b.setAttribute('aria-pressed', teile.includes(b.dataset.eg)); });
-    rein.disabled = !text.trim() && !teile.length;
-  };
-  const fertig = () => { if(rein.disabled) return; logDazu({ m, n: text.trim() || teile.map(a => kiT.GRUPPEN[a]).join(', '), teile }); nachZu(() => toast('Eingetragen')); };
-  feld.oninput = () => { text = feld.value; if(!vonHand) teile = kiT.erkenne(text); zeigen(); };
-  feld.onkeydown = e => { if(e.key === 'Enter') fertig(); };
-  sheet.querySelectorAll('[data-es]').forEach(b => b.onclick = () => { m = b.dataset.es; zeigen(); });
-  sheet.querySelectorAll('[data-eg]').forEach(b => b.onclick = () => { const k = b.dataset.eg; vonHand = true; teile = teile.includes(k) ? teile.filter(a => a !== k) : [...teile, k]; zeigen(); });
-  rein.onclick = fertig; document.getElementById('closeBtn').onclick = () => closeSheet(); zeigen();
-}
 function renderEssen(){
   if(!hatEssen()) return go({ name:'plan' }, true);
   if(db.ki.essen.montag !== dayKey(mondayOf(new Date()))) essenBauen();
@@ -362,13 +340,13 @@ function renderEssen(){
   const datum = dayKey(addDays(keyToDate(db.ki.essen.montag), essTag));
   app.innerHTML = `${header('Diese Woche', 'Essen')}
     <div class="s-wt e-tage">${[1,2,3,4,5,6,0].map((d, i) => `<button data-et="${i}" class="${i === essTag ? 'on' : ''} ${i === heute ? 'heut' : ''}" aria-pressed="${i === essTag}" aria-label="${TAGE_LANG[d]}">${TAGE[d]}</button>`).join('')}</div>
+    ${istHeute ? eiweissKarte() : ''}
     ${schreibt ? tippKarte(essTipps(w, heute)) : ''}
     ${b.zahlen && t.kcal ? `<section class="card e-sum"><div><b>${fmt(t.kcal, 0)}</b><span>kcal</span></div><div><b>${t.e}</b><span>g Eiweiß</span></div><p>${{ abnehmen:'Etwas weniger, als du verbrauchst. So nimmst du langsam ab.', aufbau:'Etwas mehr, als du verbrauchst, damit Muskeln wachsen.', halten:'Etwa so viel, wie du verbrauchst.', untergewicht:'Etwas mehr, als du verbrauchst.' }[b.art]} Werte sind Schätzungen.</p></section>` : ''}
     ${kiE.MAHL.map(m => { const x = t[m]; if(!x) return ''; const auf = essOffen === m; const ass = schreibt && !!schonDa(m, x.g.name); return `<section class="card e-karte ${auf ? 'auf' : ''}"><button class="e-kopf" data-eo="${m}" aria-expanded="${auf}"><div><p class="e-art">${MAHL_T[m]}${x.rest ? ' · Rest von gestern' : ''}</p><h3>${esc(x.g.name)}</h3><p class="meta">${x.rest ? 'nur aufwärmen' : x.g.min + ' min'}${x.g.ofen && !x.rest ? ' · Backofen' : ''}${b.zahlen ? ` · ${Math.round(x.g.kcal * x.f / 10) * 10} kcal` : ''}</p></div><span class="chev">${I.chev}</span></button>
       ${schreibt ? `<button class="e-ass ${ass ? 'on' : ''}" data-eass="${m}" aria-pressed="${ass}">${I.check}<span>${ass ? 'Gegessen' : 'Habe ich gegessen'}</span></button>` : ''}
       ${auf ? `<div class="e-body">${essRezept(x.g, x.f)}
         <div class="e-knoepfe"><button class="xbtn" data-etausch="${m}">${I.swap} Tauschen</button><button class="xbtn" data-emag="${m}">${(p.essen.lern?.['g:' + x.g.name] || 0) > .5 ? I.check + ' Gemerkt' : 'Mag ich'}</button><button class="xbtn" data-enie="${m}">Nie wieder</button></div></div>` : ''}</section>`; }).join('')}
-    ${schreibt ? '<button class="glasbtn breit" id="eAnderes">Etwas anderes gegessen</button>' : ''}
     ${logAn() && essTag <= heute ? gegessenListe(datum, istHeute ? 'Heute gegessen' : 'Gegessen') : ''}
     ${logAn() ? wieWichtig() : ''}
     <button class="primary e-einkauf" id="eKauf">Einkaufsliste</button><button class="glasbtn breit" id="eNeu">Andere Woche vorschlagen</button>
@@ -377,7 +355,6 @@ function renderEssen(){
   app.querySelectorAll('[data-eass]').forEach(x => x.onclick = () => { const m = x.dataset.eass; if(gegessen(t[m].g, m)) toast('Eingetragen'); renderEssen(); });
   app.querySelectorAll('[data-eweg]').forEach(x => x.onclick = () => { logWeg(x.dataset.ek, x.dataset.eweg); renderEssen(); });
   app.querySelectorAll('[data-erez]').forEach(x => x.onclick = () => openRezept(x.dataset.erez, x.dataset.em));
-  const an = document.getElementById('eAnderes'); if(an) an.onclick = openEintrag;
   const aus = document.getElementById('eAus'); if(aus) aus.onclick = () => { db.ki.logAus = !db.ki.logAus; save(); renderEssen(); };
   app.querySelectorAll('[data-et]').forEach(x => x.onclick = () => { essTag = +x.dataset.et; essOffen = ''; renderEssen(); });
   app.querySelectorAll('[data-eo]').forEach(x => x.onclick = () => { essOffen = essOffen === x.dataset.eo ? '' : x.dataset.eo; renderEssen(); const k = app.querySelector('.e-karte.auf .e-body'); if(k && bewegt()) k.animate([{ opacity:0, transform:'translateY(-12px)' }, { opacity:1, transform:'none' }], { duration:320, easing:KURVE }); });

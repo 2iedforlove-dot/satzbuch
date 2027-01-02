@@ -17,6 +17,8 @@ function fragKontext(){
       return essTipps(essenVoll(), (new Date().getDay() + 6) % 7);
     },
     wichtig: () => q ? kiT.wichtig(q) : null,
+    eiweiss: () => { if(!logAn()) return ''; const s = kiEw.stand(logTag(today()), essZiel()); return s.ziel ? `Heute stehst du bei ${s.da} g von etwa ${s.ziel} g. ${kiEw.satz(s)}` : ''; },
+    trainer: () => { const s = trainerStand(); return s && window.KI_TRAINER.ansage(s); },
     heute: () => { const w = workoutOn(new Date().getDay()) || extraHeute(); return w ? { titel: w.name, uebungen: w.slots.map(s => chosen(s).name) } : null; },
   };
 }
@@ -39,6 +41,7 @@ function renderKi(){
   const letzte = verlauf.at(-1), chips = letzte ? letzte.chips : kiF.CHIPS, tippt = document.getElementById('kText')?.value || '';
   app.innerHTML = `${header('Frag mich', 'KI')}
     <button class="card k-check" id="kCheck"><span><b>Technik prüfen</b><small>Film dich, ich zähle mit und schaue auf die Ausführung</small></span>${I.next}</button>
+    ${eiweissKarte()}
     <div class="k-chat" role="log" aria-live="polite">
       ${verlauf.length ? verlauf.map(blase).join('') : '<div class="k-ki card"><p>Frag mich zu Training, Essen, Erholung oder wie eine Übung geht.</p></div>'}
     </div>
@@ -53,6 +56,7 @@ function renderKi(){
     if(k.art === 'video') openTechnik(k.name);
     else if(k.art === 'uebung') openKatalog(k.name);
     else if(k.art === 'profil') openProfil();
+    else if(k.art === 'essfoto') openEss();
     else go({ name: k.art === 'essen' && hatEssen() ? 'essen' : 'plan' });
   });
 }
